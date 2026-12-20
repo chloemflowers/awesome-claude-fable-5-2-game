@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>風に舞う葉 ｜ NagiFX C05</title>
+<style>
+:root {
+    color-scheme:dark;
+    --paper:#f8f0db; --muted:#afc3bb; --gold:#ffbd7b; --line:#334745;
+    --panel:#152725; --ink:#101d1c; --mono:ui-monospace,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:#0b1918;color:var(--paper);font:15px/1.5 system-ui,"Noto Sans CJK JP",sans-serif}
+main {width:min(100% - 56px,1260px);margin:auto;padding:clamp(14px,3vh,52px) 0}
+header,nav,label,.status,.models button {display:flex;align-items:center}
+header {gap:14px;margin:0 0 20px}
+header svg {width:42px;height:42px;color:var(--gold)}
+strong {font-size:21px;letter-spacing:-.035em}
+code,.status {font:13px var(--mono);letter-spacing:.04em}
+code {color:var(--gold)}
+h1 {font:500 25px/1.3 "Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.12em;border-left:1px solid var(--line);padding-left:20px;margin:0 0 0 6px}
+.status {margin-left:auto;color:var(--muted);gap:18px}
+#fps {color:var(--paper);min-width:4ch;display:inline-block;text-align:right}
+.deck {display:grid;grid-template-columns:minmax(0,1fr) 272px;align-items:start;gap:24px}
+section,aside {background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+canvas {display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}
+nav {padding:14px 20px;gap:8px}
+button,select,input {
+    border:1px solid transparent;border-radius:7px;font:inherit;color:inherit;
+    background:transparent;min-width:0;min-height:38px;padding:4px 8px;margin:0;
+}
+select,input[type=number] {background:var(--ink);border-color:var(--line);font:14px var(--mono)}
+button,select,input[type=range] {cursor:pointer}
+button:hover {background:#263d39}
+select:hover,input[type=number]:hover {border-color:var(--gold)}
+:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+nav button {display:grid;place-items:center;width:38px}
+nav svg {width:19px;height:19px}
+#play {color:#142321;background:var(--gold);border-radius:50%}
+#play:hover {background:#ffce9e}
+#play .resume,#play.paused .stop {display:none}
+#play.paused .resume {display:block}
+#scrub {flex:1;accent-color:var(--gold);padding:0;margin:0 10px}
+.time {font:15px/1.35 var(--mono);text-align:right;margin-right:10px;min-width:9ch}
+#stamp {display:block;font-size:12px;color:var(--muted)}
+dl {display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:18px 0;border-top:1px solid var(--line);text-align:center}
+dl div+div {border-left:1px solid var(--line)}
+dt,label,p {color:var(--muted);font-size:13px}
+dd {font:24px/1.1 var(--mono);margin:6px 0 0}
+#penetrations {color:#a9debe}
+#penetrations.warn {color:#ff9c76}
+aside {padding:20px}
+h2 {font-size:17px;letter-spacing:.05em;margin:0 0 5px}
+p {margin:0;line-height:1.65}
+.models {display:grid;gap:4px;margin:16px 0}
+.models button {gap:14px;padding:8px 12px;min-height:44px;font-size:14px;text-align:left}
+.models b {font:15px var(--mono);color:var(--muted)}
+.models small {margin-left:auto;font-size:12px}
+.models [aria-pressed=true] {color:var(--gold);background:#37372b;border-color:#8f6a43;font-weight:bold}
+.models [aria-pressed=true] b {color:inherit}
+.models [aria-pressed=true]::after {content:"";width:7px;height:7px;border-radius:50%;background:currentColor;margin-left:auto}
+.models [aria-pressed=true] small {display:none}
+label {justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+#seed {width:14ch}
+#seed:invalid {border-color:#ff9c76}
+#message {color:var(--gold)}
+@media(max-width:1080px),(max-height:660px) {
+    main {width:min(100% - 32px,1260px);padding:12px 0}
+    header {margin-bottom:12px}
+    header svg {width:32px;height:32px}
+    .deck {gap:14px;grid-template-columns:minmax(0,1fr) 244px}
+    aside {padding:14px}
+    .models {margin:10px 0;gap:2px}
+    .models button {min-height:36px;padding:6px 10px}
+    label {padding-top:10px}
+    nav {padding:8px 14px}
+    dl {padding:10px 0}
+    dd {font-size:20px;margin-top:3px}
+}
+@media(min-width:851px) and (max-height:580px) {
+    main {padding:6px 0}
+    header {margin-bottom:6px}
+    nav,dl {padding-block:5px}
+    .deck {grid-template-columns:minmax(0,1fr) 258px}
+}
+@media(max-width:850px) {
+    .deck {grid-template-columns:minmax(0,1fr)}
+    .models {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+    .models button {min-height:42px}
+    h2 {font-size:16px}
+}
+@media(max-width:560px) {
+    main {width:calc(100% - 20px)}
+    header {gap:7px}
+    header svg {width:26px;height:26px}
+    strong {font-size:17px}
+    h1 {font-size:17px;padding-left:12px;letter-spacing:.06em;margin-left:2px}
+    .status {font-size:11px}
+    .status > span:first-child,.models small {display:none}
+    nav {flex-wrap:wrap;padding:0 9px 10px;gap:4px}
+    #scrub {order:-1;flex-basis:100%;margin:0;min-height:30px}
+    .time {margin-left:auto;margin-right:4px;font-size:13px}
+    dt {font-size:11px}
+    dd {font-size:16px}
+    aside {padding:12px}
+    .models {gap:4px}
+    .models button {gap:8px;padding:5px 7px;font-size:13px}
+    .models [aria-pressed=true]::after {display:none}
+}
+@media(max-width:375px) {
+    .status {display:none}
+    #speed {font-size:12px;padding:2px}
+    .time {min-width:0}
+    dl {grid-template-columns:repeat(3,1fr) 1.4fr}
+    .models button {gap:5px;padding:5px;font-size:12px}
+}
+</style>
+<main>
+<header>
+    <svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 34C21 34 17 20 32 12M13 30C8 12 24 10 38 4C35 19 33 33 13 30Z"/>
+        <path d="M19 24L19 18M25 18L30 18M5 39Q19 39 25 34"/>
+    </svg>
+    <strong>NagiFX</strong><code>C05</code><h1>風に舞う葉</h1>
+    <div class="status"><span>120 Hz</span><span><span id="fps">—</span> FPS</span></div>
+</header>
+<p id="message" role="alert"></p>
+<div class="deck">
+<section aria-label="葉の落下">
+    <canvas id="scene" width="960" height="540" aria-label="夕暮れの森を舞い落ちる葉。下の操作で再生を止めて接地を確認できます。"></canvas>
+    <nav aria-label="再生操作">
+        <button id="restart" aria-label="最初に戻る" title="最初に戻る">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+        </button>
+        <button id="play" aria-label="一時停止">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="resume" d="M6 3L21 12 6 21Z"/><path class="stop" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+        </button>
+        <button id="step" aria-label="1 tick 進める" title="1 tick 進める">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4L16 12 4 20ZM17 4H20V20H17Z"/></svg>
+        </button>
+        <input id="scrub" type="range" min="0" max="1440" value="360" aria-label="時刻を指定して停止">
+        <div class="time"><span id="seconds"></span><span id="stamp"></span></div>
+        <select id="speed" aria-label="再生速度">
+            <option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option>
+        </select>
+    </nav>
+    <dl>
+        <div><dt>空中</dt><dd id="air"></dd></div>
+        <div><dt>接地</dt><dd id="contacts"></dd></div>
+        <div><dt>貫通</dt><dd id="penetrations"></dd></div>
+        <div><dt>角度の最大段差</dt><dd id="angle"></dd></div>
+    </dl>
+</section>
+<aside>
+    <h2>落下モデル</h2>
+    <p>選ぶと同じ時刻で止まります。</p>
+    <div class="models" role="group" aria-label="落下モデルを選択">
+        <button data-model="0"><b>A</b>中心接地</button>
+        <button data-model="1"><b>B</b>輪郭接地</button>
+        <button data-model="2"><b>C</b>毎 tick 回転</button>
+        <button data-model="3"><b>D</b>長周期</button>
+        <button data-model="4"><b>E</b>大振幅</button>
+        <button data-model="5"><b>F</b>姿勢別の抵抗</button>
+        <button data-model="6"><b>G</b>そよ風<small>採用</small></button>
+        <button data-model="7"><b>H</b>無風</button>
+    </div>
+    <label>乱数 seed<input type="number" id="seed" min="1" max="2147483647" required value="72122"></label>
+</aside>
+</div>
+</main>
+<script>
+'use strict';
+/*grove.js*/
+/*renderer.js*/
+/*app.js*/
+</script>
+</html>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#11161a">
+<title>Island Westbound — A Hong Kong street walk in Three.js</title>
+<style>
+:root{--paper:#f2f2ed;--ink:#101416;--grey:#a8b4b6;--line:#30393c;--gold:#ffce64;--jade:#6cd3b4;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.48 "Segoe UI","Microsoft JhengHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;background:none;border:0;padding:0}
+button:hover,a:hover{color:var(--gold)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{width:min(1710px,94%);margin:auto;padding-bottom:36px}
+header,nav,.head,.bar,.split,.legend,.meta,footer,.row,.navkeys,.brand{display:flex;align-items:center}
+header,.head,.bar,footer{justify-content:space-between}
+header{padding:22px 0 20px}
+.brand{gap:14px}
+header svg{display:block;width:40px;color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.3vw,38px);letter-spacing:-.04em;font-weight:650;line-height:1.09}
+.zh{font-size:.68em;letter-spacing:.08em;color:var(--grey);font-weight:400;margin-left:10px}
+.eyebrow,.flag,small,.count,.meta,.legend,.trackInfo{font:12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{color:var(--grey);margin-top:6px}
+.visit{border-radius:4px;background:var(--gold);color:#201c14;font-weight:650;padding:11px 17px;display:inline-flex;gap:15px;white-space:nowrap;align-items:center}
+.visit:hover{color:#16191a;background:#ffe3a2}
+.visit b{font-weight:400;font-size:19px;line-height:1}
+nav{gap:clamp(12px,2.6vw,48px);border-block:1px solid var(--line);margin:0 0 22px;overflow-x:auto;scrollbar-width:thin}
+nav button{padding:14px 0 13px;white-space:nowrap;color:#c2c9c9;font-weight:550;position:relative}
+nav button.active{color:var(--gold)}
+nav button.active::after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:var(--gold)}
+nav small{font-size:11px;margin-left:7px;opacity:.75}
+.content{display:grid;grid-template-columns:minmax(0,1fr) clamp(258px,23vw,365px);gap:clamp(18px,2vw,32px)}
+.feature{min-width:0}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/9;background:#171b1e;isolation:isolate;border-radius:4px}
+.stage img,.stage video,.stage #comparison,.stage #open{position:absolute;width:100%;height:100%;inset:0;display:block}
+.stage img{object-fit:contain}
+#open{cursor:zoom-in}
+#comparison{--at:50%}
+#left{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#fff;box-shadow:0 0 6px #0009}
+#divider:after{content:"‹ ›";font:bold 22px/32px "Segoe UI",sans-serif;color:#181b19;position:absolute;left:50%;top:50%;width:34px;text-align:center;background:var(--paper);border:2px solid white;border-radius:30px;transform:translate(-50%,-50%);box-shadow:0 2px 10px #0006}
+.flag{position:absolute;background:#101619df;color:white;left:12px;top:12px;border-radius:3px;padding:7px 10px;pointer-events:none}
+#tagB{left:auto;right:12px;color:var(--gold)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#comparison:focus-within{box-shadow:inset 0 0 0 3px var(--gold)}
+#comparison:focus-within #divider:after{background:var(--gold)}
+#caption{padding:15px 0 16px;display:grid;gap:7px}
+.head{gap:16px;align-items:baseline}
+h2{font-size:clamp(23px,2vw,32px);letter-spacing:-.03em;font-weight:600;line-height:1.28}
+p{color:#c1cacb;max-width:86ch}
+#jump{white-space:nowrap;color:var(--gold);font-weight:600}
+#jump:hover{text-decoration:underline}
+.meta{gap:9px 17px;letter-spacing:.035em;color:var(--grey);font-size:12px;flex-wrap:wrap}
+.meta span:first-child{color:var(--jade)}
+#note{font-size:15px}
+#compareForm{margin-top:12px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:var(--grey)}
+select{max-width:100%;background:#1a2124;color:var(--paper);border:1px solid #404e52;padding:7px 12px;border-radius:4px;font-size:14px}
+aside{display:flex;flex-direction:column;min-height:0;min-width:0;gap:10px}
+.navkeys{gap:8px}
+.navkeys button{height:33px;width:42px;font-size:21px;border:1px solid #475055;border-radius:4px;line-height:1;padding-bottom:3px}
+.navkeys button:hover{border-color:var(--gold)}
+.count{font-size:13px;letter-spacing:.09em;color:var(--grey)}
+.count strong{color:var(--paper)}
+#list{scrollbar-width:thin;scrollbar-color:#4a545a transparent;overflow-y:auto;flex:1 0 0;height:0;display:flex;flex-direction:column;gap:4px;margin:0;padding:0 5px 0 0}
+.row{width:100%;flex:none;gap:13px;padding:7px;text-align:left;border-radius:3px;position:relative}
+.row:hover{background:#1e272b}
+.row[aria-current=true]{background:#283337;color:var(--gold)}
+.row[aria-current=true]::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gold)}
+.row:focus-visible{outline-offset:-2px}
+.row img{width:32%;height:auto;aspect-ratio:16/9;border-radius:2px;object-fit:cover;background:#222a2d}
+.row span{display:block;font-weight:550;line-height:1.24;font-size:14px;overflow-wrap:anywhere}
+.row small{display:block;color:var(--grey);margin-top:4px;font-size:11px}
+.info{margin-top:20px;border-top:1px solid var(--line);padding-top:23px;display:grid;grid-template-columns:minmax(0,1fr) clamp(258px,23vw,365px);gap:clamp(18px,2vw,32px)}
+h3{font-weight:600;font-size:19px;letter-spacing:-.02em}
+.info p{margin-top:7px;color:var(--grey);font-size:14px}
+#figure{position:relative;min-width:0;margin:14px 0 8px}
+#measure{height:150px;display:block;width:100%;overflow:visible}
+.ticks{display:flex;justify-content:space-between;margin:0 0 15px;font:11px var(--mono);color:#9da8a9}
+#scrub{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:crosshair}
+#figure:focus-within{outline:1px solid var(--gold)}
+.exposure{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw}
+.exposure h4{margin:0 0 12px;font-size:15px;font-weight:600}
+.exposure svg{display:block;width:100%;overflow:visible}
+.exposure img{width:100%;border-radius:3px;display:block;margin-bottom:14px;aspect-ratio:16/9}
+.exposure a:hover img{outline:2px solid var(--gold)}
+.exposure .legend{margin-top:12px}
+.legend{flex-wrap:wrap;gap:8px 20px;letter-spacing:.025em}
+.legend span:before{content:"";display:inline-block;width:13px;height:2px;background:currentColor;vertical-align:middle;margin-right:6px}
+.trackInfo{color:var(--paper);margin-left:auto}
+.quick{font-size:14px;display:inline-block;margin-top:13px;color:var(--jade)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;flex-wrap:wrap;gap:13px;font-size:13px;color:var(--grey)}
+footer a{color:var(--paper);margin-right:19px}
+@media(max-width:940px){
+ main{width:94%}
+ header{padding:16px 0}
+ nav{margin-bottom:15px;font-size:14px}
+ .content,.info{display:flex;flex-direction:column;gap:10px}
+ .info{gap:25px}
+ #caption{gap:7px;padding:14px 0 9px}
+ #list{flex:auto;height:auto;overflow-x:auto;flex-direction:row;gap:9px;padding:0 0 10px}
+ .row{width:151px;flex-direction:column;gap:8px;align-items:stretch}
+ .row img{width:100%}
+ .row span{font-size:13px}
+ .row[aria-current=true]::before{inset:0 0 auto;height:3px;width:auto}
+}
+@media(max-width:600px){
+ .exposure{grid-template-columns:1fr;gap:19px}
+ header svg{width:28px}
+ .brand{gap:9px}
+ h1{font-size:21px}
+ h1 .zh{display:none}
+ .eyebrow{font-size:10px;letter-spacing:.04em}
+ .visit{font-size:13px;padding:9px 10px;gap:6px}
+ nav{gap:21px}
+ nav small{display:none}
+ nav button{padding:12px 0 10px}
+ .zh{font-size:15px;margin:3px 0;display:block}
+ .meta{font-size:11px;gap:5px 14px}
+ .head{gap:7px}
+ #note{font-size:14px}
+ #jump{font-size:13px}
+ .flag{font-size:10px;top:6px;left:6px;padding:5px}
+ #tagB{right:6px}
+ #compareForm{font-size:13px}
+ #measure{height:122px}
+ .trackInfo{margin-left:0}
+ .legend{font-size:11px;gap:7px 14px}
+ footer a{display:inline-block;margin:4px 12px 4px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 44 57" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h28q4 0 4 5v30q0 4-4 4H8q-4 0-4-4V15q0-5 4-5ZM2 55h40M11 49l-3 6m25-6 3 6M10 3h24m-19 7 7-7 7 7M4 25h36M4 38h36M16 10v15m12 0V10M16 25v13m12 0V25"/><circle cx="22" cy="43.5" r="2" fill="currentColor" stroke="none"/></svg>
+  <div><h1>Island Westbound <span class="zh" lang="zh-HK">北角至中環</span></h1>
+   <div class="eyebrow">Hong Kong Island &nbsp; / &nbsp; 5.176 km</div></div>
+ </div>
+ <a class="visit" href="../Island-Westbound.html">Start walking <b aria-hidden="true">↗</b></a>
+</header>
+<nav id="modes" aria-label="Gallery sections"></nav>
+<section class="content" aria-label="Captured street views">
+ <div class="feature">
+  <div class="stage">
+   <a id="open" title="Open the full-resolution capture"><img id="photo" alt=""></a>
+   <video id="movie" playsinline controls preload="none" hidden aria-label="Island Westbound, 75.5-second tour"></video>
+   <div id="comparison" hidden>
+    <img id="right" alt=""><img id="left" alt="">
+    <div class="flag" id="tagA"></div><div class="flag" id="tagB"></div>
+    <div id="divider"></div>
+    <input id="slider" type="range" min="0" max="100" value="50" aria-label="Show more of the left lighting version">
+   </div>
+  </div>
+  <div id="compareForm" hidden>
+    <select id="variant" aria-label="Lighting comparison">
+     <option value="0">Ambient → Full lighting</option>
+     <option value="1">Ambient → Second field</option>
+     <option value="2">First field → Second field</option>
+     <option value="3">Second field → Full lighting</option>
+    </select>
+    <span>Drag across the image to compare.</span>
+  </div>
+  <div id="caption" aria-live="polite">
+   <div class="meta" id="details"></div>
+   <div class="head"><h2 id="title"></h2><a id="jump">Walk here &nbsp; ↗</a></div>
+   <p id="note"></p>
+  </div>
+ </div>
+ <aside>
+  <div class="bar"><div class="count" id="count"></div>
+   <div class="navkeys"><button type="button" id="prev" title="Previous (Left arrow)" aria-label="Previous">←</button><button id="next" title="Next (Right arrow)" aria-label="Next">→</button></div>
+  </div>
+  <div id="list" aria-label="Choose a view"></div>
+ </aside>
+</section>
+<section class="info">
+ <div>
+  <h3>Indirect light along the route</h3>
+  <p>Each trace samples the light arriving on an upward-facing surface 1.54 m above the street. Move across the graph to read the second lighting pass at 4 m intervals. Values are scene-linear luminance of irradiance divided by π.</p>
+  <div id="figure"><svg id="measure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1294 150" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="scrub" min="0" max="1293" value="0" aria-label="Sample light along the route"></div>
+  <div class="ticks"><span>0 km</span><span>1.29</span><span>2.59</span><span>3.88</span><span>5.18 km</span></div>
+  <div class="legend" id="legend"></div>
+ </div>
+ <div id="explain"><h3 id="subhead"></h3><p id="explanation"></p><a id="more" class="quick"></a></div>
+</section>
+<section class="info" id="exposure" hidden>
+ <div class="exposure">
+  <div><h4>Up towards the sky</h4><a href="controls/up.jpg"><img loading="lazy" src="controls/up.jpg" alt="Upper sky after tilting upwards near Victoria Park"></a><div id="upTrace"></div></div>
+  <div><h4>Back to the street</h4><a href="controls/down.jpg"><img loading="lazy" src="controls/down.jpg" alt="The street-facing starting view for the exposure test"></a><div id="downTrace"></div></div>
+ </div>
+ <div><h3>Automatic exposure</h3>
+  <p>At 1.328 km the camera tilts from the street to the sky, then returns. The gold curves show the actual GPU gain after each mouse drag. The dashed line is the changing meter target. Traffic continues to move during both measurements.</p>
+  <p>The camera reduces gain quickly as the sky fills the view. It brightens the street more slowly on the way back. The two captures show the sky and street views from the test.</p>
+  <a class="quick" href="controls/report.json">Read every sample ↗</a>
+ </div>
+</section>
+<section class="info" id="repairs" hidden>
+ <div class="exposure">
+  <div><h4>First pass</h4><a href="repairs/initial-close.jpg"><img loading="lazy" alt="Service covers extend past the paving beside a bridge column"></a></div>
+  <div><h4>Revised placement</h4><a href="repairs/revised-close.jpg"><img loading="lazy" alt="Clear step down to the road beside the same bridge column"></a></div>
+ </div>
+ <div><h3>At the foot of the bridge</h3>
+  <p>The geometry check caught utility covers extending over a lowered side street. These images show the same viewpoint before and after moving the covers onto level paving.</p>
+  <p>A geometry test sampled both pavements, their edges and all 25 crossings. It also identified leaning trees close to the camera at the kerb. Walkers now give these trunks more room.</p>
+  <a class="quick" href="pavement.json">Read the clearance tests ↗</a>
+ </div>
+</section>
+<footer><div><a href="views/metrics.json">Frame data</a><a href="traversal/run.json">Walk log</a><a href="lighting/study.json">Lighting study</a><a href="light-field.json">Probe data</a><a href="../public/credits.txt">Credits</a></div><span>Real-time Three.js reconstruction &nbsp; / &nbsp; Rendered views</span></footer>
+</main>
+<script>
+const data=/*WALK_DATA*/null
+const $=id=>document.getElementById(id)
+const labels=['Route views','Street details','Full walk','Lighting','Film','Full jog']
+const keys=['views','details','walk','lighting','film','jog']
+const pad=n=>String(n).padStart(2,'0')
+const distance=n=>(n/1000).toFixed(3)+' km'
+const stamp=n=>pad(Math.floor(n/60))+':'+pad(Math.floor(n%60))
+const film=$('movie'), list=$('list')
+const names={ambient:'Ambient',first:'First field',field:'Second field',full:'Full lighting'}
+const variants=[['ambient','full','total'],['ambient','field','fieldVsAmbient'],['first','field','secondVsFirst'],['field','full','screenEffect']]
+let mode=-1,index=0
+const memory=keys.map(()=>0)
+const chosen=()=>data.groups[mode][index]
+const colors=['#ffce64','#aebacc','#6cd3b4']
+const namesOfLines=['South','Centre','North']
+const graph=$('measure')
+function exposurePlot(rows){
+ const x=t=>45+t*96,y=v=>152-(v-.4)*81
+ let out='<svg viewBox="0 0 438 183" role="img" aria-label="Exposure gain from '+rows[0][1].toFixed(2)+' to '+rows.at(-1)[1].toFixed(2)+' over '+rows.at(-1)[0].toFixed(2)+' seconds" font-family="Consolas,monospace" font-size="12" fill="#b2bec0">'
+ for(const gain of [.5,1,1.5,2]){
+  out+='<text x="0" y="'+(y(gain)+4)+'">'+gain.toFixed(1)+'×</text><path d="M45 '+y(gain)+' H429" stroke="#344044"/>'
+ }
+ for(let t=0;t<=4;t++)out+='<text x="'+x(t)+'" y="171" text-anchor="middle">'+t+'s</text>'
+ for(let i of [2,1]){
+  const path=rows.map(row=>x(row[0]).toFixed(1)+','+y(row[i]).toFixed(1)).join(' ')
+  out+='<polyline fill="none" stroke-width="2.4" points="'+path+'" '+(i===1?'stroke="#ffce64"':'stroke="#6cd3b4" stroke-dasharray="4 4"')+'/>'
+ }
+ return out+'</svg><div class="legend"><span style="color:var(--gold)">GPU gain</span><span style="color:var(--jade)">Meter target</span></div>'
+}
+$('upTrace').innerHTML=exposurePlot(data.up)
+$('downTrace').innerHTML=exposurePlot(data.down)
+const yPos=n=>149-n*145
+const count=data.profiles.length
+$('scrub').max=count-1
+let paths=''
+for(let i=0;i<=4;i++)paths+='<path d="M0 '+yPos(i/4)+' h1294" stroke="#344044" vector-effect="non-scaling-stroke"/>'
+for(let i of [1,0,2]){
+ const trace=data.profiles.map((a,j)=>j+','+yPos(a[i+1]).toFixed(1)).join(' ')
+ paths+='<polyline fill="none" opacity="'+(i===1?.64:.9)+'" stroke="'+colors[i]+'" stroke-width="1.1" vector-effect="non-scaling-stroke" points="'+trace+'"/>'
+}
+graph.innerHTML=paths+'<line id="probe" x1="0" x2="0" y1="0" y2="150" stroke="white" vector-effect="non-scaling-stroke"/>'+colors.map((c,j)=>'<circle id="read'+j+'" r="4" fill="'+c+'" stroke="#101418"/>').join('')
+function graphAt(i){
+ i=Math.max(0,Math.min(count-1,Math.round(i)))
+ $('scrub').value=i
+ const sample=data.profiles[i]
+ $('probe').setAttribute('x1',i)
+ $('probe').setAttribute('x2',i)
+ $('legend').innerHTML=colors.map((c,j)=>{
+   const dot=$('read'+j)
+   dot.setAttribute('cx',i)
+   dot.setAttribute('cy',yPos(sample[1+j]))
+   return '<span style="color:'+c+'">'+namesOfLines[j]+' '+sample[1+j].toFixed(3)+'</span>'
+ }).join('')+'<a href="../Island-Westbound.html?s='+sample[0]+'" title="Walk from this point" class="trackInfo">'+distance(sample[0])+' ↗</a>'
+ $('scrub').setAttribute('aria-valuetext',$('legend').textContent)
+}
+$('scrub').oninput=e=>graphAt(+e.currentTarget.value)
+$('scrub').onpointermove=e=>{
+ if(e.pointerType==='mouse'&&!e.buttons){
+  const box=e.currentTarget.getBoundingClientRect()
+  graphAt((count-1)*(e.clientX-box.x)/box.width)
+ }
+}
+for(const [i,label] of labels.entries()){
+ if(!data.groups[i].length)continue
+ const button=document.createElement('button')
+ button.innerHTML=label+'<small>'+pad(data.groups[i].length)+'</small>'
+ button.dataset.mode=i
+ button.onclick=()=>show(i,memory[i])
+ $('modes').append(button)
+}
+function explain(){
+ const recording=(i,done,elapsed,frames)=>{
+   const loc=data.groups[i].at(-1)
+   if(!loc)return ''
+   let text=done?'Chrome reached Central in '+stamp(elapsed)+' at '+(i===5?'3.9':'1.55')+' m/s, rendering '+frames.toLocaleString('en-US')+' frames. ':'The offline run has reached '+distance(loc.s)+'. '
+   if(data.groups[5].length)text+=i===5?'This run uses the revised build with clearance for leaning trees and a repositioned utility cover. ':'The walking run began before the final adjustment to tree clearance and a utility cover. See Full jog for the revised build. '
+   return text+'Balanced quality, 1280 × 720, one image every 80 m.'
+ }
+ const notes=[
+  ['The westbound route','These 19 camera positions span the tram corridor from North Point Road to Pottinger Street. Select a picture to open it at 1920 × 1080. Walk here restores the camera position and starts a fresh traffic cycle.','See the continuous walk','#walk'],
+  ['Reading the highlights','The percentages count pixels with all channels at or above 250, or all at or below 5, on an 8-bit scale. Across the 27 High captures, the largest fractions were '+data.maximumHighlights.toFixed(4)+'% and '+data.maximumShadows.toFixed(4)+'%.','Inspect the frame readings','views/metrics.json'],
+  [data.completed?'One uninterrupted walk':'Walk in progress',recording(2,data.completed,data.elapsed,data.frames),'Read the browser log','traversal/run.json'],
+  ['What changes under the awning','All four renders use identical exposure, sun, shadows and reflections. Ambient uses the baseline sky and hemisphere. The first and second fields add successive world-space light estimates. Full lighting also includes local occlusion and colour transfer. Δ is the mean absolute change per channel on the 0–255 scale.','Inspect the measurements','lighting/study.json'],
+  ['A walk in 14 shots','The film follows the browser scene through several districts, including a 13.5-second crossing on foot. The capture advanced in fixed steps of 1/60 s for a smooth 1080p export. Interactive frame rates depend on the GPU.','Open the MP4','../Island-Westbound-preview.mp4'],
+  [data.jogComplete?'End to end at a jog':'Jog in progress',recording(5,data.jogComplete,data.jogElapsed,data.jogFrames),'Read the browser log','jog/run.json']
+ ]
+ const [title,text,label,href]=notes[mode]
+ $('subhead').textContent=title
+ $('explanation').textContent=text
+ $('more').textContent=label+' ↗'
+ $('more').href=href
+}
+function applySplit(){
+ $('comparison').style.setProperty('--at',$('slider').value+'%')
+}
+$('slider').oninput=applySplit
+$('variant').onchange=()=>renderCaption()
+function compare(item){
+ const [a,b,k]=variants[+$('variant').value]
+ for(const [tag,key,img] of [['tagA',a,'left'],['tagB',b,'right']]){
+  $(tag).textContent=names[key]
+  $(img).src='lighting/'+item.results[key].jpg
+  $(img).alt=item.title+' · '+names[key]
+ }
+ return ['Gain '+item.results.full.actual.toFixed(2)+'×','Δ '+item[k].absoluteMean.toFixed(2)+' / 255']
+}
+function renderCaption(){
+ const item=chosen()
+ const cn=item.cn?'<span class="zh" lang="zh-HK">'+item.cn+'</span>':''
+ $('count').innerHTML='<strong>'+pad(index+1)+'</strong> / '+pad(data.groups[mode].length)
+ $('title').innerHTML=item.title+cn
+ $('jump').hidden=!item.href
+ if(item.href)$('jump').href=item.href
+ $('note').textContent=item.note||'Choose a chapter to seek or use Walk here to explore the same location in 3D.'
+ const info=mode===4?[stamp(item.start)+' – '+stamp(item.end),'1080p','60 fps']:[distance(item.s),item.road]
+ if(mode===0||mode===1){
+  info.push('Gain '+item.gain.toFixed(2)+'×','HDR peak '+item.max.toFixed(2))
+  if(mode===1)info.push('Light '+item.white.toFixed(4)+'%','Dark '+item.black.toFixed(4)+'%')
+ }
+ if(mode===2||mode===5)info.push(item.time||'00:00',item.frames?item.frames.toLocaleString('en-US')+' frames':'Start')
+ if(mode===3)info.push(...compare(item))
+ $('details').innerHTML=info.map(v=>'<span>'+v+'</span>').join('')
+ graphAt(((item.s??data.groups[0].find(v=>v.title===item.title)?.s??0)-2)/4)
+}
+function show(m,n,seek=true){
+ if(!data.groups[m]?.length){m=0;n=0}
+ const all=data.groups[m]
+ const newMode=m!==mode
+ const old=list.children[index]
+ if(old)old.removeAttribute('aria-current')
+ mode=m
+ index=((n%all.length)+all.length)%all.length
+ memory[m]=index
+ if(newMode){
+  if(mode!==4)film.pause()
+  $('comparison').hidden=$('compareForm').hidden=$('exposure').hidden=mode!==3
+  $('repairs').hidden=mode!==1||!data.repairs
+  if(!$('repairs').hidden)for(const a of $('repairs').querySelectorAll('a:has(img)'))if(!a.firstElementChild.src)a.firstElementChild.src=a.href
+  film.hidden=mode!==4
+  $('open').hidden=mode===3||mode===4
+  for(const btn of $('modes').children){
+    const k=+btn.dataset.mode
+    btn.classList.toggle('active',m===k)
+    btn.setAttribute('aria-pressed',String(m===k))
+    if(k===m)$('modes').scrollLeft=btn.offsetLeft-$('modes').offsetLeft-24
+  }
+  list.replaceChildren()
+  for(const [i,v] of all.entries()){
+    const row=document.createElement('button')
+    row.className='row'
+    const detail=mode===4?stamp(v.start):distance(v.s)+(mode===2||mode===5?' · '+(v.time||'00:00'):'')
+    row.innerHTML='<img width="192" height="108" src="'+v.thumb+'" alt=""><span>'+v.title+'<small>'+detail+'</small></span>'
+    row.onclick=()=>show(m,i)
+    list.append(row)
+  }
+  explain()
+ }
+ const item=chosen()
+ const active=list.children[index]
+ active.setAttribute('aria-current','true')
+ if(mode<3||mode===5){
+  $('open').href=$('photo').src=item.src
+  $('photo').alt=item.title+' · '+item.note
+ }else if(mode===4&&seek){
+  if(!film.hasAttribute('src')){
+   film.src='../Island-Westbound-preview.mp4'
+   film.preload='metadata'
+   film.poster=all[0].src
+   film.load()
+  }
+  film.currentTime=item.start
+ }
+ renderCaption()
+ const hash='#'+keys[m]+'/'+(index+1)
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ const a=active.getBoundingClientRect(),b=list.getBoundingClientRect()
+ if(a.top<b.top||a.bottom>b.bottom)list.scrollTop+=a.top-b.top-b.height*.3
+ if(a.left<b.left||a.right>b.right)list.scrollLeft+=a.left-b.left-12
+}
+film.ontimeupdate=()=>{
+ if(mode!==4||film.seeking)return
+ const i=data.groups[4].findIndex(v=>v.start<=film.currentTime&&film.currentTime<v.end)
+ if(i>=0&&i!==index)show(4,i,false)
+}
+const step=d=>show(mode,index+d)
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|VIDEO)$/.test(e.target.tagName))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+})
+function hashChange(){
+ const [key,n]=location.hash.slice(1).split('/')
+ const pos=keys.indexOf(key)
+ show(pos>0?pos:0,/^[0-9]{1,3}$/.test(n)&&Number(n)>0?Number(n)-1:0)
+}
+window.onhashchange=hashChange
+hashChange()
+</script>
+</body>
+</html>

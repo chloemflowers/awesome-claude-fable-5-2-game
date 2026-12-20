@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Physics Broadphase Benchmark</title>
+        <style>
+            body {
+                background: #15191f;
+                color: #e8edf2;
+                font: 14px/1.5 system-ui, sans-serif;
+                margin: 2rem;
+            }
+            pre {
+                background: #202630;
+                overflow: auto;
+                padding: 1rem;
+                white-space: pre-wrap;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Physics Broadphase Benchmark</h1>
+        <p>
+            CPU physics timing in the fixed-step engine. The runner compares
+            sweep-and-prune with a dynamic AABB tree. No renderer is used.
+            Workloads include synthetic layouts, the project performance scene,
+            and a mixed sparse, clustered, stacked, and moving physics scene.
+        </p>
+        <p>
+            <a href="./query-broadphase.html">Open the 3D query benchmark</a>
+            · <a href="../2d/collision-broadphase-2d.html">Open the 2D collision benchmark</a>
+        </p>
+        <pre id="results">Preparing benchmark…</pre>
+        <p id="save-status" role="status">
+            Result will save automatically when the run completes.
+        </p>
+        <button id="retry-save" type="button" hidden>Retry Save</button>
+        <script type="module">
+            import { SavePhysicsBenchmarkResult } from "../benchmark-result-client.js";
+
+            const resultsElement = document.querySelector("#results");
+            const saveStatusElement = document.querySelector("#save-status");
+            const retrySaveButton = document.querySelector("#retry-save");
+            let completedReport = null;
+            resultsElement.textContent = "Loading benchmark modules…";
+
+            try {
+                const [
+                    { Engine },
+                    { Profiler },
+                    baseline,
+                    { RunAlternatingPhysicsBenchmarkCaptures },
+                ] = await Promise.all([
+                    import("../../../core/engine.js"),
+                    import("../../../diagnostics/profiling/profiler.js"),
+                    import("./physics-benchmark.js"),
+                    import("../physics-benchmark-capture-runner.js"),
+                ]);
+                const {
+                    CreatePhysicsBenchmarkSceneFromDocument,
+                    CreatePhysicsBenchmarkScene,
+                    PhysicsBaselineLayouts,
+                    PhysicsBaselineBodyCounts,
+                    PhysicsBaselineSampleFrames,
+                    PhysicsBaselineWarmupFrames,
+                    PhysicsBroadphaseBenchmarkCaptures,
+                    PhysicsBroadphaseBenchmarkStrategies,
+                    AssessPhysicsBroadphaseBenchmark,
+                    SummarizePhysicsBroadphaseCaptures,
+                    SummarizePhysicsBaseline,
+                } = baseline;
+                const frameCount =
+                    PhysicsBaselineWarmupFrames + PhysicsBaselineSampleFrames;
+
+                async function SaveCompletedReport(benchmarkId) {
+                    if (!completedReport) {
+                        return;
+                    }
+
+                    retrySaveButton.hidden = true;
+                    retrySaveButton.disabled = true;
+                    saveStatusElement.textContent = "Saving benchmark result…";
+
+                    try {
+                        const result = await SavePhysicsBenchmarkResult(
+                            benchmarkId,
+                            completedReport,
+                        );
+                        saveStatusElement.textContent =
+                            `Saved result to ${result.path}.`;
+                    } catch (error) {
+                        saveStatusElement.textContent =
+                            `Could not save result: ${error.message}`;
+                        retrySaveButton.hidden = false;
+                        retrySaveButton.disabled = false;
+                    }
+                }
+
+                retrySaveButton.addEventListener("click", () => {
+                    void SaveCompletedReport("collision-broadphase");
+                });
+
+                const benchmarkSceneDocuments = new Map();
+                for (const [layout, fileName] of [
+                    ["performance-test", "performance-test.scene.json"],
+                    ["physics-stress-test", "physics-stress-test.scene.json"],
+                ]) {
+                    const response = await fetch(
+                        new URL(`../../../../assets/scenes/${fileName}`, document.baseURI),
+                    );
+                    if (!response.ok) {
+                        throw new Error(`Could not load ${fileName}.`);
+                    }
+                    benchmarkSceneDocuments.set(layout, await response.json());
+                }
+
+                async function RunScenario(bodyCount, layout, strategy) {
+                    const scene =
+                        benchmarkSceneDocuments.has(layout)
+                            ? CreatePhysicsBenchmarkSceneFromDocument(
+                                  benchmarkSceneDocuments.get(layout),
+                                  { strategy },
+                              )
+                            : CreatePhysicsBenchmarkScene(
+                                  bodyCount,
+                                  { layout, strategy },
+                              );
+                    const profiler = new Profiler({ maxFrames: frameCount });
+                    const engine = new Engine(
+                        { Render() {} },
+                        (deltaTime, elapsedTime, diagnostics) =>
+                            scene.FixedUpdate(
+                                deltaTime,
+                                elapsedTime,
+                                diagnostics,
+                            ),
+                        () => {},
+                        { profiler },
+                    );
+
+                    engine.Start();
+                    try {
+                        const frames = await new Promise((resolve, reject) => {
+                            const poll = () => {
+                                const capturedFrames = profiler.GetFrames();
+                                if (capturedFrames.length >= frameCount) {
+                                    engine.Stop();
+                                    resolve(capturedFrames);
+                                    return;
+                                }
+                                if (!engine.IsRunning) {
+                                    reject(
+                                        new Error(
+                                            "Engine stopped before capture completed.",
+                                        ),
+                                    );
+                                    return;
+                                }
+                                requestAnimationFrame(poll);
+                            }
+                            requestAnimationFrame(poll);
+                        });
+
+                        return SummarizePhysicsBaseline(frames);
+                    } finally {
+                        engine.Stop();
+                        scene.Dispose();
+                    }
+                }
+
+                const report = {
+                    browser: navigator.userAgent,
+                    logicalProcessors: navigator.hardwareConcurrency ?? null,
+                    fixedStepSeconds: 1 / 60,
+                    maximumStepsPerFrame: 5,
+                    scenarios: [],
+                    comparison: null,
+                };
+                resultsElement.textContent = JSON.stringify(report, null, 2);
+
+                const workloadScenarios = [
+                    ...PhysicsBaselineLayouts.flatMap((layout) =>
+                        PhysicsBaselineBodyCounts.map((bodyCount) => ({
+                            layout,
+                            bodyCount,
+                        })),
+                    ),
+                    ...[...benchmarkSceneDocuments.keys()].map((layout) => ({
+                        layout,
+                        bodyCount: 200,
+                    })),
+                ];
+                const scenarioCaptures =
+                    await RunAlternatingPhysicsBenchmarkCaptures({
+                        scenarios: workloadScenarios,
+                        strategies: PhysicsBroadphaseBenchmarkStrategies,
+                        captureCount: PhysicsBroadphaseBenchmarkCaptures,
+                        runCapture: ({ bodyCount, layout }, strategy) =>
+                            RunScenario(bodyCount, layout, strategy),
+                        onProgress: ({
+                            completedCaptures,
+                            totalCaptures,
+                            scenario: { bodyCount, layout },
+                            strategy,
+                            captureIndex,
+                        }) => {
+                            resultsElement.textContent =
+                                `Capture ${completedCaptures + 1}/${totalCaptures}: ` +
+                                `${layout}, ${bodyCount} dynamic bodies, ` +
+                                `${strategy}, run ${captureIndex + 1}/` +
+                                `${PhysicsBroadphaseBenchmarkCaptures}\n\n` +
+                                JSON.stringify(report, null, 2);
+                        },
+                    });
+                report.scenarios = scenarioCaptures.flatMap(
+                    ({ scenario, capturesByStrategy }) =>
+                        PhysicsBroadphaseBenchmarkStrategies.map(
+                            (strategy) =>
+                                SummarizePhysicsBroadphaseCaptures({
+                                    ...scenario,
+                                    strategy,
+                                    captures: capturesByStrategy.get(strategy),
+                                }),
+                        ),
+                );
+                report.comparison = AssessPhysicsBroadphaseBenchmark(
+                    report.scenarios,
+                );
+                report.note =
+                    "Recommendation only. The default broadphase is unchanged.";
+                resultsElement.textContent = JSON.stringify(report, null, 2);
+                completedReport = report;
+                await SaveCompletedReport("collision-broadphase");
+            } catch (error) {
+                resultsElement.textContent = error.stack ?? error.message;
+                saveStatusElement.textContent =
+                    "The run did not complete, so no result was saved.";
+            }
+        </script>
+    </body>
+</html>

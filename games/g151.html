@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustwake · Film room</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff8e8;--dark:#141519;--tone:#ff582c;font:600 clamp(13px,1.04vw,23px)/1.3 "Segoe UI",sans-serif;color:var(--paper);background:var(--dark)}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+button,a{color:inherit;cursor:pointer;text-decoration:none;font:inherit;background:none;border:0;padding:0}
+button:hover,a:hover{color:var(--tone)}
+button[hidden]{display:none}
+header,nav,footer,footer>div,.stamp,.jump{display:flex;align-items:center}
+header,footer{padding:1.08em 2.6vw;justify-content:space-between;gap:1.5em}
+header{border-bottom:1px solid #ffffff24}
+.stamp{font:italic 900 1.48em/1 "Arial Black",sans-serif;letter-spacing:-.06em}
+.stamp:before{content:'';width:1em;height:1em;background:#ff4b21;clip-path:polygon(0 100%,62% 0,87% 0,47% 58%,100% 16%,73% 100%,45% 100%,58% 67%,21% 100%);margin-right:.34em}
+nav{gap:2vw}
+nav a{position:relative;padding:.4em 0;color:#e9e3daaf}
+nav a[aria-current]{color:var(--paper)}
+nav a[aria-current]:after{content:'';position:absolute;inset:auto 0 -.45em;height:.21em;background:var(--tone)}
+.jump{font:italic 900 1.04em "Arial Black",sans-serif;letter-spacing:-.03em;background:var(--paper);color:#141519;padding:.54em 1.24em;clip-path:polygon(.4em 0,100% 0,calc(100% - .4em) 100%,0 100%)}
+.jump:hover{background:var(--tone);color:var(--dark)}
+main{min-width:0;min-height:0;background:#0b0b0e;display:grid;place-items:center;container-type:size;overflow:hidden}
+#picture{display:block;overflow:hidden;width:100%;height:100%;cursor:pointer}
+.film #picture{width:min(100cqw,177.7778cqh);height:min(100cqh,56.25cqw)}
+#frame{display:block;width:100%;height:100%;object-fit:contain}
+.zoom #frame{width:400%;height:400%}
+footer{border-top:1px solid #ffffff1a;gap:1.75em}
+footer>div{gap:.64em}
+footer button{display:grid;place-items:center;min-width:2.4em;height:2.6em}
+footer svg{width:1.38em;fill:currentColor}
+#play{border-radius:50%;background:var(--tone);color:#131419;width:3em;height:3em}
+#play:hover{background:var(--paper)}
+.playing .on,#play:not(.playing) .off{display:none}
+#caption{min-width:14em;max-width:22em;font-weight:750;letter-spacing:-.017em}
+#num{color:#d6d3cd;min-width:5.15em;text-align:right;font-variant-numeric:tabular-nums}
+#sheet,#file{white-space:nowrap;font-size:.95em}
+input{min-width:2em;flex:1;cursor:pointer;appearance:none;height:2.5em;background:transparent}
+input::-webkit-slider-runnable-track{height:.34em;background:linear-gradient(to right,var(--tone) var(--pct),#ffffff38 var(--pct))}
+input::-webkit-slider-thumb{appearance:none;width:1.16em;height:1.16em;margin-top:-.41em;border-radius:100%;background:var(--paper)}
+input::-moz-range-track{height:.34em;background:linear-gradient(to right,var(--tone) var(--pct),#ffffff38 var(--pct))}
+input::-moz-range-thumb{background:var(--paper);border:none}
+@media(max-width:960px){
+ header{flex-wrap:wrap;gap:.7em;padding-block:.82em;min-width:0}
+ nav{order:3;width:100%;justify-content:space-between;gap:1.25em;overflow:auto;padding-bottom:.4em}
+ nav a{white-space:nowrap}
+ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.48em .72em;min-width:0}
+ footer>div{grid-area:2/1/3/2}
+ input{grid-area:2/2/3/3;margin:0}
+ #caption{grid-area:1/1/2/4;min-width:0}
+ #num{grid-area:1/4/2/5}
+ #file{grid-area:2/4/3/5}
+ #sheet{grid-area:2/3/3/4}
+ input{width:100%}
+ footer>div{gap:.1em}
+}
+@media(max-width:374px){
+ footer{gap:.48em .45em;font-size:12px}
+ footer button{min-width:2em}
+ footer>div{gap:0}
+}
+@media(max-height:530px){
+ header{flex-wrap:nowrap;gap:1.1em;padding-block:.48em}
+ nav{order:0;min-width:0;gap:1em;scrollbar-width:none}
+ .jump{white-space:nowrap}
+ footer{display:flex;padding-block:.38em;font-size:.91em}
+ input{flex:1;min-width:1em}
+ #caption{display:none}
+ #num{min-width:4.25em}
+}
+</style>
+<header><span class="stamp">DUSTWAKE</span><nav aria-label="Collection"></nav><a href="../dist/index.html" class="jump">Play game ↗</a></header>
+<main><div id="picture"><img id="frame" alt="Freeride Descent game capture"></div></main>
+<footer>
+<div>
+<button id="prev" aria-label="Previous" title="Previous · Left arrow"><svg viewBox="0 0 24 24"><path d="M4 5h2v14H4zM19 4 7 12l12 8z"/></svg></button>
+<button id="play" aria-label="Play" title="Play or pause · Space"><svg viewBox="0 0 24 24"><path class="on" d="M6 3v18l15-9Z"/><path class="off" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+<button id="next" aria-label="Next" title="Next · Right arrow"><svg viewBox="0 0 24 24"><path d="M18 5h2v14h-2zM5 4v16l12-8Z"/></svg></button>
+</div><span id="caption"></span><input type="range" min="0" aria-label="Frame"><span id="num"></span><button id="sheet">Full sheet</button><a id="file" target="_blank" rel="noopener">Open PNG ↗</a>
+</footer>
+<script>(function viewer(data){
+  const find=s=>document.querySelector(s)
+  const deck=find('#frame'),pad=n=>String(n).padStart(2,'0')
+  const play=find('#play'),range=find('input'),grid=find('#sheet')
+  let group,n=0,whole=false,timer,source,loaded=new Image()
+  function stop(){
+    clearTimeout(timer)
+    timer=null
+    play.setAttribute('aria-label','Play')
+    play.classList.remove('playing')
+  }
+  function position(){
+    const count=group.count
+    const index=group.film?Math.floor(n/16):n
+    const file=group.film?group.items[index]:group.items[n][0]
+    if(source!==file){
+      source=file
+      deck.src=file
+      find('#file').href=file
+      const next=group.items[index+1]
+      if(next)loaded.src=group.film?next:next[0]
+    }
+    const cell=!!group.film&&!whole
+    find('main').classList.toggle('film',!!group.film)
+    find('main').classList.toggle('zoom',cell)
+    const x=n%4,y=Math.floor(n%16/4)
+    deck.style.transform=cell?'translate('+(-25*x)+'%,'+(-25*y)+'%)':'none'
+    let label
+    if(group.film){
+      const t=n*.5
+      label=(group.key==='director'?'Gravewind / Director':group.label+' / Helmet')+' • '+
+        (whole?'Sheet '+(index+1):Math.floor(t/60)+':'+pad(Math.floor(t%60))+(n%2?'.5':'.0'))
+    }else label=group.items[n][1]
+    find('#caption').textContent=label
+    find('#num').textContent=whole?(index+1)+' / '+group.items.length:(n+1)+' / '+count
+    range.max=whole?group.items.length-1:count-1
+    range.value=whole?index:n
+    range.style.setProperty('--pct',100*Number(range.value)/Number(range.max)+'%')
+    grid.hidden=!group.film
+    grid.textContent=whole?'Single frame':'Full sheet'
+  }
+  function step(dir){
+    const delta=whole?16:1
+    n+=delta*dir
+    if(n>=group.count)n=0
+    if(n<0)n=whole?16*Math.floor((group.count-1)/16):group.count-1
+    position()
+  }
+  const alternate=key=>key==='director'?'gravewind':key==='gravewind'?'director':''
+  function select(hash){
+    const [key,time]=hash.split('/')
+    const sameRun=group&&key===alternate(group.key)
+    const cursor=Number.isFinite(Number(time))?Math.round(+time*2):sameRun?n:0
+    const keepGrid=!!sameRun&&time===undefined&&whole
+    stop()
+    group=data.find(g=>g.key===key)||data[0]
+    document.documentElement.style.setProperty('--tone',group.ink||'#ff582c')
+    for(const a of document.querySelectorAll('nav a')){
+      if(a.hash==='#'+group.key){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'nearest',block:'nearest'})}
+      else a.removeAttribute('aria-current')
+    }
+    n=group.film?Math.min(group.count-1,Math.max(0,cursor)):0
+    whole=keepGrid
+    if(whole)n-=n%16
+    position()
+  }
+  for(const g of data){
+    const link=document.createElement('a')
+    link.href='#'+g.key
+    link.textContent=g.label
+    if(alternate(g.key))link.title='Change camera at the same time · C'
+    find('nav').append(link)
+  }
+  find('#prev').onclick=()=>{stop();step(-1)}
+  find('#next').onclick=()=>{stop();step(1)}
+  grid.onclick=()=>{
+    stop()
+    whole=!whole
+    if(whole)n-=n%16
+    position()
+  }
+  find('#picture').onclick=e=>{
+    if(whole){
+      stop()
+      const r=e.currentTarget.getBoundingClientRect()
+      const cell=(v,size)=>Math.max(0,Math.min(3,Math.floor(4*v/size)))
+      n=Math.min(group.count-1,n+4*cell(e.clientY-r.top,r.height)+cell(e.clientX-r.left,r.width))
+      whole=false
+      position()
+    }else play.click()
+  }
+  range.oninput=()=>{
+    stop()
+    n=Number(range.value)*(whole?16:1)
+    position()
+  }
+  play.onclick=()=>{
+    if(timer)return stop()
+    const delta=whole?16:1
+    if(n+delta>=group.count){n=0;position()}
+    play.setAttribute('aria-label','Pause')
+    play.classList.add('playing')
+    const tick=()=>{
+      if(n+delta>=group.count)return stop()
+      step(1)
+      schedule()
+    }
+    const schedule=()=>timer=setTimeout(tick,group.film&&!whole?500:group.key==='timeline'?1450:2900)
+    schedule()
+  }
+  addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault()
+      stop()
+      step(e.key==='ArrowLeft'?-1:1)
+    }else if(e.code==='KeyC'&&alternate(group.key)){
+      e.preventDefault()
+      location.hash=alternate(group.key)
+    }else if(e.code==='Space'){
+      e.preventDefault()
+      play.click()
+    }
+  })
+  addEventListener('hashchange',()=>select(location.hash.slice(1)))
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+  select(location.hash.slice(1))
+})([{"key":"photos","label":"Highlights","items":[["shots/contact.jpg","Vesper Mesa · 16 views"],["timeline/1520_title.jpg","Dustwake • Opening shot"],["timeline/1520_face.jpg","The three lines"],["shots/summit.jpg","Summit deck"],["shots/crest.jpg","Crow’s Walk"],["timeline/1520_drop.jpg","Heading for Sun Skip"],["shots/sun-skip.jpg","First flight"],["shots/fork.jpg","Split Horn"],["shots/first-light.jpg","Honeycomb • First Light"],["timeline/1506_wear.jpg","Honeycomb • Sweet Spot"],["shots/flint-flume.jpg","Splinter • Flint Flume"],["shots/dry-creek.jpg","Splinter • Dry Creek"],["shots/dead-air.jpg","Gravewind • Dead Air"],["shots/divide.jpg","Gravewind • The Divide"],["shots/black-bell.jpg","Gravewind • Black Bell"],["timeline/1537_whip.jpg","Tailwhip and 360 over Black Bell"],["timeline/1501_profile.jpg","Reading the approach"],["shots/the-mouth.jpg","Gravewind • The Mouth"],["training/c3.jpg","Learning the gap combo"],["timeline/1510_canyon.jpg","Reviewing a short landing"],["timeline/1432_guide.jpg","Following a ghost"],["shots/runout.jpg","Curtain Call"],["shots/finish.jpg","Through the tape"],["timeline/1514_pick.jpg","The judges’ marks"],["timeline/1514_target.jpg","Back to the jump"],["challenges/earned.jpg","The last reward"]],"count":26},{"key":"timeline","label":"Timeline","items":[["timeline/0946_pole.jpg","09:46  /  pole"],["timeline/0947_first.jpg","09:47  /  first"],["timeline/0951_three_pilots.jpg","09:51  /  three pilots"],["timeline/0954_crowd.jpg","09:54  /  crowd"],["timeline/0954_start_deck.jpg","09:54  /  start deck"],["timeline/0957_lens.jpg","09:57  /  lens"],["timeline/1005_sun.jpg","10:05  /  sun"],["timeline/1010_gap.jpg","10:10  /  gap"],["timeline/1017_air.jpg","10:17  /  air"],["timeline/1017_nohands.jpg","10:17  /  nohands"],["timeline/1017_spin.jpg","10:17  /  spin"],["timeline/1041_deck.jpg","10:41  /  deck"],["timeline/1041_pause.jpg","10:41  /  pause"],["timeline/1041_ride.jpg","10:41  /  ride"],["timeline/1041_survey.jpg","10:41  /  survey"],["timeline/1041_title.jpg","10:41  /  title"],["timeline/1049_gapboard.jpg","10:49  /  gapboard"],["timeline/1049_replay.jpg","10:49  /  replay"],["timeline/1049_wake.jpg","10:49  /  wake"],["timeline/1049_wheelshadow.jpg","10:49  /  wheelshadow"],["timeline/1058_low.jpg","10:58  /  low"],["timeline/1058_valley.jpg","10:58  /  valley"],["timeline/1104_arrival.jpg","11:04  /  arrival"],["timeline/1104_drone.jpg","11:04  /  drone"],["timeline/1104_standings.jpg","11:04  /  standings"],["timeline/1104_turn.jpg","11:04  /  turn"],["timeline/1114_fork.jpg","11:14  /  fork"],["timeline/1114_sunskip.jpg","11:14  /  sunskip"],["timeline/1114_tiers.jpg","11:14  /  tiers"],["timeline/1118_casing.jpg","11:18  /  casing"],["timeline/1118_retry.jpg","11:18  /  retry"],["timeline/1118_tip.jpg","11:18  /  tip"],["timeline/1121_changing.jpg","11:21  /  changing"],["timeline/1121_gravewind.jpg","11:21  /  gravewind"],["timeline/1123_crew.jpg","11:23  /  crew"],["timeline/1128_seams.jpg","11:28  /  seams"],["timeline/1129_gate.jpg","11:29  /  gate"],["timeline/1133_contact.jpg","11:33  /  contact"],["timeline/1133_ledge.jpg","11:33  /  ledge"],["timeline/1133_stones.jpg","11:33  /  stones"],["timeline/1140_cutglass.jpg","11:40  /  cutglass"],["timeline/1140_spine.jpg","11:40  /  spine"],["timeline/1140_talus.jpg","11:40  /  talus"],["timeline/1149_barspin.jpg","11:49  /  barspin"],["timeline/1149_kicker.jpg","11:49  /  kicker"],["timeline/1149_rift.jpg","11:49  /  rift"],["timeline/1157_blind.jpg","11:57  /  blind"],["timeline/1157_downhill.jpg","11:57  /  downhill"],["timeline/1157_mouth.jpg","11:57  /  mouth"],["timeline/1203_double.jpg","12:03  /  double"],["timeline/1203_panel.jpg","12:03  /  panel"],["timeline/1203_table.jpg","12:03  /  table"],["timeline/1214_fork.jpg","12:14  /  fork"],["timeline/1214_sage.jpg","12:14  /  sage"],["timeline/1214_sandstone.jpg","12:14  /  sandstone"],["timeline/1214_split.jpg","12:14  /  split"],["timeline/1221_eastern.jpg","12:21  /  eastern"],["timeline/1221_saddle.jpg","12:21  /  saddle"],["timeline/1221_western.jpg","12:21  /  western"],["timeline/1226_gap.jpg","12:26  /  gap"],["timeline/1226_grab.jpg","12:26  /  grab"],["timeline/1226_shade.jpg","12:26  /  shade"],["timeline/1235_kit.jpg","12:35  /  kit"],["timeline/1235_medal.jpg","12:35  /  medal"],["timeline/1235_opal.jpg","12:35  /  opal"],["timeline/1235_tiny.jpg","12:35  /  tiny"],["timeline/1235_worn.jpg","12:35  /  worn"],["timeline/1240_binding.jpg","12:40  /  binding"],["timeline/1240_ready.jpg","12:40  /  ready"],["timeline/1240_settingspad.jpg","12:40  /  settingspad"],["timeline/1240_volume.jpg","12:40  /  volume"],["timeline/1241_Back.jpg","12:41  /  Back"],["timeline/1241_Done.jpg","12:41  /  Done"],["timeline/1241_First.jpg","12:41  /  First"],["timeline/1241_Second.jpg","12:41  /  Second"],["timeline/1241_Two.jpg","12:41  /  Two"],["timeline/1247_bail.jpg","12:47  /  bail"],["timeline/1247_plain.jpg","12:47  /  plain"],["timeline/1247_split.jpg","12:47  /  split"],["timeline/1253_coach.jpg","12:53  /  coach"],["timeline/1253_overview.jpg","12:53  /  overview"],["timeline/1253_personal.jpg","12:53  /  personal"],["timeline/1253_reserved.jpg","12:53  /  reserved"],["timeline/1253_triggers.jpg","12:53  /  triggers"],["timeline/1258_brake.jpg","12:58  /  brake"],["timeline/1258_gap.jpg","12:58  /  gap"],["timeline/1258_roller.jpg","12:58  /  roller"],["timeline/1306_combo.jpg","13:06  /  combo"],["timeline/1306_flight.jpg","13:06  /  flight"],["timeline/1306_landed.jpg","13:06  /  landed"],["timeline/1306_touch.jpg","13:06  /  touch"],["timeline/1315_beds.jpg","13:15  /  beds"],["timeline/1315_divide.jpg","13:15  /  divide"],["timeline/1315_release.jpg","13:15  /  release"],["timeline/1315_spin.jpg","13:15  /  spin"],["timeline/1318_Deck0.jpg","13:18  /  Deck0"],["timeline/1318_Ground.jpg","13:18  /  Ground"],["timeline/1318_Hop.jpg","13:18  /  Hop"],["timeline/1318_Tape1.jpg","13:18  /  Tape1"],["timeline/1324_bell.jpg","13:24  /  bell"],["timeline/1324_clean.jpg","13:24  /  clean"],["timeline/1324_double.jpg","13:24  /  double"],["timeline/1328_field.jpg","13:28  /  field"],["timeline/1328_flip.jpg","13:28  /  flip"],["timeline/1328_sweep.jpg","13:28  /  sweep"],["timeline/1334_Film.jpg","13:34  /  Film"],["timeline/1335_Film.jpg","13:35  /  Film"],["timeline/1335_One.jpg","13:35  /  One"],["timeline/1335_Two.jpg","13:35  /  Two"],["timeline/1336_Film.jpg","13:36  /  Film"],["timeline/1336_One.jpg","13:36  /  One"],["timeline/1336_Two.jpg","13:36  /  Two"],["timeline/1336_cheer.jpg","13:36  /  cheer"],["timeline/1336_finish.jpg","13:36  /  finish"],["timeline/1342_flat.jpg","13:42  /  flat"],["timeline/1342_lean.jpg","13:42  /  lean"],["timeline/1342_phone.jpg","13:42  /  phone"],["timeline/1342_ridge.jpg","13:42  /  ridge"],["timeline/1342_shadow.jpg","13:42  /  shadow"],["timeline/1342_title.jpg","13:42  /  title"],["timeline/1350_clay.jpg","13:50  /  clay"],["timeline/1350_ledge.jpg","13:50  /  ledge"],["timeline/1350_tyres.jpg","13:50  /  tyres"],["timeline/1350_wall.jpg","13:50  /  wall"],["timeline/1357_back.jpg","13:57  /  back"],["timeline/1357_impact.jpg","13:57  /  impact"],["timeline/1357_lesson.jpg","13:57  /  lesson"],["timeline/1357_wake.jpg","13:57  /  wake"],["timeline/1405_release.jpg","14:05  /  release"],["timeline/1405_success.jpg","14:05  /  success"],["timeline/1405_tricks.jpg","14:05  /  tricks"],["timeline/1413_allstars.jpg","14:13  /  allstars"],["timeline/1414_blackbell.jpg","14:14  /  blackbell"],["timeline/1414_invert.jpg","14:14  /  invert"],["timeline/1414_target.jpg","14:14  /  target"],["timeline/1419_dusk.jpg","14:19  /  dusk"],["timeline/1419_midnight.jpg","14:19  /  midnight"],["timeline/1420_equipped.jpg","14:20  /  equipped"],["timeline/1420_unlocked.jpg","14:20  /  unlocked"],["timeline/1426_catch.jpg","14:26  /  catch"],["timeline/1426_crest.jpg","14:26  /  crest"],["timeline/1432_faster.jpg","14:32  /  faster"],["timeline/1432_guide.jpg","14:32  /  guide"],["timeline/1432_split.jpg","14:32  /  split"],["timeline/1439_fork.jpg","14:39  /  fork"],["timeline/1439_merge.jpg","14:39  /  merge"],["timeline/1439_sage.jpg","14:39  /  sage"],["timeline/1444_extension.jpg","14:44  /  extension"],["timeline/1444_frontflip.jpg","14:44  /  frontflip"],["timeline/1444_return.jpg","14:44  /  return"],["timeline/1449_lead.jpg","14:49  /  lead"],["timeline/1449_target.jpg","14:49  /  target"],["timeline/1449_times.jpg","14:49  /  times"],["timeline/1455_cockpit.jpg","14:55  /  cockpit"],["timeline/1455_front.jpg","14:55  /  front"],["timeline/1455_rift.jpg","14:55  /  rift"],["timeline/1501_berm.jpg","15:01  /  berm"],["timeline/1501_profile.jpg","15:01  /  profile"],["timeline/1506_touchdown.jpg","15:06  /  touchdown"],["timeline/1506_wear.jpg","15:06  /  wear"],["timeline/1510_canyon.jpg","15:10  /  canyon"],["timeline/1510_miss.jpg","15:10  /  miss"],["timeline/1510_review.jpg","15:10  /  review"],["timeline/1514_pick.jpg","15:14  /  pick"],["timeline/1514_target.jpg","15:14  /  target"],["timeline/1518_spill.jpg","15:18  /  spill"],["timeline/1518_standings.jpg","15:18  /  standings"],["timeline/1520_drop.jpg","15:20  /  drop"],["timeline/1520_face.jpg","15:20  /  face"],["timeline/1520_start.jpg","15:20  /  start"],["timeline/1520_title.jpg","15:20  /  title"],["timeline/1532_viewer.jpg","15:32  /  viewer"],["timeline/1537_event.jpg","15:37  /  event"],["timeline/1537_whip.jpg","15:37  /  whip"]],"count":174},{"key":"honeycomb","label":"Honeycomb","count":155,"items":["film/line0-00.jpg","film/line0-01.jpg","film/line0-02.jpg","film/line0-03.jpg","film/line0-04.jpg","film/line0-05.jpg","film/line0-06.jpg","film/line0-07.jpg","film/line0-08.jpg","film/line0-09.jpg"],"film":true,"ink":"#ffd241"},{"key":"splinter","label":"Splinter","count":157,"items":["film/line1-00.jpg","film/line1-01.jpg","film/line1-02.jpg","film/line1-03.jpg","film/line1-04.jpg","film/line1-05.jpg","film/line1-06.jpg","film/line1-07.jpg","film/line1-08.jpg","film/line1-09.jpg"],"film":true,"ink":"#54e0d3"},{"key":"gravewind","label":"Gravewind","count":158,"items":["film/line2-00.jpg","film/line2-01.jpg","film/line2-02.jpg","film/line2-03.jpg","film/line2-04.jpg","film/line2-05.jpg","film/line2-06.jpg","film/line2-07.jpg","film/line2-08.jpg","film/line2-09.jpg"],"film":true,"ink":"#ff592f"},{"key":"director","label":"Director","count":162,"items":["film/director/line2-00.jpg","film/director/line2-01.jpg","film/director/line2-02.jpg","film/director/line2-03.jpg","film/director/line2-04.jpg","film/director/line2-05.jpg","film/director/line2-06.jpg","film/director/line2-07.jpg","film/director/line2-08.jpg","film/director/line2-09.jpg","film/director/line2-10.jpg"],"film":true,"ink":"#ff592f"}])</script>
+</html>

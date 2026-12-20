@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020717">
+  <title>NEON OUROBOROS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2300edff' d='M20 0 40 20 20 40 0 20Zm0 10L10 20l10 10 10-10Z' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="cabinet" data-mode="attract">
+  <canvas id="arena" aria-label="Neon Ouroboros arcade arena"></canvas>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M1 2h22l-2.5 13L12 23l-8.5-8Z"/>
+        <path fill="#063160" d="m5 6 7 4 7-4-1.5 7-5.5 5-5.5-5Z"/>
+        <path fill="#fff" d="M3 3h17L6 5Z"/><path fill="#42edff" d="m12 10 3 2-3 3-3-3Z"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="m12 0 2.3 7.3L21 3l-4.3 6.7L24 12l-7.3 2.3L21 21l-6.7-4.3L12 24l-2.3-7.3L3 21l4.3-6.7L0 12l7.3-2.3L3 3l6.7 4.3Z"/>
+        <path fill="#fffde2" d="m12 6 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/>
+      </symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M10 1h11l-8 9h8L4 24l5-11H3Z"/></symbol>
+      <symbol id="halo" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 11A9 9 0 0 1 18 5l-3 1A6.5 6.5 0 0 0 6 10Zm18 2a9 9 0 0 1-15 6l3-1a6.5 6.5 0 0 0 9-4Z"/>
+        <path d="m0 17 9-6 3-4 3 2 9-2-9 6-3 4-3-2Z"/>
+      </symbol>
+      <!-- Tabular display numerals share the cuts of the title lettering. -->
+      <g id="d0" fill-rule="evenodd"><path d="M0 6 6 0h14v22l-6 6H0Zm6 2v14h6l2-2V6H8Z"/></g>
+      <path id="d1" d="M2 6 9 0h7v28H9V7l-7 5Z"/>
+      <path id="d2" d="M0 6 6 0h14v12l-5 5-9 2v3h14l-2 6H0V15l14-4V6Z"/>
+      <path id="d3" d="M0 6 6 0h14v11l-4 3 4 2v6l-6 6H0l2-6h10l2-2v-3H5v-6h9V6Z"/>
+      <path id="d4" d="M7 0h7L6 15h7V8h6v7h2v5h-2v8h-6v-8H0v-6Z"/>
+      <path id="d5" d="M0 0h20l-2 6H6v5h14v11l-6 6H0l2-6h10l2-2v-3H0Z"/>
+      <path id="d6" fill-rule="evenodd" d="M0 6 6 0h14l-2 6H8L6 8v3h14v11l-6 6H0Zm6 10v6h6l2-2v-4Z"/>
+      <path id="d7" d="M0 0h20v6L9 28H2L14 6H0Z"/>
+      <path id="d8" fill-rule="evenodd" d="M0 6 6 0h14v11l-4 3 4 2v6l-6 6H0V17l4-3-4-2Zm6 2v3h8V6H8Zm0 9v5h6l2-2v-3Z"/>
+      <path id="d9" fill-rule="evenodd" d="M20 22 14 28H0l2-6h10l2-2v-3H0V6l6-6h14Zm-6-10V6H8L6 8v4Z"/>
+      <path id="dcomma" d="M0 22h6v6l-6 6Z"/>
+      <path id="dtimes" d="m0 12 4-4 6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6Z"/>
+      <symbol id="forward" viewBox="0 0 32 24"><path d="M0 1h9l10 11L9 23H0l10-11zM13 1h9l10 11-10 11h-9l10-11z" fill="currentColor"/></symbol>
+      <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 2h12v2h4v3q0 6-6 6l-3 3v3h5v3H6v-3h5v-3l-3-3Q2 13 2 7V4h4zm0 4H4q0 4 3 5zm12 0-1 5q3-1 3-5z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+  <section id="hud" hidden aria-label="Game status">
+    <div class="score banner">
+      <div class="cap">Score</div>
+      <strong class="digits"><span id="score">000,000</span></strong>
+      <div class="combo">
+        <b class="digits"><span id="combo">×1</span></b>
+        <div class="meter"><i id="decay"></i></div><em>Fever</em>
+      </div>
+    </div>
+    <div class="wave">
+      <div class="cap">Wave <b class="digits"><span id="wave">01</span></b></div>
+      <div class="meter"><i id="phase"></i></div>
+    </div>
+    <div class="record banner">
+      <div class="cap"><svg><use href="#trophy"/></svg> High score</div>
+      <strong class="digits"><span id="record">000,000</span></strong>
+    </div>
+    <div class="systems banner">
+      <div class="charges"><div id="shields"></div>Shields</div>
+      <div class="power">
+        <span><svg><use href="#bolt"/></svg>Boost</span>
+        <div class="cells"><i id="boost"></i></div>
+      </div>
+    </div>
+    <div class="weapons banner">
+      <div class="charges">Nova<div id="novas"></div></div>
+      <div class="power">
+        <div class="cells"><i id="drive"></i></div>
+        <span>Overdrive<svg><use href="#halo"/></svg></span>
+      </div>
+    </div>
+    <div id="performance" hidden></div>
+    <div id="wave-call" role="status" hidden></div>
+  </section>
+  <nav aria-label="Game controls">
+    <button type="button" id="sound" title="Toggle audio (M)" aria-label="Mute audio">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M1 10 3 8h3l6-5v18l-6-5H1z"/>
+        <path class="audible" d="m14 9 1.6-1.6 3 4.6-3 4.6L14 15l2-3zm3-4 1.7-1.5L24 12l-5.3 8.5L17 19l4.2-7z"/>
+        <path class="silent" d="m14 9 1.8-1.8 3 3 3-3L23.6 9l-3 3 3 3-1.8 1.8-3-3-3 3L14 15l3-3z"/>
+      </svg>
+    </button>
+    <button type="button" id="pause" title="Pause (Esc)" aria-label="Pause" hidden>
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 6 7 3h3v18H4zm10-3h6v15l-3 3h-3z"/></svg>
+    </button>
+    <button type="button" id="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path class="expand" d="M2 10V5l3-3h5v3H5v5zm12-8h8v8h-3V5h-5zm8 12v5l-3 3h-5v-3h5v-5zM10 22H2v-8h3v5h5z"/>
+        <path class="contract" d="M2 10V7h5V2h3v8zm12-8h3v5h5v3h-8zm8 12v3h-5v5h-3v-8zm-12 8H7v-5H2v-3h8z"/>
+      </svg>
+    </button>
+  </nav>
+
+  <section id="menu" aria-label="Start menu">
+    <button id="best-run" aria-expanded="true" title="Show or hide best run" hidden>
+      <svg><use href="#trophy"/></svg><span>Best run <b id="best"></b></span>
+    </button>
+    <div class="lockup">
+      <h1 aria-label="Neon Ouroboros">
+        <svg class="emblem" viewBox="-70 -70 140 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="aqua" x2="0" y2="1">
+              <stop stop-color="#faffff"/><stop offset=".52" stop-color="#33faff"/><stop offset="1" stop-color="#0087ff"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#aqua)" fill-rule="evenodd">
+            <path d="M-13-51Q24-66 49-34Q69-7 54 28Q38 60 1 60Q-32 60-50 32L-58 12L-40 28Q-15 55 19 39Q44 26 42 1Q40-26 18-34L20-23L-9-27L-36-40L-10-41L-26-57ZM-9-46L7-39L13-45Z"/>
+            <path d="M-39 24Q-62 2-46-27L-58-20Q-52-42-28-48L-38-40L-19-30Q-46-19-39 24Z"/>
+            <path d="M-33 11L-18 16L-5 29L-22 24ZM-18-7L0-25L18-7L0 19ZM0-14L-9-6L0 7L9-6Z"/>
+          </g>
+          <path d="M-25 49L-31 36L-38 35M-10 56L-19 42L-22 42M9 59L-1 44L-8 44M29 51L18 40L12 42M45 39L31 31L28 35M57 19L41 16L39 22M59-2L43 1L42 7M54-21L39-14L41-8M40-42L30-27L34-23" fill="none" stroke="#031537" stroke-width="3"/>
+          <path d="M-4-4L0-9L4-4L0 2Z" fill="#ff36be"/>
+        </svg>
+        <svg class="logo" viewBox="0 0 914 201" aria-hidden="true">
+          <defs>
+            <linearGradient id="chrome" x2="0" y2="1">
+              <stop stop-color="white"/><stop offset=".45" stop-color="#eaffff"/>
+              <stop offset=".49" stop-color="#b6faff"/><stop offset="1" stop-color="#20baff"/>
+            </linearGradient>
+            <linearGradient id="rose" x2="0" y2="1"><stop stop-color="#fff0ff"/><stop offset=".32" stop-color="#ff8bdf"/><stop offset="1" stop-color="#ff13a9"/></linearGradient>
+            <path id="O" fill-rule="evenodd" d="M0 22L21 0H94V79L73 102H0ZM28 31V79H61L66 73V23H35Z"/>
+            <path id="U" d="M0 0H29V78H61L66 73V0H94V80L73 102H0Z"/>
+            <path id="R" fill-rule="evenodd" d="M0 0H92V49L74 65L94 102H62L43 67H28V102H0ZM28 23V45H58L65 39V23Z"/>
+            <path id="B" fill-rule="evenodd" d="M0 0H92V39L80 50L93 60V82L73 102H0ZM28 22V41H59L65 35V22ZM28 61V80H59L65 74V61Z"/>
+            <path id="S" d="M0 21L21 0H94L88 23H33L28 28V39H92V81L72 102H-1L5 79H60L65 74V62H0Z"/>
+            <g id="word">
+              <use href="#O"/><use href="#U" x="100"/><use href="#R" x="200"/>
+              <use href="#O" x="300"/><use href="#B" x="400"/><use href="#O" x="500"/>
+              <use href="#R" x="600"/><use href="#O" x="700"/><use href="#S" x="800"/>
+            </g>
+          </defs>
+          <g transform="translate(324 10) skewX(-12)" fill="url(#rose)" class="neon">
+            <path d="M0 47V0H13L40 29V0H53V47H40L13 18V47ZM74 47V0H124V10H87V18H118V28H87V37H124V47ZM144 11L155 0H197V36L186 47H144ZM157 15V37H180L184 33V10H162ZM218 47V0H231L258 29V0H271V47H258L231 18V47Z" fill-rule="evenodd"/>
+            <path d="M-26 7L-30 14H-152ZM-34 20L-38 27H-264ZM-42 33L-46 40H-189ZM297 7L301 14H423ZM305 20L309 27H535ZM313 33L317 40H460Z"/>
+          </g>
+          <g transform="translate(21 78) skewX(-11)" stroke-linejoin="round">
+            <use href="#word" y="8" fill="#06276f" stroke="#006fff" stroke-opacity=".09" stroke-width="21"/>
+            <use href="#word" y="7" fill="#06276f" stroke="#0085ff" stroke-opacity=".20" stroke-width="11"/>
+            <use href="#word" y="8" fill="#052b84" stroke="#0577e7" stroke-width="3"/>
+            <use href="#word" fill="url(#chrome)" stroke="#f6ffff" stroke-width="1.6"/>
+          </g>
+        </svg>
+      </h1>
+      <p class="hint">Loop your tail around enemies to <b>detonate</b> them.</p>
+      <button id="start-btn" class="action"><svg><use href="#forward"/></svg>Start game</button>
+    </div>
+    <div class="instructions">
+      <span><kbd>WASD</kbd> / <svg class="mouse" viewBox="0 0 16 22"><rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v5" stroke="currentColor" stroke-width="2"/></svg> Steer</span>
+      <span><kbd>Shift</kbd> Boost</span>
+      <span><kbd>Space</kbd> EMP Nova</span>
+      <span><kbd>Esc</kbd> Pause</span>
+    </div>
+    <div class="touch-instructions">Drag to steer <svg><use href="#bolt"/></svg> Boost <svg><use href="#star"/></svg> Nova</div>
+  </section>
+
+  <section id="results" aria-labelledby="result-heading" hidden>
+    <div class="panel">
+      <div class="cap" id="summary-wave"></div>
+      <h2 id="result-heading">Game over</h2>
+      <div class="telemetry">
+        <div id="stats">
+          <div class="cap"><span id="summary-caption">Final score</span><em id="new-record" hidden>New high score</em></div>
+          <strong class="digits final-score"><span id="total"></span></strong>
+          <dl>
+            <div><dt>Peak multiplier</dt><dd id="peak"></dd></div>
+            <div><dt>Enclosures</dt><dd id="loops"></dd></div>
+            <div><dt>Grazes</dt><dd id="grazes"></dd></div>
+            <div><dt>Kills</dt><dd id="kills"></dd></div>
+          </dl>
+        </div>
+        <table>
+          <caption><svg><use href="#trophy"/></svg> Local high scores</caption>
+          <thead><tr><th>Rank</th><th>Wave</th><th>Score</th></tr></thead>
+          <tbody id="ranks"></tbody>
+        </table>
+      </div>
+      <button id="again" class="action"><svg><use href="#forward"/></svg><span id="again-text">Play again</span></button>
+      <button id="home">Title screen</button>
+    </div>
+  </section>
+  <section id="touch" hidden aria-label="Touch controls">
+    <div id="stick" aria-hidden="true"><i></i></div>
+    <button id="touch-nova" aria-label="EMP Nova"><svg><use href="#star"/></svg><span>Nova</span></button>
+    <button id="touch-boost" aria-label="Phase dash"><svg><use href="#bolt"/></svg><span>Boost</span></button>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

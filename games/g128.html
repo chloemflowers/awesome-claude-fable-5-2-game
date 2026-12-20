@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030918">
+  <meta name="description" content="Terbangkan Arunika, Rajawali, atau Cakra dan jelajahi tujuh planet di ASTRA, game eksplorasi antariksa 3D yang bisa langsung dimainkan di browser.">
+  <title>ASTRA — Jelajah Antariksa</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/arunika.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/landing.css">
+  <script defer src="assets/landing.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="pad" viewBox="0 0 24 24"><path d="M7.4 5.8c-2.7 0-4 1.5-4.7 4.6l-1.2 6.3c-.5 2.9 2 4.1 3.9 2.4l3.1-3h7l3.1 3c1.9 1.7 4.4.5 3.9-2.4l-1.2-6.3c-.7-3.1-2-4.6-4.7-4.6H7.4Z"/><path d="M5.3 11h4.2M7.4 8.9v4.2"/><path d="M15.1 12h.1m2.6-2.1h.1" stroke-width="2.6"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 5.8c0-1.2 1-1.7 2-1.1l10 6.2q1.6 1.1 0 2.2L9 19.3c-1 .6-2 .1-2-1.1Z"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+      <symbol id="hamburger" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+      <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.2M9.5 9h.2M14 9h.2M18.5 9h.2M5 12h.2M9.5 12h.2M14 12h.2M18.5 12h.2M8 15.3h8"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="2.5"/><path d="M10 4h4M11 19.5h2"/></symbol>
+      <symbol id="launch" viewBox="0 0 24 24"><path d="m3 21 9-18 9 18-9-4Z M12 11v6"/></symbol>
+      <symbol id="planetIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12C-1 16-1 19 6 17S28 7 21 7l-2 .2"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#beranda">Ke konten utama</a>
+  <header id="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#beranda" aria-label="ASTRA, beranda"><img width="46" height="44" alt="" src="assets/mark.svg">ASTRA</a>
+      <nav id="menu" aria-label="Navigasi utama">
+        <a href="#beranda" aria-current="location">Beranda</a>
+        <a href="#planet">Planet</a>
+        <a href="#hanggar">Hanggar</a>
+        <a href="#panduan">Cara Main</a>
+      </nav>
+      <div class="settings">
+        <button id="music" aria-label="Musik latar" aria-pressed="false">
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="audio-text">Musik Mati</span>
+        </button>
+        <button class="icon" id="full" aria-label="Layar penuh" title="Layar penuh" hidden><svg><use href="#expand"/></svg></button>
+        <button class="icon" id="toggle" aria-label="Menu navigasi" aria-controls="menu" aria-expanded="false"><svg><use href="#hamburger"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="beranda" aria-label="Jelajah Antariksa">
+      <div class="scenes">
+        <img class="scene visible" src="assets/arunika.webp" alt="Pesawat Arunika melesat di atas samudra biru Aurelia." fetchpriority="high">
+        <img class="scene" src="assets/rajawali.webp" alt="Rajawali melintasi cincin ungu Lyra." aria-hidden="true" fetchpriority="low">
+        <img class="scene" src="assets/cakra.webp" alt="Cakra terbang di atas permukaan vulkanik Vesper." aria-hidden="true" fetchpriority="low">
+      </div>
+      <div class="shading"></div>
+      <div id="stars" aria-hidden="true"></div>
+      <div class="wrap intro">
+        <div class="copy">
+          <h1>
+            <span class="sr-only">ASTRA</span>
+            <svg class="wordmark" aria-hidden="true" viewBox="0 0 650 96">
+              <defs>
+                <linearGradient id="white" x2="0" y2="1">
+                  <stop stop-color="#fff"/><stop offset=".57" stop-color="#f8fcff"/><stop offset="1" stop-color="#bed3e9"/>
+                </linearGradient>
+              </defs>
+              <g fill="url(#white)" stroke="none">
+                <path id="initial" d="M0 96 53 4Q55 0 60 0H73Q78 0 80 4L133 96H102L66.5 31 31 96Z"/>
+                <path transform="translate(12)" d="M245 0 233 22H165Q161 22 161 26V33Q161 37 166 37H221Q245 37 245 60V73Q245 96 221 96H133L146 74H214Q218 74 218 70V63Q218 59 214 59H158Q134 59 134 36V23Q134 0 158 0Z"/>
+                <path transform="translate(14)" d="M257 0H369V23H326V96H299V23H257Z"/>
+                <path transform="translate(14)" d="M385 0H466Q491 0 491 24V42Q491 60 471 64L497 96H464L424 45H460Q465 45 465 40V27Q465 22 460 22H385ZM385 32H412V96H385Z"/>
+                <use href="#initial" x="517"/>
+              </g>
+            </svg>
+            <span class="subtitle">Jelajah Antariksa</span>
+          </h1>
+          <p>Pilih pesawatmu dan jelajahi tujuh planet unik dalam petualangan 3D tanpa batas waktu.</p>
+          <div class="actions">
+            <a class="primary" href="jelajah-antariksa.html"><svg><use href="#pad"/></svg>Main Sekarang</a>
+            <button id="watch" aria-haspopup="dialog"><span><svg><use href="#play"/></svg></span>Tonton Trailer</button>
+          </div>
+        </div>
+      </div>
+      <a class="callout" href="#hanggar" aria-label="Lihat Arunika di hanggar">
+        <span class="target"></span>
+        <svg aria-hidden="true" viewBox="0 0 86 46"><path d="m0 0 45 45h40"/><circle cx="84" cy="45" r="1.8"/></svg>
+        <span><small>Pesawat 01</small><strong>Arunika</strong></span>
+      </a>
+      <div class="wrap deck">
+        <a class="scroll" href="#planet" aria-label="Gulir ke bagian planet">
+          <span class="mouse" aria-hidden="true"></span>
+          <span>Gulir ke bawah</span>
+        </a>
+        <div class="slideshow" role="group" aria-label="Ilustrasi pesawat">
+          <span class="sr-only" id="scene-status" aria-live="polite">Arunika, 1 dari 3</span>
+          <div class="counter" aria-hidden="true"><b>01</b><span><i></i></span>03</div>
+          <button class="circle prev" aria-label="Ilustrasi sebelumnya"><svg><use href="#next"/></svg></button>
+          <button class="circle next" aria-label="Ilustrasi berikutnya"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="planet" class="catalog" aria-label="Atlas planet">
+      <div class="wrap">
+        <div class="showcase">
+          <div class="model globe">
+            <div class="orbit" aria-hidden="true"></div>
+            <img id="planet-model" loading="lazy" width="960" height="960" src="assets/planet/aurelia.webp" alt="Aurelia">
+          </div>
+          <div class="details">
+            <div class="kicker"><svg><use href="#planetIcon"/></svg>Atlas planet <span>01 / 07</span></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2>Aurelia</h2>
+              <p>Ikuti garis cahaya biru di tepi atmosfer Aurelia. Saat kamu terbang ke sisi malamnya, hamparan lampu keemasan mulai terlihat di sela awan.</p>
+              <dl>
+                <div><dt>Jenis planet</dt><dd>Samudra</dd></div>
+                <div><dt>Diameter</dt><dd>680 km</dd></div>
+              </dl>
+            </div>
+            <div class="switcher">
+              <button class="circle prev" aria-label="Planet sebelumnya"><svg><use href="#next"/></svg></button>
+              <button class="circle next" aria-label="Planet berikutnya"><svg><use href="#next"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="choices" role="group" aria-label="Pilih planet"></div>
+      </div>
+    </section>
+
+    <section id="hanggar" class="catalog" aria-label="Hanggar pesawat">
+      <div class="wrap">
+        <div class="showcase">
+          <div class="model ship">
+            <div class="orbit" aria-hidden="true"></div>
+            <img id="ship-model" loading="lazy" width="1120" height="810" src="assets/pesawat/arunika.webp" alt="Arunika">
+          </div>
+          <div class="details">
+            <div class="kicker"><svg><use href="#launch"/></svg>Hanggar <span>01 / 03</span></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2>Arunika</h2>
+              <p>Dua jejak biru mengiringi Arunika saat melintasi sabuk asteroid. Dari belakang kokpit, kamu bisa melihat kedua ujung sayapnya menyala.</p>
+              <dl>
+                <div><dt>Desain</dt><dd>Sayap delta</dd></div>
+                <div><dt>Penggerak</dt><dd>Dua mesin ion</dd></div>
+              </dl>
+            </div>
+            <div class="switcher">
+              <button class="circle prev" aria-label="Pesawat sebelumnya"><svg><use href="#next"/></svg></button>
+              <button class="circle next" aria-label="Pesawat berikutnya"><svg><use href="#next"/></svg></button>
+              <a class="text-link" id="fly" href="jelajah-antariksa.html#pesawat=arunika">Terbang dengan Arunika<svg><use href="#next"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="choices" role="group" aria-label="Pilih pesawat"></div>
+      </div>
+    </section>
+
+    <section id="panduan" aria-label="Cara main">
+      <div class="wrap guide">
+        <div>
+          <div class="kicker"><svg><use href="#pad"/></svg>Cara main</div>
+          <h2>Siap terbang?</h2>
+          <p>Arahkan pesawat sesukamu atau pilih planet di radar untuk mengaktifkan autopilot. Gerakkan kemudi kapan saja untuk mengambil alih.</p>
+          <p>Posisi terakhirmu tersimpan otomatis di browser ini. Kamu bisa kembali dan melanjutkan penerbangan tanpa akun.</p>
+          <a class="primary" href="jelajah-antariksa.html"><svg><use href="#pad"/></svg>Main Sekarang</a>
+        </div>
+        <div class="guide-panel">
+          <div class="devices" role="group" aria-label="Pilih perangkat">
+            <button aria-pressed="true" aria-controls="desktop"><svg><use href="#keyboard"/></svg>Desktop</button>
+            <button aria-pressed="false" aria-controls="touch"><svg><use href="#phone"/></svg>Layar sentuh</button>
+          </div>
+          <dl id="desktop">
+            <div><dt>Maju / mundur</dt><dd><kbd>W</kbd><kbd>S</kbd></dd></div>
+            <div><dt>Belok kiri / kanan</dt><dd><kbd>A</kbd><kbd>D</kbd></dd></div>
+            <div><dt>Arahkan ke atas / bawah</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+            <div><dt>Geser kiri / kanan</dt><dd><kbd>Q</kbd><kbd>E</kbd></dd></div>
+            <div><dt>Naik / turun</dt><dd><kbd>R</kbd><kbd>F</kbd></dd></div>
+            <div><dt>Turbo / rem</dt><dd><kbd>Shift</kbd><kbd>X</kbd></dd></div>
+            <div><dt>Navigasi / hanggar</dt><dd><kbd>M</kbd><kbd>H</kbd></dd></div>
+            <div><dt>Kamera / suara</dt><dd><kbd>C</kbd><kbd>V</kbd></dd></div>
+            <div><dt>Kontrol / jeda</dt><dd><kbd>K</kbd><kbd>Esc</kbd></dd></div>
+          </dl>
+          <dl id="touch" hidden>
+            <div><dt>Kemudi</dt><dd>Geser joystick kiri atau usap layar.</dd></div>
+            <div><dt>Maju / mundur</dt><dd>Tahan panah atas atau bawah di kanan.</dd></div>
+            <div><dt>Turbo</dt><dd>Tahan tombol panah ganda.</dd></div>
+            <div><dt>Navigasi</dt><dd>Ketuk radar untuk memilih tujuan.</dd></div>
+            <div><dt>Hanggar</dt><dd>Ketuk ikon pesawat di kanan atas.</dd></div>
+            <div><dt>Jeda</dt><dd>Ketuk ikon jeda di kanan atas.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#beranda" aria-label="ASTRA, beranda"><img width="46" height="44" src="assets/mark.svg" alt="">ASTRA</a>
+    <a class="text-link" href="#beranda">Kembali ke atas <svg><use href="#next"/></svg></a>
+  </footer>
+  <audio id="track" src="assets/orbit.m4a" loop preload="none"></audio>
+  <dialog id="trailer" aria-label="Trailer ASTRA">
+    <div class="cinema-bar">
+      <div class="kicker">ASTRA <span>Trailer</span></div>
+      <button class="circle" aria-label="Tutup trailer" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" aria-label="Cuplikan penerbangan dalam game ASTRA dengan iringan musik instrumental" src="assets/astra.mp4"></video>
+  </dialog>
+</body>
+</html>

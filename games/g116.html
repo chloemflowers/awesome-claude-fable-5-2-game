@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b1b">
+<title>Neon Tetris</title>
+<style>
+:root{color-scheme:dark;--text:#f5f7ff;--muted:#9eacd0;--glass:rgba(13,20,46,.72);--line:rgba(151,180,255,.17);--cyan:#43e8ff;--pink:#ff62d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{position:relative;isolation:isolate;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:#070b1b;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body::before,body::after{content:"";position:fixed;inset:-25%;pointer-events:none;z-index:0}
+body::before{background:radial-gradient(ellipse at 18% 25%,rgba(0,213,255,.19),transparent 34%),radial-gradient(ellipse at 82% 24%,rgba(174,69,255,.23),transparent 33%),radial-gradient(ellipse at 55% 85%,rgba(255,56,172,.13),transparent 36%);filter:blur(12px);animation:aurora 16s ease-in-out infinite alternate}
+body::after{z-index:-1;inset:0;opacity:.27;background-image:radial-gradient(2px 2px at 14% 19%,#d7edff 45%,transparent 55%),radial-gradient(1px 1px at 72% 27%,#fff 45%,transparent 55%),radial-gradient(2px 2px at 82% 72%,#9ceeff 45%,transparent 55%),radial-gradient(1px 1px at 32% 84%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 45% 43%,#d7bcff 45%,transparent 55%);background-size:270px 260px;animation:starDrift 28s linear infinite}
+@keyframes aurora{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,-1%,0) scale(1.08)}}
+@keyframes starDrift{to{background-position:270px 260px}}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 7px rgba(67,232,255,.3))}50%{filter:drop-shadow(0 0 15px rgba(255,98,216,.5))}}
+@keyframes pulse{0%,100%{box-shadow:0 0 24px rgba(60,210,255,.14),0 0 70px rgba(133,74,255,.08)}50%{box-shadow:0 0 32px rgba(60,210,255,.27),0 0 90px rgba(133,74,255,.15)}}
+@keyframes buttonShine{0%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes screenPulse{0%{transform:scale(1)}35%{transform:scale(1.008)}100%{transform:scale(1)}}
+.game-shell{position:relative;z-index:1;height:100vh;height:100dvh;width:100vw;min-height:0;display:flex;flex-direction:column;gap:clamp(7px,1.3vh,14px);padding:env(safe-area-inset-top) clamp(10px,2.4vw,28px) env(safe-area-inset-bottom);}
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;min-height:clamp(43px,7vh,66px);padding:2px clamp(2px,1vw,10px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-icon{font-size:clamp(25px,4vh,38px);filter:drop-shadow(0 0 10px rgba(67,232,255,.4));animation:logoGlow 4s ease-in-out infinite}
+.logo{font-weight:1000;letter-spacing:.12em;line-height:1;font-size:clamp(20px,3.6vh,32px);background:linear-gradient(100deg,#fff 0%,#72f3ff 32%,#b99aff 68%,#ff8de0 100%);color:transparent;background-clip:text;-webkit-background-clip:text}
+.tagline{font-size:clamp(9px,1.45vh,12px);letter-spacing:.12em;color:#8e9fc8;text-transform:uppercase;margin-top:5px}
+.stats{display:flex;align-items:stretch;gap:clamp(6px,1.2vw,12px)}
+.stat{min-width:clamp(70px,9vw,105px);padding:clamp(6px,1.2vh,11px) clamp(10px,1.6vw,17px);text-align:center;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(27,39,78,.76),rgba(10,16,39,.76));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px)}
+.stat-label{font-size:clamp(9px,1.35vh,12px);letter-spacing:.13em;text-transform:uppercase;color:#8fa2d0}
+.stat-value{display:block;margin-top:1px;font-size:clamp(18px,3.1vh,27px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 14px rgba(99,224,255,.24)}
+.stage{flex:1 1 auto;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;position:relative}
+#board{display:block;height:100%;width:auto;max-height:100%;max-width:100%;aspect-ratio:1/2;border:1px solid rgba(114,229,255,.48);border-radius:clamp(9px,1.6vw,17px);background:#080d20;box-shadow:0 0 24px rgba(60,210,255,.14),0 0 70px rgba(133,74,255,.08),inset 0 0 22px rgba(42,84,155,.1);animation:pulse 5s ease-in-out infinite;touch-action:none;user-select:none;-webkit-user-select:none}
+#board:active{cursor:ns-resize}
+.status{flex:0 0 auto;min-height:clamp(17px,2.5vh,25px);display:flex;align-items:center;justify-content:center;text-align:center;color:#b4c5ec;font-size:clamp(11px,1.65vh,14px);letter-spacing:.015em;padding:0 8px;text-shadow:0 0 12px rgba(100,210,255,.13)}
+.status span{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.controls{flex:0 0 auto;width:min(100%,540px);align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.4vw,12px)}
+button{font:inherit;color:var(--text);border:1px solid rgba(154,182,255,.2);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
+.control-btn{min-height:clamp(42px,7.3vh,66px);border-radius:clamp(12px,2vw,18px);background:linear-gradient(145deg,rgba(34,48,91,.91),rgba(15,23,54,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.12);font-size:clamp(23px,4vh,34px);font-weight:800;display:flex;align-items:center;justify-content:center}
+.control-btn::before,.action-btn::before{content:"";position:absolute;inset:0 auto 0 0;width:33%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-160%) skewX(-20deg);pointer-events:none}
+.control-btn:active,.action-btn:active{transform:translateY(2px) scale(.98);border-color:rgba(102,235,255,.65);background:linear-gradient(145deg,rgba(48,73,135,.98),rgba(25,38,81,.98));box-shadow:0 0 20px rgba(67,232,255,.15)}
+.control-btn:active::before,.action-btn:active::before{animation:buttonShine .5s ease}
+.control-btn small{font-size:9px;letter-spacing:.08em;color:#95a9d7;display:block;font-weight:700}
+.bottom-actions{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.4vw,12px);width:min(100%,540px);align-self:center}
+.action-btn{min-height:clamp(35px,5.5vh,47px);border-radius:13px;background:rgba(17,26,58,.76);font-size:clamp(12px,1.8vh,15px);font-weight:750;letter-spacing:.01em;backdrop-filter:blur(12px)}
+.action-btn.primary{background:linear-gradient(105deg,rgba(18,105,153,.7),rgba(101,55,160,.7));border-color:rgba(103,223,255,.34)}
+.hint{flex:0 0 auto;text-align:center;color:rgba(156,174,218,.73);font-size:clamp(9px,1.4vh,12px);padding-bottom:max(2px,env(safe-area-inset-bottom));line-height:1.2}
+.game-shell.clear-flash{animation:screenPulse .28s ease-out}
+@media(min-width:800px){.game-shell{padding-left:clamp(24px,5vw,80px);padding-right:clamp(24px,5vw,80px)}.controls,.bottom-actions{width:min(100%,440px)}.topbar{min-height:58px}.hint{font-size:12px}}
+@media(max-height:560px){.game-shell{gap:4px;padding-left:9px;padding-right:9px}.topbar{min-height:35px}.logo-icon{font-size:23px}.logo{font-size:20px}.tagline{display:none}.stat{padding:4px 9px;min-width:64px}.stat-value{font-size:17px}.status{min-height:15px;font-size:10px}.control-btn{min-height:34px;font-size:22px}.bottom-actions{gap:6px}.action-btn{min-height:29px;font-size:11px}.hint{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="game-shell" id="gameShell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-icon" aria-hidden="true">🟦</div>
+      <div><div class="logo">TETRIS</div><div class="tagline">Neon arcade</div></div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span class="stat-label">Счёт</span><b class="stat-value" id="score">0</b></div>
+      <div class="stat"><span class="stat-label">Линии</span><b class="stat-value" id="lines">0</b></div>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Игровое поле">
+    <canvas id="board" width="300" height="600" aria-label="Поле Tetris. Удерживай, чтобы ускорить падение."></canvas>
+  </section>
+
+  <div class="status" aria-live="polite"><span id="status">Собирай полные линии!</span></div>
+
+  <nav class="controls" aria-label="Управление">
+    <button class="control-btn" data-act="left" aria-label="Влево" title="Влево">◀</button>
+    <button class="control-btn" data-act="rotate" aria-label="Повернуть" title="Повернуть">⟳</button>
+    <button class="control-btn" data-act="right" aria-label="Вправо" title="Вправо">▶</button>
+  </nav>
+
+  <div class="bottom-actions">
+    <button class="action-btn primary" data-act="drop">⇊ Сбросить вниз</button>
+    <button class="action-btn" data-act="restart">↻ Начать заново</button>
+  </div>
+  <div class="hint">Удерживай игровое поле — блок падает быстрее · ← → движение · ↑ поворот · пробел — сброс</div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const canvas = document.querySelector('#board');
+  const ctx = canvas.getContext('2d');
+  const shell = document.querySelector('#gameShell');
+  const scoreEl = document.querySelector('#score');
+  const linesEl = document.querySelector('#lines');
+  const statusEl = document.querySelector('#status');
+  const W = 10, H = 20, S = 30, NORMAL_SPEED = 650, FAST_SPEED = 42;
+  const shapes = [
+    {c:'#2fe7ff',m:[[1,1,1,1]]},
+    {c:'#4985ff',m:[[1,0,0],[1,1,1]]},
+    {c:'#ff9f43',m:[[0,0,1],[1,1,1]]},
+    {c:'#ffe45e',m:[[1,1],[1,1]]},
+    {c:'#46f5a6',m:[[0,1,1],[1,1,0]]},
+    {c:'#c77dff',m:[[0,1,0],[1,1,1]]},
+    {c:'#ff5e8a',m:[[1,1,0],[0,1,1]]}
+  ];
+
+  let grid, cur, score, lines, over, lastFrame = 0, fallTimer = 0;
+  let softDrop = false, clearingRows = null, clearStarted = 0, pendingLines = 0;
+  let particles = [];
+  let dpr = 1;
+
+  function resizeCanvas() {
+    dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    canvas.width = Math.round(300 * dpr);
+    canvas.height = Math.round(600 * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (grid) draw(performance.now());
+  }
+
+  function setStatus(text) { statusEl.textContent = text; }
+  function updateStats() { scoreEl.textContent = score.toLocaleString('ru-RU'); linesEl.textContent = lines; }
+
+  function fresh() {
+    grid = Array.from({length:H}, () => Array(W).fill(null));
+    score = 0; lines = 0; over = false; softDrop = false;
+    clearingRows = null; pendingLines = 0; particles = []; fallTimer = 0;
+    cur = null;
+    spawn(); updateStats(); setStatus('Собирай полные линии!');
+    lastFrame = performance.now(); draw(lastFrame);
+  }
+
+  function spawn() {
+    const s = shapes[Math.floor(Math.random() * shapes.length)];
+    const m = s.m.map(row => row.slice());
+    const x = Math.floor((W - m[0].length) / 2);
+    cur = {m, c:s.c, x, y:0, visualX:x, visualY:0};
+    if (hit(cur.x, cur.y, cur.m)) {
+      over = true;
+      softDrop = false;
+      setStatus('Игра окончена — попробуй ещё раз!');
+    }
+  }
+
+  function hit(x, y, m) {
+    for (let r=0;r<m.length;r++) for (let c=0;c<m[r].length;c++) if (m[r][c]) {
+      const xx=x+c, yy=y+r;
+      if (xx<0 || xx>=W || yy>=H || (yy>=0 && grid[yy][xx])) return true;
+    }
+    return false;
+  }
+
+  function move(dx, dy) {
+    if (over || clearingRows || !cur) return false;
+    if (!hit(cur.x+dx, cur.y+dy, cur.m)) {
+      cur.x += dx; cur.y += dy;
+      if (dy > 0 && softDrop) score += 1;
+      updateStats();
+      return true;
+    }
+    if (dy > 0) lockPiece();
+    return false;
+  }
+
+  function rotate() {
+    if (over || clearingRows || !cur) return;
+    const m = cur.m[0].map((_, i) => cur.m.map(row => row[i]).reverse());
+    for (const k of [0,-1,1,-2,2]) {
+      if (!hit(cur.x+k, cur.y, m)) { cur.x += k; cur.m = m; return; }
+    }
+  }
+
+  function lockPiece() {
+    if (!cur) return;
+    cur.visualX = cur.x; cur.visualY = cur.y;
+    cur.m.forEach((row,r) => row.forEach((v,c) => {
+      if (v && cur.y+r >= 0) grid[cur.y+r][cur.x+c] = cur.c;
+    }));
+    const full = [];
+    for (let y=0;y<H;y++) if (grid[y].every(Boolean)) full.push(y);
+    if (full.length) {
+      clearingRows = full;
+      clearStarted = performance.now();
+      pendingLines = full.length;
+      cur = null;
+      createLineParticles(full);
+      shell.classList.remove('clear-flash');
+      void shell.offsetWidth;
+      shell.classList.add('clear-flash');
+      setStatus(full.length === 4 ? 'НЕВЕРОЯТНО! TETRIS!' : `Отлично! ${full.length} ${full.length===1?'линия':'линии'}!`);
+    } else {
+      spawn();
+    }
+    updateStats();
+  }
+
+  function finishLineClear() {
+    const rows = [...clearingRows].sort((a,b)=>b-a);
+    for (const y of rows) { grid.splice(y,1); grid.unshift(Array(W).fill(null)); }
+    lines += pendingLines;
+    score += ([0,100,300,500,800][pendingLines] || 800) * Math.max(1, Math.floor((lines + 9) / 10));
+    clearingRows = null; pendingLines = 0; fallTimer = 0;
+    updateStats(); spawn();
+  }
+
+  function hardDrop() {
+    if (over || clearingRows || !cur) return;
+    let distance = 0;
+    while (!hit(cur.x, cur.y+1, cur.m)) { cur.y++; distance++; }
+    score += distance * 2;
+    updateStats();
+    lockPiece();
+  }
+
+  function makeRoundRect(x,y,w,h,r) {
+    ctx.beginPath();
+    ctx.roundRect(x,y,w,h,r);
+  }
+
+  function drawCell(x, y, color, options={}) {
+    if (y < 0) return;
+    const px=x*S+2, py=y*S+2, size=S-4;
+    if (options.ghost) {
+      makeRoundRect(px,py,size,size,5);
+      ctx.fillStyle='rgba(94,217,255,.055)'; ctx.fill();
+      ctx.lineWidth=1.2; ctx.strokeStyle='rgba(124,232,255,.45)'; ctx.stroke();
+      return;
+    }
+    ctx.save();
+    ctx.shadowColor=color;
+    ctx.shadowBlur=options.active ? 13 : 5;
+    makeRoundRect(px,py,size,size,5);
+    const grad=ctx.createLinearGradient(px,py,px+size,py+size);
+    grad.addColorStop(0,'rgba(255,255,255,.7)');
+    grad.addColorStop(.22,color);
+    grad.addColorStop(1,'rgba(13,20,50,.88)');
+    ctx.fillStyle=grad; ctx.fill();
+    ctx.shadowBlur=0;
+    makeRoundRect(px+3,py+3,size-6,Math.max(3,size*.19),2);
+    ctx.fillStyle='rgba(255,255,255,.25)'; ctx.fill();
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBackground() {
+    const bg=ctx.createLinearGradient(0,0,300,600);
+    bg.addColorStop(0,'#09152d'); bg.addColorStop(.5,'#080d20'); bg.addColorStop(1,'#10102b');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,300,600);
+    const glow=ctx.createRadialGradient(150,230,10,150,300,360);
+    glow.addColorStop(0,'rgba(29,107,169,.13)'); glow.addColorStop(1,'rgba(8,13,32,0)');
+    ctx.fillStyle=glow; ctx.fillRect(0,0,300,600);
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(132,167,232,.085)';
+    for(let x=0;x<=W;x++){ctx.beginPath();ctx.moveTo(x*S,0);ctx.lineTo(x*S,600);ctx.stroke();}
+    for(let y=0;y<=H;y++){ctx.beginPath();ctx.moveTo(0,y*S);ctx.lineTo(300,y*S);ctx.stroke();}
+  }
+
+  function createLineParticles(rows) {
+    for (const y of rows) for (let x=0;x<W;x++) {
+      const color=grid[y][x] || '#fff';
+      for (let i=0;i<3;i++) {
+        const angle=Math.random()*Math.PI*2, speed=0.7+Math.random()*3.6;
+        particles.push({x:x*S+S/2,y:y*S+S/2,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-1.3,life:380+Math.random()*380,max:760,color,size:1.3+Math.random()*2.8});
+      }
+    }
+  }
+
+  function updateAndDrawParticles(dt) {
+    const step=Math.min(2.5,dt/16.67);
+    particles=particles.filter(p=>p.life>0);
+    for(const p of particles){
+      p.x+=p.vx*step; p.y+=p.vy*step; p.vy+=.13*step; p.vx*=Math.pow(.99,step); p.life-=dt;
+      ctx.save(); ctx.globalAlpha=Math.max(0,p.life/p.max); ctx.fillStyle=p.color; ctx.shadowColor=p.color; ctx.shadowBlur=10;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.restore();
+    }
+  }
+
+  function draw(now=performance.now(), dt=16) {
+    if (!ctx) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    drawBackground();
+    grid.forEach((row,y)=>row.forEach((color,x)=>{if(color)drawCell(x,y,color)}));
+
+    if (clearingRows) {
+      const flash=.22+.42*(.5+.5*Math.sin((now-clearStarted)*.045));
+      for(const y of clearingRows){
+        ctx.fillStyle=`rgba(230,250,255,${flash})`;ctx.fillRect(0,y*S,300,S);
+        ctx.fillStyle=`rgba(87,226,255,${flash*.55})`;ctx.fillRect(0,y*S,300,3);
+      }
+    }
+
+    if(cur){
+      let ghostY=cur.y;
+      while(!hit(cur.x,ghostY+1,cur.m))ghostY++;
+      cur.m.forEach((row,r)=>row.forEach((v,c)=>{if(v)drawCell(cur.x+c,ghostY+r,cur.c,{ghost:true})}));
+      cur.visualX+=(cur.x-cur.visualX)*.42;
+      cur.visualY+=(cur.y-cur.visualY)*.42;
+      if(Math.abs(cur.x-cur.visualX)<.01)cur.visualX=cur.x;
+      if(Math.abs(cur.y-cur.visualY)<.01)cur.visualY=cur.y;
+      cur.m.forEach((row,r)=>row.forEach((v,c)=>{if(v)drawCell(Math.round(cur.visualX*100)/100+c,Math.round(cur.visualY*100)/100+r,cur.c,{active:true})}));
+    }
+
+    updateAndDrawParticles(dt);
+    if(over){
+      ctx.fillStyle='rgba(3,6,20,.78)';ctx.fillRect(0,0,300,600);
+      const panel=ctx.createLinearGradient(0,245,300,360);panel.addColorStop(0,'rgba(37,66,123,.78)');panel.addColorStop(1,'rgba(77,31,106,.8)');
+      ctx.fillStyle=panel;ctx.fillRect(0,236,300,128);
+      ctx.strokeStyle='rgba(130,226,255,.6)';ctx.strokeRect(1,237,298,126);
+      ctx.textAlign='center';ctx.shadowColor='#7ceeff';ctx.shadowBlur=13;ctx.fillStyle='#fff';ctx.font='900 21px system-ui';ctx.fillText('ИГРА ОКОНЧЕНА',150,284);
+      ctx.shadowBlur=0;ctx.font='bold 13px system-ui';ctx.fillStyle='#d5def8';ctx.fillText('Нажми «Начать заново»',150,313);
+      ctx.font='12px system-ui';ctx.fillStyle='#91edff';ctx.fillText(`Счёт: ${score.toLocaleString('ru-RU')}`,150,338);
+    }
+  }
+
+  function act(action) {
+    if(action==='left')move(-1,0);
+    else if(action==='right')move(1,0);
+    else if(action==='rotate')rotate();
+    else if(action==='drop')hardDrop();
+    else if(action==='restart')fresh();
+    draw(performance.now());
+  }
+
+  document.querySelectorAll('button[data-act]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.act)));
+
+  // Hold anywhere on the board to soft-drop. Releasing your finger stops the boost.
+  function startSoftDrop(event) {
+    if(event) event.preventDefault();
+    if(over || clearingRows) return;
+    softDrop=true;
+    if(event && event.pointerId !== undefined) {
+      try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+    }
+  }
+  function stopSoftDrop() { softDrop=false; }
+  canvas.addEventListener('pointerdown',startSoftDrop,{passive:false});
+  canvas.addEventListener('pointerup',stopSoftDrop);
+  canvas.addEventListener('pointercancel',stopSoftDrop);
+  canvas.addEventListener('lostpointercapture',stopSoftDrop);
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+
+  document.addEventListener('keydown',event=>{
+    if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(event.key))event.preventDefault();
+    if(event.key==='ArrowDown'){softDrop=true;return;}
+    if(event.repeat && event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+    const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',' ':'drop'};
+    if(keys[event.key])act(keys[event.key]);
+  });
+  document.addEventListener('keyup',event=>{if(event.key==='ArrowDown')softDrop=false;});
+  window.addEventListener('blur',()=>softDrop=false);
+  document.addEventListener('visibilitychange',()=>{lastFrame=performance.now();});
+  window.addEventListener('resize',resizeCanvas);
+
+  function frame(now) {
+    const dt=Math.min(50,Math.max(0,now-(lastFrame||now)));
+    lastFrame=now;
+    if(!document.hidden && !over && !clearingRows){
+      fallTimer+=dt;
+      const interval=softDrop?FAST_SPEED:Math.max(100,NORMAL_SPEED-Math.floor(lines/10)*45);
+      let safety=0;
+      while(fallTimer>=interval && safety++<4){
+        fallTimer-=interval;
+        if(!move(0,1)){fallTimer=0;break;}
+        if(clearingRows || over){fallTimer=0;break;}
+      }
+    }
+    if(clearingRows && now-clearStarted>210)finishLineClear();
+    if(!document.hidden)draw(now,dt);
+    requestAnimationFrame(frame);
+  }
+
+  resizeCanvas();
+  fresh();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

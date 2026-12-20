@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#142f36">
+  <title>Aurelia · Isle of Light</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23193539' width='48' height='48' rx='10'/%3E%3Cpath fill='%23ffdc84' d='M24 3 36 24 24 45 12 24Z'/%3E%3C/svg%3E">
+</head>
+<body data-mode="title">
+  <canvas id="world" aria-label="Aurelia Island"></canvas>
+  <div id="edge"></div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="crest" viewBox="0 0 172 90">
+        <g stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round">
+          <path d="M58 58a28 28 0 1 1 56 0M63 58a23 23 0 1 1 46 0"/>
+          <path id="rays"/>
+          <path d="M8 58h156M47 65h23m5 0h51M58 72h29m7 0h18M77 79h18M86 8V2"/>
+          <path d="M19 36q7-1 11 5 3-7 12-7M33 20q6 0 9 5 3-5 9-5"/>
+        </g>
+        <path fill="currentColor" d="M86 33 90 49 107 53 90 56 86 71 82 56 65 53 82 49Z M86 3l3 9-3 11-3-11zM86 83l3 3-3 3-3-3zM2 55l3 3-3 3-2-3zM170 55l2 3-2 3-3-3z"/>
+      </symbol>
+      <symbol id="gem" viewBox="0 0 28 40">
+        <path d="M14 1 26 20 14 39 2 20Z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+        <path d="M14 7 22 20 14 33 6 20Z" fill="currentColor"/>
+        <path d="M14 7v13H6zm0 26V20h8z" fill="#ae6b31" opacity=".55"/>
+      </symbol>
+      <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1.5a6 6 0 0 1 0 9M19 4a11 11 0 0 1 0 16"/></symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m-6 0 6-6"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+      <symbol id="guide" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1zm0 0v14"/></symbol>
+      <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    </defs>
+  </svg>
+  <main id="title">
+    <svg class="crest"><use href="#crest"/></svg>
+    <h1>Aurelia</h1>
+    <div class="subtitle"><i></i>Isle of Light<i></i></div>
+    <button id="begin" class="primary"><span>Begin journey</span></button>
+    <button id="new" hidden>New journey</button>
+  </main>
+  <div class="bar" id="tools">
+    <button id="mute" aria-label="Mute sound" title="Mute sound (M)"><svg><use href="#volume"/></svg></button>
+    <button id="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#expand"/></svg></button>
+    <button id="pause" aria-label="Pause" title="Pause (Esc)"><svg><use href="#pauseIcon"/></svg></button>
+  </div>
+  <button class="secondary" id="how"><svg><use href="#guide"/></svg>How to play</button>
+  <div id="hud">
+    <div class="status">
+      <svg class="crystal"><use href="#gem"/></svg>
+      <div><div id="score">Sun shards <strong id="collected">0 / 7</strong></div><div id="streak"></div></div>
+    </div>
+    <div id="compass">
+      <div id="strip"></div>
+      <div id="marker"></div>
+      <button id="faceShard" title="Face the marked shard (G)">
+        <span id="distance"></span><kbd>G</kbd>
+      </button>
+    </div>
+    <div id="sighting" aria-hidden="true" hidden><svg viewBox="0 0 40 64">
+      <defs>
+        <linearGradient id="tail" x1="0" x2="0" y1="29" y2="64" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ffe69c"/><stop offset="1" stop-color="#ffd87b" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 29v35" stroke="url(#tail)" stroke-width="1.5"/>
+      <path d="m20 2 10 14-10 14L10 16Z" fill="#563518aa" stroke="#ffedae" stroke-width="1.5"/>
+      <path d="M20 7q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9" fill="#fff3c5"/>
+    </svg></div>
+    <div class="bar" id="actions">
+      <button id="mapButton" aria-label="Map" title="Island map (Tab)"><svg><use href="#chart"/></svg></button>
+      <button id="clock" aria-label="Change time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+      <button id="help" aria-label="How to play" title="How to play (H)"><svg><use href="#guide"/></svg></button>
+    </div>
+    <div id="tip" role="status"></div>
+    <div id="primer">
+      <span><kbd>W A S D</kbd> Move</span><span><kbd>Right-drag</kbd> Look</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>Space</kbd> Jump · Hold to glide</span><span><kbd>Tab</kbd> Map</span>
+    </div>
+    <div id="cue" hidden></div>
+    <div id="joystick"><div></div></div>
+    <button id="jump" aria-label="Jump"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <div id="sheet" hidden role="dialog" aria-modal="true" tabindex="-1">
+    <section class="panel">
+      <button class="dismiss" title="Back" aria-label="Back"><svg><use href="#close"/></svg></button>
+      <div id="pauseMenu" hidden>
+        <svg class="crest"><use href="#crest"/></svg>
+        <h2 id="pauseMenuTitle">Paused</h2>
+        <button id="resume" class="primary"><span>Resume</span></button>
+        <button id="pauseHelp">How to play</button>
+        <div class="preferences">
+          <div class="sensitivityLabel">
+            <label for="sensitivity">Mouse sensitivity</label>
+            <output for="sensitivity" id="sensitivityValue">100%</output>
+            <button id="resetSensitivity" title="Reset sensitivity" aria-label="Reset sensitivity to 100 percent">
+              <svg viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2.35 8"/></svg>
+            </button>
+          </div>
+          <input type="range" id="sensitivity" min="25" max="250" step="5" value="100">
+          <button id="invertY" aria-pressed="false">Invert vertical look · Off</button>
+          <div class="mixOptions">
+            <button id="quality" hidden>Graphics · Cinematic</button>
+            <button id="music" aria-pressed="true">Music · On</button>
+          </div>
+        </div>
+        <button id="toLookout" hidden>Visit the lighthouse lookout</button>
+        <button id="toHill">Return to Sunward Hill</button>
+        <button id="home">Title screen</button>
+      </div>
+      <div id="instructions" hidden>
+        <h2 id="instructionsTitle">How to play</h2>
+        <p>Gather seven sun shards to rekindle the lighthouse. Walk or glide through them in any order. Follow the gold diamond or pin another shard on the map.</p>
+        <p class="touch">Move with the left stick and drag to look around. Tap the arrow to jump or hold it to glide. Tap a place name on the compass to face that shard.</p>
+        <div class="bindings">
+          <div>
+            <h3>Travel</h3>
+            <dl>
+              <dt>Move</dt><dd><kbd>W A S D</kbd> or arrow keys</dd>
+              <dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd>
+              <dt>Jump</dt><dd>Tap <kbd>Space</kbd></dd>
+              <dt>Glide</dt><dd>Hold <kbd>Space</kbd></dd>
+              <dt>Bank in flight</dt><dd><kbd>A</kbd> <kbd>D</kbd></dd>
+              <dt>Brake in flight</dt><dd><kbd>S</kbd></dd>
+              <dt>Island map</dt><dd><kbd>Tab</kbd></dd>
+            </dl>
+          </div>
+          <div>
+            <h3>Camera</h3>
+            <dl>
+              <dt>Look around</dt><dd>Hold right mouse button</dd>
+              <dt>Turn</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
+              <dt>Tilt</dt><dd><kbd>Z</kbd> <kbd>X</kbd></dd>
+              <dt>Recenter</dt><dd><kbd>R</kbd></dd>
+              <dt>Face shard</dt><dd><kbd>G</kbd> or click its name</dd>
+              <dt>Zoom</dt><dd>Scroll wheel</dd>
+              <dt>Change time</dt><dd><kbd>T</kbd></dd>
+            </dl>
+          </div>
+        </div>
+        <div class="shortcuts">
+          <span><kbd>P</kbd> Hide HUD</span><span><kbd>F</kbd> Fullscreen</span><span><kbd>M</kbd> Mute</span>
+          <span><kbd>H</kbd> Help</span><span><kbd>Esc</kbd> Pause</span>
+        </div>
+        <button class="primary" id="understood"><span>Got it</span></button>
+      </div>
+      <div id="atlas" hidden>
+        <h2 id="atlasTitle">Aurelia</h2>
+        <canvas id="map" width="720" height="720" aria-label="Island map. Use left and right to select a shard, then Enter to face it."></canvas>
+        <div class="legend"><span>▲ &nbsp; You</span><span>♦ &nbsp; Sun shard</span></div>
+        <p id="pinHint" role="status">Select a shard to track it on your compass.</p>
+        <button id="unpin" hidden>Follow suggested route <kbd>Backspace</kbd></button>
+        <div id="mapKeys"><kbd>←</kbd> <kbd>→</kbd> Select &nbsp; <kbd>Enter</kbd> Face shard</div>
+      </div>
+      <div id="win" hidden>
+        <svg class="crest"><use href="#crest"/></svg>
+        <h2 id="winTitle">The beacon shines</h2>
+        <p>All seven shards are alight. The ships of Aurelia can find their way home.</p>
+        <div id="recap">
+          <div><strong id="journeyTime"></strong>Journey time</div>
+          <div><strong id="journeyDistance"></strong>Distance</div>
+          <div id="flightStat"><strong id="journeyFlight"></strong>By glider</div>
+        </div>
+        <button class="primary" id="wander"><span>Keep exploring</span></button>
+        <button id="lookout">Visit the lighthouse lookout</button>
+        <button id="restart">New journey</button>
+      </div>
+    </section>
+  </div>
+  <div id="transition"></div>
+  <div id="loading" role="status"><span>Aurelia</span><i></i></div>
+  <noscript>Enable JavaScript to play Aurelia.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

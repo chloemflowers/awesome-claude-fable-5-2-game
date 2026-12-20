@@ -1,0 +1,5144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#020d20">
+<link rel="icon" href="data:,">
+<title>回声之海 · ECHOSEA</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #eeffff;
+  --foam: #9bf8f4;
+  --muted: #9abace;
+  --gold: #f4daac;
+  --song: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif;
+  --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --roman: 'Times New Roman', 'Liberation Serif', serif;
+  --pad: clamp(22px, 3.3vw, 74px);
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020d20;
+  user-select: none;
+  overscroll-behavior: none;
+}
+body {
+  font: 15px var(--sans);
+  color: var(--ink);
+  touch-action: none;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: none;
+  border: 0;
+  padding: 0;
+  transition:
+    color 0.25s,
+    opacity 0.25s,
+    background 0.25s,
+    filter 0.25s,
+    box-shadow 0.25s;
+}
+button:hover {
+  color: var(--foam);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--foam);
+  outline-offset: 5px;
+}
+button:active {
+  filter: brightness(1.35);
+}
+svg {
+  display: block;
+  width: 1.45em;
+  height: 1.45em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+#field {
+  pointer-events: auto;
+  touch-action: none;
+}
+#tools {
+  z-index: 2;
+  position: absolute;
+  right: var(--pad);
+  top: clamp(22px, 4.6vh, 52px);
+  display: flex;
+  gap: 14px;
+}
+.round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #beefff4a;
+  background: #03132748;
+  color: #d7f8ff;
+  box-shadow: inset 0 0 12px #6edcff0c;
+}
+.round:hover {
+  background: #0c394eab;
+  box-shadow:
+    inset 0 0 15px #6edcff33,
+    0 0 18px #4dffed1c;
+  border-color: #acfbff99;
+}
+#home {
+  pointer-events: none;
+}
+#home button {
+  pointer-events: auto;
+}
+#mast {
+  position: absolute;
+  left: 27%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-size: min(6.5vw, 10.7vh);
+  text-shadow: 0 4px 30px #010b17;
+}
+#crest {
+  width: 1.34em;
+  height: 0.98em;
+  color: var(--gold);
+  filter: drop-shadow(0 0 9px #f0ce9254);
+  margin-bottom: 0.32em;
+}
+h1 {
+  margin: 0;
+  font: 400 1em/1.37 var(--song);
+  letter-spacing: 0.19em;
+  padding-left: 0.19em;
+  color: #f1fcff;
+  text-shadow:
+    0 0 0.22em #b9fbff46,
+    0 0 0.72em #3ca9ff57;
+}
+.roman {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.73em;
+  font: normal 0.226em/1.5 var(--roman);
+  letter-spacing: 0.65em;
+  color: var(--gold);
+  gap: 1.05em;
+}
+.roman span {
+  margin-right: -0.65em;
+}
+.rule {
+  height: 1px;
+  width: 3.5em;
+  background: linear-gradient(90deg, transparent, currentColor);
+  display: block;
+  position: relative;
+}
+.rule:after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 0;
+  top: -1.5px;
+}
+.rule:last-child {
+  transform: rotate(180deg);
+}
+#start {
+  margin-top: min(8.2vh, 5vw);
+  font-size: clamp(19px, min(1.68vw, 3.1vh), 31px);
+  min-width: 13.2em;
+}
+.main {
+  position: relative;
+  font: 500 20px/1.3 var(--song);
+  padding: 0 2.5em;
+  height: 3em;
+  min-width: 11em;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: #efffff;
+  filter: drop-shadow(0 0 17px #2ce4e656);
+  text-shadow: 0 0 10px #b7ffff90;
+  isolation: isolate;
+}
+.main::before,
+.main::after {
+  content: '';
+  position: absolute;
+  clip-path: polygon(0 50%, 0.95em 0, calc(100% - 0.95em) 0, 100% 50%, calc(100% - 0.95em) 100%, 0.95em 100%);
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, #70dfeb, #d4fffa, #65b6c3, #d4fffa, #70dfeb);
+}
+.main::after {
+  inset: 1px;
+  background:
+    radial-gradient(ellipse at 50% 130%, #41ccce99, transparent 72%), linear-gradient(#13495e, #07516a 90%);
+  z-index: -1;
+}
+.main:hover {
+  color: white;
+  filter: drop-shadow(0 0 16px #64f5ffad) brightness(1.22);
+}
+.main i {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 0.32em;
+  height: 0.32em;
+  background: #b5fdf5;
+  box-shadow: 0 0 0.55em #93fff5;
+}
+.main i:first-child {
+  left: 1.16em;
+}
+.main i:last-child {
+  right: 1.16em;
+}
+#subnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.65em;
+  font-size: clamp(14px, 1.15vw, 21px);
+  margin-top: 1.7em;
+  color: #c2e1ef;
+  white-space: nowrap;
+}
+#subnav button {
+  letter-spacing: 0.12em;
+  padding: 0.45em 0;
+}
+#subnav svg {
+  color: #a6d8e8;
+  width: 1.32em;
+  height: 1.32em;
+}
+#subnav b {
+  width: 1px;
+  height: 1em;
+  background: #b9dfed57;
+}
+#ear {
+  position: absolute;
+  left: var(--pad);
+  bottom: 4.6vh;
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  font-size: clamp(12px, 0.94vw, 17px);
+  color: #b0cedb;
+  letter-spacing: 0.17em;
+}
+#ear svg {
+  width: 1.55em;
+  height: 1.55em;
+}
+@media (max-aspect-ratio: 6/5) {
+  #mast {
+    left: 29%;
+    font-size: 7.4vw;
+  }
+  #start {
+    font-size: max(17px, 2vw);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  #mast {
+    left: 50%;
+    top: 66%;
+    font-size: min(13.4vw, 8vh);
+  }
+  #mast #crest {
+    display: none;
+  }
+  #start {
+    font-size: clamp(17px, 2.5vh, 23px);
+    margin-top: 5.7vh;
+  }
+  #ear {
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    bottom: 3.5vh;
+  }
+}
+@media (max-height: 570px), (max-width: 660px) {
+  :root {
+    --pad: 16px;
+  }
+  #tools {
+    gap: 8px;
+    top: 14px;
+  }
+  .round {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  #subnav {
+    gap: 1.1em;
+    margin-top: 1.15em;
+    font-size: 13px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #mast {
+    left: 28%;
+    font-size: min(7.4vw, 11vh);
+  }
+  #start {
+    margin-top: 6vh;
+    font-size: 15px;
+  }
+  #ear {
+    font-size: 10px;
+    bottom: 3vh;
+  }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M10 2.3h4l.55 2.42 2.02.86L18.7 4.3l2.8 2.9-1.3 2.1.67 1.45 1.13.4v2.1l-1.6.6-.58 1.75.96 1.8-2.9 2.75-2.08-1.26-1.47.58L14 22h-4l-.58-2.53-1.72-.69-2.12 1.2-2.8-2.85L4 15l-.77-1.62L1.8 13v-2.2l1.56-.6L4 8.54 2.9 6.6l2.85-2.68 2.18 1.3 1.54-.63Z"/><circle cx="12" cy="12" r="3.45"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M9 20v-5H4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12M16 6v12"/></symbol>
+<symbol id="phones" viewBox="0 0 24 24"><path d="M3.4 16v-3a8.6 8.6 0 0 1 17.2 0v3"/><rect x="3" y="12" width="4.5" height="7.8" rx="1.8"/><rect x="16.5" y="12" width="4.5" height="7.8" rx="1.8"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.2 7.8-2.45 5.95-5.95 2.45 2.45-5.95zM10.25 10.25l3.5 3.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+</defs></svg>
+<canvas id="sea" class="scene" aria-hidden="true"></canvas>
+<canvas id="field" class="scene" aria-label="回声之海互动海域"></canvas>
+<main id="home" class="scene">
+  <div id="mast">
+    <svg id="crest" viewBox="0 0 128 94" aria-hidden="true" stroke-width="1.25">
+      <defs><g id="fin">
+        <path d="M64 84C34 75 45 44 8 38c24 23 16 35 48 39M50 70C31 61 37 52 15 42M64 77C59 49 30 41 38 22c.8 21 25 14 26 42M38 71Q23 69 16 58M47 77q-8 4-17 1"/>
+        <path d="M56 26C53 27 49 30 48 34M42 12v9m-3-4.5h6M26 31h.3M52 9h.2"/>
+      </g></defs>
+      <use href="#fin"/><use href="#fin" transform="translate(128 0) scale(-1 1)"/>
+      <path d="M64 4Q64 26 54 27 64 28 64 45 64 28 74 27 64 26 64 4Z" fill="currentColor"/>
+      <path d="M64 88l2 2-2 2-2-2z" fill="currentColor"/>
+    </svg>
+    <h1>回声之海</h1>
+    <div class="roman" lang="en"><i class="rule"></i><span>ECHOSEA</span><i class="rule"></i></div>
+    <button id="start" class="main"><i></i><span>开始潜航</span><i></i></button>
+    <nav id="subnav"><button id="how"><svg><use href="#guide"/></svg>操作指南</button><b></b><button id="atlas"><svg><use href="#book"/></svg>生物图鉴</button></nav>
+  </div>
+  <div id="ear"><svg><use href="#phones"/></svg>建议佩戴耳机</div>
+</main>
+<nav id="tools">
+  <button id="volume" class="round" title="静音 (M)"><svg><use href="#sound"/></svg></button>
+  <button id="settings" class="round" title="设置"><svg><use href="#gear"/></svg></button>
+  <button id="fullscreen" class="round" title="全屏 (F)"><svg><use href="#expand"/></svg></button>
+  <button id="hold" class="round" title="暂停 (Esc)" hidden><svg><use href="#pause"/></svg></button>
+</nav>
+<script>
+'use strict';
+const $ = s => document.getElementById(s);
+const { sin, cos, atan2, sqrt, hypot, abs, min, max, exp, pow, PI, floor, round } = Math,
+  TAU = PI * 2;
+const clamp = (v, l = 0, h = 1) => min(h, max(l, v)),
+  lerp = (a, b, u) => a + (b - a) * u;
+function randomStream(seed) {
+  let value = seed | 0;
+  return () => {
+    value = (Math.imul(value, 1664525) + 1013904223) | 0;
+    return (value >>> 0) / 4294967296;
+  };
+}
+function surface(w, h) {
+  const c = document.createElement('canvas');
+  c.width = round(w);
+  c.height = round(h);
+  return c.getContext('2d');
+}
+function stops(g, points) {
+  for (const [k, c] of points) g.addColorStop(k, c);
+  return g;
+}
+function dot(c, x, y, r, fill) {
+  if (r <= 0) return;
+  c.fillStyle = fill;
+  c.beginPath();
+  c.arc(x, y, r, 0, TAU);
+  c.fill();
+}
+function halo(c, x, y, r, color) {
+  const gradient = stops(c.createRadialGradient(x, y, 0, x, y, r), [
+    [0, color + 'ff'],
+    [0.13, color + '94'],
+    [0.38, color + '40'],
+    [1, color + '00'],
+  ]);
+  dot(c, x, y, r, gradient);
+}
+function line(c, points, color, width = 1, fill = false) {
+  c.beginPath();
+  for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+  if (fill) {
+    c.fillStyle = color;
+    c.fill();
+  } else {
+    c.lineWidth = width;
+    c.strokeStyle = color;
+    c.stroke();
+  }
+}
+function alpha(c, a) {
+  return (
+    c +
+    round(clamp(a) * 255)
+      .toString(16)
+      .padStart(2, '0')
+  );
+}
+function noiseGenerator(seed) {
+  const random = randomStream(seed),
+    N = 256;
+  const a = Float32Array.from({ length: N * N }, () => random());
+  const at = (x, y) => a[(x & 255) + ((y & 255) << 8)];
+  return (x, y) => {
+    const i = floor(x),
+      j = floor(y);
+    x -= i;
+    y -= j;
+    x = x * x * (3 - 2 * x);
+    y = y * y * (3 - 2 * y);
+    return lerp(lerp(at(i, j), at(i + 1, j), x), lerp(at(i, j + 1), at(i + 1, j + 1), x), y);
+  };
+}
+</script>
+<script>
+// Ocean plates are painted only once. All noise, ridges, flora and caustics are generated here.
+function pelagic() {
+  const w = 960,
+    h = 540,
+    c = surface(w, h),
+    pixels = c.createImageData(w, h);
+  const noise = noiseGenerator(3456),
+    rnd = randomStream(81234);
+  for (let j = 0; j < h; j++) {
+    const y = j / h;
+    for (let i = 0; i < w; i++) {
+      const x = i / w,
+        k = (j * w + i) * 4;
+      const u = x * 5,
+        v = y * 3.5;
+      const q = noise(u + 2, v + 2),
+        r = noise(u * 2 + q, v * 2 + q);
+      const a = u + q + r * 0.4,
+        b = v + r * 0.7 - q;
+      let clouds =
+        0.38 * noise(a, b) +
+        0.29 * noise(a * 2, b * 2) +
+        0.18 * noise(5 * a, b * 5) +
+        0.085 * noise(a * 14, b * 14) +
+        0.045 * noise(a * 42, b * 42) +
+        0.02 * rnd();
+      const wall = exp(-((x - 0.67) ** 2 * 8 + (y - 0.24) ** 2 * 3));
+      const lit = 0.66 * wall + 0.34 * exp(-((x - 0.27) ** 2 * 15 + (y - 0.66) ** 2 * 5));
+      clouds = pow(clouds, 2.6) * lit;
+      const light = exp(-((x - 0.69 + y * 0.19) ** 2 * 21 + y * 5.1));
+      const dust = exp(-((x - 0.9 + y * 0.34) ** 2 * 23 + (y - 0.55) ** 2 * 3)) * clouds;
+      const edge = clamp(min(x, 1 - x) * 4 + 0.27) * (0.95 + 0.05 * rnd());
+      const ray = (x - 0.78) / (y + 0.55);
+      const shaft = noise(ray * 36, 30) + 0.55 * noise(ray * 97, 15) + 0.2 * noise(ray * 180, 8);
+      const haze = light * (0.24 + shaft * 0.82);
+      const f = (haze * 0.8 + clouds * 1.2 + lit * 0.3) * (1 - y * 0.58) * edge;
+      pixels.data[k] = 1.3 + 4 * f + 12 * haze ** 3 + 114 * dust + 6 * clouds;
+      pixels.data[k + 1] = 7 + 48 * f + 60 * haze + 28 * lit * edge - 4 * y;
+      pixels.data[k + 2] = 17 + 93 * f + 29 * haze + 47 * lit * edge + 197 * dust - 7 * y;
+      pixels.data[k + 3] = 255;
+    }
+  }
+  c.putImageData(pixels, 0, 0);
+  const z = surface(w * 2, h * 2);
+  z.scale(2, 2);
+  z.drawImage(c.canvas, 0, 0);
+  z.globalCompositeOperation = 'lighter';
+  // Horizontal folds on the surface seen from below
+  for (let i = 0; i < 4100; i++) {
+    const x = 50 + rnd() * 940,
+      t = rnd() ** 2,
+      y = t * 86;
+    const l = (rnd() * 48 + 3) * (1.26 - t),
+      a = (1 - t) ** 3 * exp(-(((x - 648) / 225) ** 2));
+    const p = [];
+    for (let j = 0; j < 16; j++) {
+      const k = x + (j * l) / 15;
+      p.push(k, y + noise(k * 0.04, y * 0.26) * 6 + sin(k * 0.064 + y * 0.2) * 2);
+    }
+    line(z, p, alpha('#81f5ff', a * rnd() * 0.25), rnd() * 1.25 + 0.1);
+  }
+  for (let i = 0; i < 105; i++) {
+    const x = 390 + rnd() * 450,
+      k = (x - 750) * 0.85 - 30,
+      b = 3 + rnd() ** 3 * 64;
+    const length = 120 + rnd() * 420,
+      g = z.createLinearGradient(0, 8, 0, length);
+    g.addColorStop(0, alpha('#71fff6', rnd() * 0.046));
+    g.addColorStop(1, '#66ffff00');
+    line(
+      z,
+      [x, 3, x + b, 3, x + b * 2 + (k * length) / 500, length, x + (k * length) / 500, length],
+      g,
+      1,
+      true
+    );
+  }
+  for (let i = 0; i < 4000; i++) {
+    const x = rnd() * 960,
+      y = rnd() * 540,
+      r = 0.12 + pow(rnd(), 6) * 0.67;
+    dot(z, x, y, r, alpha('#9feaff', rnd() * 0.6 * (x < 400 ? 0.6 : 1)));
+  }
+  return z.canvas;
+}
+function abyss() {
+  const w = 1920,
+    h = 1080,
+    z = surface(w, h),
+    rnd = randomStream(87327);
+  const noise = noiseGenerator(34576);
+  z.lineCap = 'round';
+  function kelp(x, y, len, dir, base, color, fan) {
+    if (len < 3) return;
+    let t = dir;
+    for (let i = 0; i < 6; i++) {
+      t += (rnd() - 0.5) * 0.55 - dir * 0.043;
+      const dx = x + (sin(t) * len) / 6,
+        dy = y - (cos(t) * len) / 6;
+      line(z, [x, y, dx, dy], color, max(0.7, base * (1 - i * 0.11)));
+      if (i >= 2 && rnd() < 0.77 && len > 13)
+        kelp(
+          dx,
+          dy,
+          len * (0.22 + rnd() * 0.36),
+          t + (0.23 + rnd() * 0.65) * (i % 2 ? -1 : 1),
+          base * 0.53,
+          color,
+          fan
+        );
+      if (i === 5 && len < 26 && rnd() < 0.17) dot(z, dx, dy, rnd() * 2.4, fan);
+      x = dx;
+      y = dy;
+    }
+  }
+  // Successive layers of eroded volcanic reef
+  for (let layer = 0; layer < 4; layer++) {
+    const color = ['#06203a53', '#031a30a6', '#021226', '#010a18'][layer],
+      span = layer * 51;
+    const ridge = [0, h];
+    for (let i = 0; i <= w; i += 2) {
+      const e = abs(i / w - 0.5) * 2,
+        v = noise(i * 0.004 + layer * 3, 26),
+        f = noise(i * 0.017, layer * 1.8);
+      const y =
+        h * (0.912 + 0.047 * layer - e ** 4 * (0.21 + 0.13 * v) - 0.097 * v - 0.058 * f) -
+        noise(i * 0.05, layer * 1.2) * 31 +
+        span * 0.25;
+      ridge.push(i, y);
+      if (rnd() < 0.067 && layer < 3) {
+        kelp(
+          i,
+          y + 5,
+          (14 + rnd() ** 2 * 120) * (0.4 + e),
+          rnd() - 0.5,
+          2 + rnd() * 6,
+          color,
+          alpha('#1fb2bb', rnd() * 0.4)
+        );
+      }
+    }
+    ridge.push(w, h);
+    line(z, ridge, color, 1, true);
+    if (layer === 0 || layer === 1) {
+      z.globalCompositeOperation = 'source-atop';
+      const mist = stops(z.createLinearGradient(0, 680, 0, h), [
+        [0, '#10345600'],
+        [0.8, '#0d435e77'],
+        [1, '#105477cc'],
+      ]);
+      z.fillStyle = mist;
+      z.fillRect(0, 0, w, h);
+      z.globalCompositeOperation = 'source-over';
+    }
+  }
+  for (let side = 0; side < 2; side++) {
+    z.save();
+    if (side) {
+      z.translate(w, 0);
+      z.scale(-1, 1);
+    }
+    for (let i = 0; i < 28; i++) {
+      const x = 440 * rnd() ** 2,
+        y = h - 218 * exp(-x * 0.006) + rnd() * 120;
+      const col = ['#051832', '#032238', '#052645', '#011021'][floor(rnd() * 4)];
+      kelp(
+        x,
+        y,
+        (0.5 + rnd()) * (48 + 166 * exp(-x * 0.005)),
+        (rnd() - 0.4) * 1.6,
+        3 + rnd() * 9,
+        col,
+        rnd() < 0.4 ? '#228199' : '#244674'
+      );
+    }
+    // Arcing blades grouped in fans
+    for (let i = 0; i < 25; i++) {
+      const x = rnd() ** 2 * 460,
+        y = h - 192 * exp(-x * 0.006) + rnd() * 110,
+        tint = rnd();
+      for (let k = 0; k < 13; k++) {
+        const dir = (rnd() - 0.45) * 2.3,
+          l = (45 + rnd() * 161) * (0.4 + exp(-x * 0.005)),
+          b = 3 + rnd() * 8,
+          bend = (rnd() - 0.5) * 0.8,
+          pts = [],
+          back = [];
+        for (let t = 0; t < 1.025; t += 0.025) {
+          const a = dir + t * bend + sin(t * 7 + k) * 0.09,
+            u = x + sin(a) * l * t,
+            v = y - cos(a) * l * t;
+          pts.push(u + b * sin(t * PI), v);
+          back.unshift(u - b * sin(t * PI), v);
+        }
+        const g = stops(z.createLinearGradient(x, y, x, y - l), [
+          [0, '#010718'],
+          [1, tint < 0.3 ? '#063850' : '#071d39'],
+        ]);
+        line(z, pts.concat(back), g, 1, true);
+      }
+    }
+    for (let i = 0; i < 14; i++) {
+      const x = rnd() ** 2 * 520;
+      kelp(
+        x,
+        h - 177 * exp(-x * 0.006) + rnd() * 70,
+        45 + 126 * rnd(),
+        rnd() - 0.4,
+        4 + rnd() * 8,
+        '#010b19',
+        rnd() < 0.5 ? '#44dada' : '#6876dc'
+      );
+    }
+    for (let i = 0; i < 130; i++) {
+      const x = 670 * rnd() ** 2,
+        y = h - 178 * exp(-x / 209) - 125 * rnd() ** 3 + rnd() * 130;
+      const color = rnd() > 0.35 ? '#4fefed' : '#9979ff',
+        size = rnd() ** 3 * 2.5 + 0.7;
+      z.globalAlpha = 0.27 + rnd() * 0.65;
+      halo(z, x, y, 6 * size, color);
+      dot(z, x, y, size, color);
+    }
+    z.globalAlpha = 1;
+    z.restore();
+  }
+  z.fillStyle = stops(z.createLinearGradient(0, h - 155, 0, h), [
+    [0, '#01091400'],
+    [1, '#000517bc'],
+  ]);
+  z.fillRect(0, h - 155, w, 155);
+  return z.canvas;
+}
+</script>
+<script>
+// A medusa projected on two sheets. Angles run down a fluted, tilted hemisphere.
+// All coordinates here are in hundredths of a bell radius.
+const palettes = [
+  ['#55fcff', '#0daae9', '#143aaf', '#b4ffff', '#ffa4ed', '#fcfaff'],
+  ['#ffbe82', '#ff7766', '#802759', '#ffefe0', '#ff9eaf', '#ffffe2'],
+  ['#c999ff', '#9056ff', '#572698', '#ece1ff', '#fb8cf2', '#fff4ff'],
+  ['#6fffcf', '#1dd699', '#115d89', '#e2ffbc', '#89eeff', '#f7ffda'],
+];
+function bell(kind = 0, res = 4) {
+  const rnd = randomStream(887 + kind * 83),
+    c = surface(280 * res, 180 * res);
+  const [ice, blue, deep, pale, pink, white] = palettes[kind];
+  c.scale(res, res);
+  c.translate(140, 126);
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  const point = (a, t) => {
+    const v = t * PI * 0.514,
+      s = sin(v),
+      f = cos(a),
+      r = s * (1 + 0.016 * cos(a * 12 + 0.4) * s + 0.024 * cos(a * 5) * s);
+    return [
+      100 * r * sin(a) + 4.7 * (1 - t),
+      -91 * cos(v) +
+        r * f * 24 +
+        (sin(18 * a + 0.7) * 1.7 + 2 * cos(9 * a) + 0.96 * cos(33 * a + 0.2)) * t ** 6 +
+        1.1 * sin(a * 3 + t * 5) * s,
+    ];
+  };
+  const rim = (start, end, t = 1) => {
+    const p = [];
+    for (let i = 0; i <= 360; i++) p.push(...point(lerp(start, end, i / 360), t));
+    return p;
+  };
+  const rib = (a, from = 0, to = 1, drift = 0) => {
+    let pts = [];
+    for (let i = 0; i <= 55; i++) {
+      const t = lerp(from, to, i / 55);
+      pts.push(...point(a + drift * sin(PI * t) + 0.026 * sin(t * 5 + a), t));
+    }
+    return pts;
+  };
+  const arc = rim(-PI / 2, PI / 2),
+    back = rim(PI / 2, PI * 1.5);
+  const shell = [
+    ...rib(-PI / 2, 1, 0),
+    ...rib(PI / 2),
+    ...arc.slice().reduce((p, n, i) => {
+      if (i % 2) p.unshift(arc[i - 1], n);
+      return p;
+    }, []),
+  ];
+  c.globalCompositeOperation = 'lighter';
+  // The far rim and manubrium are visible through the membrane
+  for (const [w, a] of [
+    [19, 0.08],
+    [8, 0.17],
+    [3, 0.52],
+    [0.8, 0.9],
+  ])
+    line(c, back, alpha(ice, a), w);
+  c.save();
+  c.scale(1, 0.42);
+  c.globalAlpha = 0.8;
+  halo(c, 0, -21, 112, blue);
+  halo(c, 0, -10, 57, pink);
+  c.restore();
+  for (let j = 0; j < 60; j++) {
+    const l = -PI / 2 + rnd() * PI,
+      t = rnd();
+    const p = [];
+    for (let i = 0; i < 60; i++) {
+      const k = i / 59;
+      p.push((sin(l) * 54 + 10 * cos(k * 7 + l * 3)) * sin(k * PI * 0.73), -47 + k * 62 + sin(4 * k + l) * 6);
+    }
+    line(c, p, alpha(pink, 0.09 + t * 0.31), 0.1 + rnd() * 0.45);
+  }
+  c.globalCompositeOperation = 'source-over';
+  const shade = stops(c.createLinearGradient(0, -89, 0, 26), [
+    [0, alpha(blue, 0.54)],
+    [0.26, alpha(deep, 0.66)],
+    [0.69, alpha(deep, 0.42)],
+    [0.92, alpha(blue, 0.57)],
+    [1, alpha(ice, 0.6)],
+  ]);
+  line(c, shell, shade, 1, true);
+  c.save();
+  c.clip();
+  c.globalCompositeOperation = 'lighter';
+  c.globalAlpha = 0.5;
+  halo(c, 18, -88, 92, ice);
+  c.globalAlpha = 0.52;
+  halo(c, -66, -28, 69, blue);
+  c.globalAlpha = 0.49;
+  halo(c, 61, -24, 72, pink);
+  c.globalAlpha = 0.29;
+  halo(c, 1, -24, 62, pink);
+  c.globalAlpha = 1;
+  for (let j = 0; j < 23; j++) {
+    const a = ((j + 0.1) * TAU) / 23;
+    line(c, rib(a), alpha(blue, 0.12), 4);
+    line(c, rib(a), alpha(ice, 0.27), 0.32);
+  }
+  for (let j = 0; j <= 16; j++) {
+    const a = -PI / 2 + (PI * j) / 16;
+    const pts = rib(a),
+      left = rib(a - 0.135, 1, 0);
+    line(c, pts.concat(left), alpha(j % 2 ? ice : pink, 0.042), 1, true);
+    for (const [w, opacity] of [
+      [11, 0.023],
+      [5, 0.044],
+      [1.9, 0.11],
+      [0.46, 0.4],
+    ])
+      line(c, pts, alpha(ice, opacity), w);
+    for (let k = 0; k < 13; k++) {
+      const d = rnd() * 0.14;
+      line(
+        c,
+        rib(a - d, rnd() * 0.38, 0.47 + rnd() * 0.53, (rnd() - 0.5) * 0.055),
+        alpha(k % 3 ? ice : white, 0.07 + rnd() * 0.12),
+        0.08 + rnd() * 0.26
+      );
+    }
+    // Dendritic radial canals with sparse photophores
+    for (let k = 0; k < 10; k++) {
+      const start = 0.15 + rnd() * 0.65,
+        d = rnd() - 0.5,
+        p = [];
+      for (let i = 0; i < 17; i++) {
+        const t = i / 16,
+          b = a + t * d * 0.28 + 0.006 * sin(t * 11 + k) + 0.004 * sin(i * 7.1 + k);
+        const [x, y] = point(b, start + t * min(1 - start, 0.18));
+        p.push(x, y);
+        if (rnd() < 0.08) dot(c, x, y, rnd() * 0.41, alpha(white, 0.67));
+      }
+      line(c, p, alpha(k % 2 ? ice : pink, rnd() * 0.29 + 0.1), rnd() * 0.24 + 0.09);
+    }
+  }
+  for (let i = 0; i < 7000; i++) {
+    const a = rnd() * PI - PI / 2,
+      t = rnd() ** 0.72;
+    const [x, y] = point(a, t);
+    const size = 0.045 + rnd() ** 7 * 0.37;
+    dot(c, x, y, size, alpha(i % 4 ? ice : pink, 0.11 + 0.47 * rnd()));
+  }
+  for (let i = 0; i < 235; i++) {
+    const a = rnd() * PI - PI / 2,
+      t = 0.08 + rnd() * 0.9,
+      [x, y] = point(a, t),
+      s = 0.17 + rnd() ** 3 * 1.04;
+    c.globalAlpha = 0.35 + rnd() * 0.6;
+    halo(c, x, y, s * 3.5, i % 3 ? ice : pink);
+    c.beginPath();
+    c.ellipse(x, y, s * (0.48 + cos(a) * 0.47), s, 0.26 * sin(a), 0, TAU);
+    c.fillStyle = pale;
+    c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'lighter';
+  const contour = [...rib(-PI / 2, 1, 0), ...rib(PI / 2)];
+  for (let [w, a] of [
+    [24, 0.013],
+    [18, 0.018],
+    [12, 0.029],
+    [8, 0.039],
+    [5, 0.09],
+    [3, 0.14],
+    [1.5, 0.44],
+    [0.62, 0.94],
+  ])
+    line(c, contour, alpha(ice, a), w);
+  line(c, [...rib(-PI / 2, 0.87, 0), ...rib(PI / 2, 0, 0.5)], alpha(white, 0.75), 0.47);
+  for (let i = 0; i < 78; i++) {
+    const t = 0.85 + 0.16 * rnd(),
+      a = PI * rnd() - PI / 2;
+    const p = [];
+    for (let k = 0; k < 50; k++) {
+      const u = k / 49;
+      p.push(...point(a + (0.5 - u) * 0.53, t + 0.013 * sin(u * 9 + i)));
+    }
+    line(c, p, alpha(i % 2 ? pink : ice, 0.08 + rnd() * 0.24), 0.07 + rnd() * 0.31);
+  }
+  for (let i = 0; i < 660; i++) {
+    const a = (i / 660) * PI - PI / 2,
+      k = 0.96 + 0.05 * rnd(),
+      p = point(a, k),
+      q = point(a + 0.007 * sin(259 * a), 1.007 + 0.035 * rnd());
+    line(c, p.concat(q), alpha(i % 2 ? pink : pale, 0.2 + rnd() * 0.42), 0.08 + rnd() * 0.31);
+    if (i % 9 === 0) dot(c, ...q, rnd() * 0.66, pale);
+  }
+  for (const [w, a] of [
+    [20, 0.05],
+    [8, 0.12],
+    [4, 0.16],
+    [1.8, 0.47],
+    [0.53, 0.95],
+  ])
+    line(c, arc, alpha(ice, a), w);
+  for (let j = 0; j < 37; j++) {
+    const p = point(PI * (j / 36 - 0.5), 1),
+      s = 0.24 + rnd() * 0.96;
+    c.globalAlpha = 0.6;
+    halo(c, ...p, s * 7, ice);
+    dot(c, ...p, s, pale);
+  }
+  return c.canvas;
+}
+function silk(kind = 0, res = 3) {
+  const c = surface(340 * res, 380 * res),
+    rnd = randomStream(759750 + kind);
+  const [ice, blue, deep, pale, pink, white] = palettes[kind];
+  c.scale(res, res);
+  c.translate(170, 42);
+  c.lineCap = 'round';
+  c.globalCompositeOperation = 'lighter';
+  function filament(x, y, len, w, amplitude, off, col, opacity) {
+    const p = [],
+      g = stops(c.createLinearGradient(0, y, 0, y + len), [
+        [0, alpha(col, opacity)],
+        [0.45, alpha(col, opacity * 0.74)],
+        [0.88, alpha(col, 0.35 * opacity)],
+        [1, alpha(col, 0.01)],
+      ]);
+    const phase = off * 4,
+      drift = (rnd() - 0.43) * 0.37;
+    for (let i = 0; i <= 120; i++) {
+      const u = i / 120,
+        d = u * len;
+      const bend = sin(0.035 * d + phase) + 0.56 * sin(0.064 * d + off) + 0.28 * sin(0.097 * d + phase);
+      const lateral =
+        x * (1 - 0.29 * sin(u * PI)) +
+        drift * d +
+        amplitude * bend * min(1, u * 7) +
+        0.19 * d * sin(0.023 * d);
+      p.push(lateral, y + d);
+      if (rnd() < 0.026) dot(c, lateral, y + d, (1 - u) * (0.19 + rnd() * 0.52), alpha(col, opacity));
+    }
+    c.globalAlpha = 0.095;
+    line(c, p, g, w * 8);
+    c.globalAlpha = 1;
+    line(c, p, g, w);
+  }
+  for (let i = 0; i < 115; i++) {
+    const a = rnd() * PI - PI / 2;
+    filament(
+      96 * sin(a),
+      -8 + cos(a) * 11,
+      70 + rnd() * 249,
+      0.07 + rnd() ** 3 * 0.54,
+      3 + rnd() * 11,
+      i * 0.2,
+      [ice, blue, pink, pale][i % 4],
+      0.17 + rnd() * 0.59
+    );
+  }
+  // Ribbed oral arms: folds are evaluated in the material coordinate along each arm.
+  for (let j = 0; j < 9; j++) {
+    const x = (j / 8 - 0.5) * 111,
+      y = -17 + 15 * rnd(),
+      len = (152 + rnd() * 95) * (1 - 0.22 * abs(x / 55)),
+      ph = j * 14.75,
+      amp = 8 + rnd() * 9;
+    const pt = (v, t) => {
+      const d = t * len,
+        w = (1 - t) ** 0.7 * (0.64 + 0.62 * sin(t * TAU * 1.35 + ph) ** 2);
+      const fold = sin(0.45 * d + ph) + 0.54 * sin(1.13 * d + ph * 4) + 0.22 * sin(2.92 * d + ph);
+      const stem =
+        x * (1 - t * 0.35) + sin(d * 0.061 + ph) * amp + sin(0.079 * d + ph) * 6 + 0.12 * d * sin(0.024 * d);
+      return [
+        stem + v * (11 + 4 * fold) * w + 2 * sin(d * 0.28 + v * 4 + ph) * w,
+        y + d + v * 6 * w * sin(d * 0.17 + ph) + 1.45 * v * fold * w,
+      ];
+    };
+    const col = j % 3 === 1 ? ice : pink;
+    for (let i = 0; i < 40; i++) {
+      const v = i / 19.5 - 1,
+        p = [];
+      for (let k = 0; k <= 360; k++) {
+        const t = k / 360,
+          q = pt(v, t);
+        p.push(...q);
+        if (rnd() < 0.006) dot(c, ...q, 0.1 + rnd() * 0.47, alpha(white, 0.48 * (1 - t)));
+      }
+      const g = stops(c.createLinearGradient(0, y, 0, y + len), [
+        [0, alpha(col, 0.18)],
+        [0.27, alpha(j % 3 ? pink : blue, 0.14)],
+        [0.76, alpha(col, 0.052)],
+        [1, alpha(ice, 0.008)],
+      ]);
+      line(c, p, g, i % 13 === 0 ? 0.76 : 0.27 + rnd() * 0.25);
+      if (i === 0 || i === 39) line(c, p, alpha(col, 0.14), 0.41);
+    }
+    for (let k = 0; k < 290; k++) {
+      const t = k / 290;
+      line(
+        c,
+        [...pt(-1, t), ...pt(0, t + 0.004), ...pt(1, t)],
+        alpha(k % 3 ? pink : ice, rnd() * 0.18 * (1 - t)),
+        0.28
+      );
+    }
+  }
+  for (let i = 0; i < 27; i++)
+    filament(
+      (rnd() - 0.5) * 158,
+      -8 + 16 * rnd(),
+      85 + rnd() * 234,
+      0.13 + rnd() * 0.35,
+      7 + rnd() * 9,
+      i * 0.4,
+      i % 3 === 0 ? white : ice,
+      0.54 + rnd() * 0.37
+    );
+  c.globalAlpha = 0.6;
+  halo(c, 0, 0, 72, pink);
+  c.globalAlpha = 0.48;
+  halo(c, 0, 15, 85, blue);
+  return c.canvas;
+}
+</script>
+<script>
+// Premultiplied sprites. The second render path uses the same generated surfaces.
+const vertex = `#version 300 es
+layout(location=0) in vec2 uv;
+out vec2 coord;
+out vec3 shade;
+uniform highp sampler2D swell;
+uniform int mapping;
+uniform vec3 tint;
+uniform vec2 screen;
+uniform vec4 rect;
+uniform vec4 anchor;
+uniform vec4 anim;
+void main(){
+  coord=uv;
+  shade=tint;
+  vec2 local=uv*rect.zw-anchor.xy;
+  float t=anim.x;
+  if(anim.y==1.){
+    float v=local.y/rect.w;
+    local.x+=rect.w*v*(.118*sin(v*7.-t*1.23)+.051*sin(v*13.-t*1.8));
+    local.y-=rect.w*v*(.045+.035*sin(v*8.-t*1.32));
+  }else if(anim.y==2.){
+    local.y+=sin(uv.x*12.+t*1.2)*rect.w*.018*uv.y;
+  }else if(anim.y==3.){
+    if(mapping!=0){
+      vec2 waveUV=mapping==1?uv:vec2((uv.y-.091)/.813,uv.x);
+      float height=textureLod(swell,waveUV,0.).r-.5;
+      coord+=height*vec2(.007,-.019);
+      shade+=height*vec3(.13,.41,.39);
+    }
+    float v=exp(-uv.y*11.);
+    coord.x+=sin(uv.y*31.+t*.48)*.002;
+    coord.y+=(sin(uv.x*49.-t)+sin(uv.y*153.+uv.x*30.+t*1.3))*.0022*v;
+    float angle=(uv.x-.78)/(uv.y+.55);
+    float ray=sin(angle*72.+t*.51+sin(angle*21.-t*.49))+sin(39.*angle+t*.73);
+    float fog=1.-smoothstep(.18,.88,distance(uv,vec2(.65,.32)));
+    shade=mix(vec3(1.),shade,.55+.45*fog)*(1.+.068*ray*(1.-uv.y));
+  }else if(anim.y==4.){
+    float tip=abs(uv.x-.5)*2.;
+    local.y+=sin(t*2.48-tip*1.96)*rect.w*.17*tip*tip;
+    local.x+=sin(uv.y*8.-t*2.1)*rect.z*.077*smoothstep(.53,.98,uv.y);
+  }else if(anim.y==5.){
+    float tail=(1.-uv.x)*(1.-uv.x);
+    float fin=smoothstep(.48,.93,uv.y);
+    local.y+=rect.w*(tail*.119*sin(uv.x*7.+t*1.73)-fin*.14*(.64+sin(t*1.79)));
+    local.x+=rect.z*(fin*.039*cos(t*1.79)+tail*.022*sin(t*1.51));
+  }else if(anim.y==6.){
+    local.x+=rect.z*(.03+.06*uv.y)*sin(uv.y*6.25-t*2.1);
+    local.y+=rect.w*abs(uv.x-.5)*.092*sin(uv.y*5.14+t*2.3);
+  }
+  local=mat2(anchor.z,anchor.w,-anchor.w,anchor.z)*local;
+  vec2 p=(local+rect.xy)/screen;
+  gl_Position=vec4(p*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+}`;
+const fragment = `#version 300 es
+precision highp float;
+in vec2 coord;
+in vec3 shade;
+uniform vec4 anim;
+uniform sampler2D source;
+out vec4 color;
+void main(){
+  vec2 q=coord;
+  float t=anim.x;
+  vec4 a=texture(source,q);
+  if(anim.y==2.)a.rgb*=1.+.11*sin(q.x*14.+t*1.85+q.y*6.);
+  color=a*anim.z*vec4(shade,1.);
+}`;
+function makeGPU(canvas) {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false });
+  if (!gl) return null;
+  const program = gl.createProgram();
+  function compile(type, source) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, source);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program, s);
+    gl.deleteShader(s);
+  }
+  compile(gl.VERTEX_SHADER, vertex);
+  compile(gl.FRAGMENT_SHADER, fragment);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const uniform = Object.fromEntries(
+    ['screen', 'rect', 'anchor', 'anim', 'tint', 'mapping', 'swell'].map(k => [
+      k,
+      gl.getUniformLocation(program, k),
+    ])
+  );
+  function grid(nx, ny) {
+    const a = [];
+    for (let i = 0; i < ny; i++)
+      for (let j = 0; j < nx; j++) {
+        const u = j / nx,
+          v = i / ny,
+          x = (j + 1) / nx,
+          y = (i + 1) / ny;
+        a.push(u, v, x, v, x, y, u, v, x, y, u, y);
+      }
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    return { vao, n: a.length / 2 };
+  }
+  const waterGrid = grid(64, 28),
+    plain = grid(1, 1),
+    silkGrid = grid(1, 52),
+    dome = grid(28, 1),
+    flex = grid(32, 18),
+    tex = new Map();
+  gl.enable(gl.BLEND);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  const displacement = new Uint8Array(116 * 68),
+    swell = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, swell);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 116, 68, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+  gl.uniform1i(uniform.swell, 1);
+  gl.activeTexture(gl.TEXTURE0);
+  return {
+    begin(water) {
+      gl.uniform1i(uniform.mapping, water ? (ratio < 0.85 ? 2 : 1) : 0);
+      if (water) {
+        for (let i = 0; i < water.now.length; i++) displacement[i] = clamp(128 + water.now[i] * 138, 0, 255);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, water.w, water.h, gl.RED, gl.UNSIGNED_BYTE, displacement);
+        gl.activeTexture(gl.TEXTURE0);
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uniform.screen, W, H);
+    },
+    paint(
+      img,
+      x,
+      y,
+      w,
+      h,
+      ax = 0.5,
+      ay = 0.5,
+      rot = 0,
+      opacity = 1,
+      add = false,
+      type = 0,
+      time = 0,
+      tint = ones
+    ) {
+      if (!tex.has(img)) {
+        tex.set(img, gl.createTexture());
+        gl.bindTexture(gl.TEXTURE_2D, tex.get(img));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      } else gl.bindTexture(gl.TEXTURE_2D, tex.get(img));
+      gl.blendFunc(gl.ONE, type === 3 ? gl.ZERO : add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform4f(uniform.rect, x, y, w, h);
+      gl.uniform4f(uniform.anchor, ax * w, ay * h, cos(rot), sin(rot));
+      gl.uniform4f(uniform.anim, time, type, opacity, 0);
+      gl.uniform3fv(uniform.tint, tint);
+      const g = type === 1 ? silkGrid : type === 2 ? dome : type === 3 ? waterGrid : type >= 4 ? flex : plain;
+      gl.bindVertexArray(g.vao);
+      gl.drawArrays(gl.TRIANGLES, 0, g.n);
+    },
+  };
+}
+function makeCPU(canvas) {
+  const c = canvas.getContext('2d', { alpha: false });
+  return {
+    begin() {
+      c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    },
+    paint(
+      img,
+      x,
+      y,
+      w,
+      h,
+      ax = 0.5,
+      ay = 0.5,
+      rot = 0,
+      opacity = 1,
+      add = false,
+      type = 0,
+      t = 0,
+      tint = ones
+    ) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.globalAlpha = clamp(opacity);
+      if (add) c.globalCompositeOperation = 'lighter';
+      if (type === 1 && w > 180) {
+        const n = 100;
+        for (let j = 0; j < n; j++) {
+          const v = j / n - ay,
+            move = q => h * q * (0.118 * sin(q * 7 - t * 1.23) + 0.051 * sin(q * 13 - t * 1.8));
+          c.save();
+          c.translate(move(v), v * h);
+          c.transform(1, 0, ((move(v + 1 / n) - move(v)) * n) / h, 1, 0, 0);
+          c.drawImage(img, 0, (j * img.height) / n, img.width, img.height / n, -ax * w, 0, w, h / n + 0.4);
+          c.restore();
+        }
+      } else c.drawImage(img, -ax * w, -ay * h, w, h);
+      if (type === 3 && tint !== ones) {
+        c.globalCompositeOperation = 'multiply';
+        c.fillStyle = 'rgb(' + tint.map(k => floor(255 * min(k, 1))).join(',') + ')';
+        c.fillRect(0, 0, w, h);
+      }
+      c.restore();
+    },
+  };
+}
+const ones = [1, 1, 1],
+  field = $('field'),
+  ink = field.getContext('2d');
+let W,
+  H,
+  ratio,
+  sea = $('sea'),
+  driver,
+  quality = 1,
+  px = 0,
+  py = 0;
+function device() {
+  driver = null;
+  try {
+    driver = makeGPU(sea);
+  } catch (e) {
+    console.warn(e.message);
+  }
+  if (!driver) {
+    if (!sea.getContext('2d')) {
+      const fallback = sea.cloneNode();
+      sea.replaceWith(fallback);
+      sea = fallback;
+    }
+    driver = makeCPU(sea);
+  }
+}
+function resize() {
+  W = innerWidth;
+  H = innerHeight;
+  ratio = W / H;
+  const scale = min(devicePixelRatio || 1, 2, Math.sqrt(3456000 / (W * H)));
+  const effects = scale * max(quality, 0.73);
+  field.width = round(W * effects);
+  field.height = round(H * effects);
+  ink.setTransform(field.width / W, 0, 0, field.height / H, 0, 0);
+  ink.lineCap = 'round';
+  ink.lineJoin = 'round';
+  sea.width = max(1, round(W * scale * quality));
+  sea.height = max(1, round(H * scale * quality));
+}
+const art = { bells: [], arms: [], glows: [] };
+function glowImage(color) {
+  const c = surface(192, 192);
+  halo(c, 96, 96, 96, color);
+  return c.canvas;
+}
+function craft() {
+  art.ocean = pelagic();
+  art.reef = abyss();
+  art.bells[0] = bell();
+  art.arms[0] = silk();
+  art.aura = glowImage('#258cfe');
+  art.flare = glowImage('#95efff');
+  for (let i = 0; i < 4; i++) art.glows.push(glowImage(palettes[i][0]));
+}
+function medusa(x, y, r, angle, t, opacity = 1, kind = 0) {
+  const pulse = sin(t * 1.55) * 0.044,
+    w = r * (1 + pulse),
+    h = r * (1 - pulse);
+  const draw = driver.paint;
+  draw(kind ? art.glows[kind] : art.aura, x, y, r * 4, r * 4, 0.5, 0.5, 0, 0.38 * opacity, true);
+  draw(art.arms[kind], x, y, w * 3.4, h * 3.8, 0.5, 42 / 380, angle, opacity, true, 1, t);
+  draw(art.bells[kind], x, y, w * 2.8, h * 1.8, 0.5, 126 / 180, angle, opacity, false, 2, t);
+}
+function stars(c, x, y, r, color, brightness) {
+  c.globalAlpha = brightness;
+  c.drawImage(art.flare, x - r * 2, y - r * 2, r * 4, r * 4);
+  line(
+    c,
+    [
+      x - r,
+      y,
+      x - r * 0.11,
+      y - 0.12 * r,
+      x,
+      y - r * 1.43,
+      x + r * 0.1,
+      y - r * 0.1,
+      x + r,
+      y,
+      x + r * 0.1,
+      y + 0.1 * r,
+      x,
+      y + 1.43 * r,
+      x - 0.08 * r,
+      y + r * 0.1,
+    ],
+    color,
+    1,
+    true
+  );
+  c.globalAlpha = 1;
+}
+const motes = (() => {
+  const rng = randomStream(8239);
+  return Array.from({ length: 560 }, () => ({
+    x: rng(),
+    y: rng(),
+    v: rng(),
+    s: pow(rng(), 4),
+    a: rng() * TAU,
+  }));
+})();
+function drift(t, playing) {
+  const c = ink,
+    scale = clamp(W / 1540, 0.6, 1.6);
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  const count = round((playing ? 0.53 : 1) * motes.length * min(1, W / 980) * quality);
+  for (let i = 0; i < count; i++) {
+    const p = motes[i],
+      x = p.x * W + sin(t * 0.19 + p.a) * 14,
+      y = ((p.y + 2 - ((t * (0.002 + 0.007 * p.v)) % 1)) % 1) * H;
+    const a =
+      (0.27 + 0.64 * (0.5 + 0.5 * sin(t * (0.42 + p.v) + p.a))) * (playing ? 0.63 : x < W * 0.45 ? 0.67 : 1);
+    const size = (p.s * 1.87 + 0.51) * scale;
+    if (i % 29 === 2) stars(c, x, y, (p.s * 8 + 3) * scale, '#edffff', a);
+    else {
+      c.globalAlpha = a;
+      if (p.s > 0.45)
+        c.drawImage(i % 2 ? art.flare : art.aura, x - size * 5, y - size * 5, size * 10, size * 10);
+      if (i % 9 === 0) {
+        c.strokeStyle = '#a2f6ff9e';
+        c.lineWidth = 0.65;
+        c.beginPath();
+        c.arc(x, y, size * 2, 0, TAU);
+        c.stroke();
+        dot(c, x - size * 0.7, y - size, size * 0.65, '#bcfcff');
+      } else dot(c, x, y, size, i % 5 ? '#a1efff' : '#fae0ae');
+    }
+  }
+  c.restore();
+}
+function shoal(x, y, size, n, dir, phase, t, a) {
+  ink.save();
+  ink.translate(x, y);
+  ink.scale(size * dir, size);
+  ink.fillStyle = '#000e20';
+  ink.globalAlpha = a;
+  for (let i = 0; i < n; i++) {
+    const p = motes[i + phase],
+      l = 8 + p.v * 18;
+    const u = (p.x - 0.5) * 354 + sin(t * 0.35 + p.a) * 15,
+      v = (p.y - 0.5) * 124 * (1.2 - p.x) + sin(t * 0.5 + p.a) * 5;
+    ink.save();
+    ink.translate(u, v);
+    ink.rotate(-0.3 + 0.35 * sin(i * 24 + t * 0.43));
+    ink.scale(l, l);
+    ink.beginPath();
+    ink.moveTo(0.53, 0);
+    ink.quadraticCurveTo(0.21, -0.24, -0.34, -0.023);
+    ink.lineTo(-0.59, -0.14);
+    ink.lineTo(-0.53, 0.01);
+    ink.lineTo(-0.59, 0.145);
+    ink.lineTo(-0.34, 0.02);
+    ink.quadraticCurveTo(0.2, 0.19, 0.53, 0);
+    ink.fill();
+    ink.restore();
+  }
+  ink.restore();
+}
+function background(t, tint = ones, plate = art.ocean, water = null) {
+  ink.clearRect(0, 0, W, H);
+  driver.begin(water);
+  driver.paint(plate, 0, 0, W, H, 0, 0, 0, 1, false, 3, t, tint);
+}
+function title(t) {
+  background(t);
+  const narrow = ratio < 0.8,
+    r = min(W * 0.161, H * 0.278),
+    bob = sin(t * 0.63);
+  const x = (narrow ? 0.62 : 0.724) * W + sin(t * 0.29) * r * 0.051 + px * 7,
+    y = H * (narrow ? 0.249 : 0.405) + r * bob * 0.044 + py * 6;
+  if (!narrow) {
+    medusa(0.501 * W + sin(t * 0.43) * 13, H * 0.229 + sin(t * 0.47) * 13, r * 0.157, 0.38, t + 3, 0.59);
+    medusa(0.938 * W + sin(t * 0.28) * 10, H * 0.608 + bob * 10, r * 0.24, -0.24, t + 1, 0.64);
+    medusa(0.888 * W, H * 0.709 + sin(t * 0.37) * 8, r * 0.095, 0.15, t + 1, 0.43);
+  } else {
+    medusa(0.18 * W, 0.33 * H + sin(t * 0.47) * 10, W * 0.056, 0.36, t + 3, 0.63);
+  }
+  medusa(x, y, narrow ? W * 0.294 : r, 0.42 + 0.066 * sin(t * 0.42), t, 1);
+  driver.paint(art.reef, 0, 0, W, H, 0, 0);
+  if (!narrow) {
+    shoal(0.936 * W, 0.28 * H, W / 2140, 19, -1, 45, t, 0.58);
+    shoal(0.454 * W, 0.733 * H, W / 2020, 16, 1, 135, t, 0.74);
+    shoal(0.09 * W, 0.216 * H, W / 2750, 12, 1, 12, t, 0.66);
+  }
+  drift(t, false);
+}
+</script>
+<script>
+// -------- Campaign data and deterministic simulation --------
+const SPECIES = [
+  {
+    name: '澜母',
+    tone: '潮蓝',
+    note: 0,
+    sign: '○',
+    info: '伞缘的光点是它的耳朵。听到低音时，整片伞盖会收缩，把你的尾音送回海面。',
+  },
+  {
+    name: '曦鳐',
+    tone: '琥珀',
+    note: 4,
+    sign: '◇',
+    info: '它把晨光藏在鳍下。沿着它游过的地方唱一个大三度，幼鳐就会跳起双人舞。',
+  },
+  {
+    name: '星螺',
+    tone: '星紫',
+    note: 7,
+    sign: '△',
+    info: '它的螺壳每长一圈，就多记得一句古老的歌。潮水退去后，高音仍在壳中回旋。',
+  },
+  {
+    name: '羽龙',
+    tone: '薄荷',
+    note: 11,
+    sign: '✧',
+    info: '生在滚烫的海底泉边。每一根叶状的鳍都是簧片，能把刺耳的杂音过滤成微风。',
+  },
+  {
+    name: '忆游灵',
+    tone: '回声',
+    info: '你松手的瞬间，歌声拥有了身体。它会沿着那段路一遍遍游动，包括你在途中换过的音。',
+  },
+  {
+    name: '星海鲸',
+    tone: '合唱',
+    info: '鲸的心跳很慢，一生只够唱一支长歌。等最后一缕回声融入深海，它就会沿着光的河流醒来。',
+  },
+];
+const chapters = ['寂静', '模仿', '共生', '失谐', '鲸落', '合唱'];
+const numbers = '一二三四五六';
+const hues = [
+  [0.92, 1.05, 1.07],
+  [2.12, 0.91, 1.06],
+  [0.74, 1.17, 0.94],
+  [1.96, 0.57, 0.87],
+  [1.1, 0.78, 1.35],
+  [0.89, 0.82, 1.12],
+];
+// x,y in the safe swimming area, voice, drift radius, dissonance interval (-1 = once)
+function level(ch, name, mode, tones, sites, line, extra = {}) {
+  return { ch, name, mode, tones, sites, line, slots: 0, hold: 0, ...extra };
+}
+const voyage = [
+  level(0, '初声', 'call', 1, [[0.55, 0.49, 0]], '在阳光止步的地方，第一次，有谁听见了你。'),
+  level(
+    0,
+    '灯火',
+    'call',
+    1,
+    [
+      [0.25, 0.4, 0, 25],
+      [0.72, 0.64, 0, 26],
+    ],
+    '它们用伞缘的灯，向彼此传递问候。'
+  ),
+  level(0, '引潮', 'lead', 1, [[0.18, 0.69, 0]], '你们游过的路，成了海底第一条发光的河。', {
+    nest: [0.81, 0.3],
+  }),
+  level(1, '金色的鳍', 'copy', 2, [[0.58, 0.54, 1, 32]], '新的音符，像一枚从水面沉下来的太阳。'),
+  level(
+    1,
+    '逆光',
+    'call',
+    2,
+    [
+      [0.23, 0.59, 1, 45],
+      [0.5, 0.28, 0, 20],
+      [0.76, 0.66, 1, 30],
+    ],
+    '声线交错的地方，长出了最初的和声。'
+  ),
+  level(
+    1,
+    '螺旋',
+    'copy',
+    3,
+    [
+      [0.26, 0.35, 2, 33],
+      [0.7, 0.63, 1, 30],
+    ],
+    '星螺记下了你的声音，藏在最里面的一圈。'
+  ),
+  level(
+    1,
+    '回信',
+    'score',
+    3,
+    [
+      [0.19, 0.49, 0],
+      [0.5, 0.38, 1],
+      [0.8, 0.56, 2],
+    ],
+    '你读懂了那封写在洋流里的信。',
+    { score: [0, 1, 2, 1, 0] }
+  ),
+  level(
+    2,
+    '第二个你',
+    'loop',
+    2,
+    [
+      [0.25, 0.43, 0],
+      [0.75, 0.58, 1],
+    ],
+    '松手以后，歌声学会了自己游泳。',
+    { slots: 2, hold: 4 }
+  ),
+  level(
+    2,
+    '一笔潮汐',
+    'loop',
+    2,
+    [
+      [0.31, 0.36, 0],
+      [0.68, 0.6, 0],
+    ],
+    '小小的身体里，装得下两片海。',
+    { slots: 1, hold: 5 }
+  ),
+  level(
+    2,
+    '三盏灯',
+    'loop',
+    3,
+    [
+      [0.16, 0.52, 2],
+      [0.59, 0.26, 1],
+      [0.76, 0.71, 1],
+    ],
+    '曦鳐的背影，连成一弯金色的月牙。',
+    { slots: 2, hold: 5 }
+  ),
+  level(
+    2,
+    '转调',
+    'loop',
+    3,
+    [
+      [0.29, 0.63, 1],
+      [0.69, 0.34, 2],
+    ],
+    '一只游灵，在两个梦里用不同的声音唱歌。',
+    { slots: 1, hold: 6 }
+  ),
+  level(
+    2,
+    '三重奏',
+    'loop',
+    3,
+    [
+      [0.22, 0.31, 1, 18],
+      [0.52, 0.7, 0, 27],
+      [0.8, 0.32, 2, 22],
+    ],
+    '你发现海水有了自己的脉搏。',
+    { slots: 2, hold: 7 }
+  ),
+  level(3, '杂音', 'copy', 4, [[0.49, 0.5, 3, 24, -1]], '曾经刺耳的杂音里，藏着一个求救的声音。'),
+  level(3, '洄游', 'lead', 4, [[0.83, 0.33, 3, 0, -1]], '它游向水温最高的地方，那里是故乡。', {
+    nest: [0.16, 0.71],
+  }),
+  level(
+    3,
+    '暗礁',
+    'loop',
+    4,
+    [
+      [0.25, 0.5, 2, 24, -1],
+      [0.71, 0.5, 3, 37, -1],
+    ],
+    '浮游生物像雪一样，从裂缝里升起。',
+    { slots: 2, hold: 6 }
+  ),
+  level(
+    3,
+    '红潮',
+    'loop',
+    4,
+    [
+      [0.25, 0.36, 3, 22, 13],
+      [0.76, 0.63, 0, 36, 17],
+    ],
+    '这一次，波涛没能淹没你们的合唱。',
+    { slots: 2, hold: 8 }
+  ),
+  level(
+    3,
+    '余震',
+    'loop',
+    4,
+    [
+      [0.2, 0.58, 1, 22, -1],
+      [0.53, 0.27, 3, 14, 15],
+      [0.77, 0.71, 2, 20, 18],
+    ],
+    '在两次心跳之间，海水安静了一会儿。',
+    { slots: 2, hold: 8 }
+  ),
+  level(
+    4,
+    '骨笛',
+    'score',
+    4,
+    [
+      [0.14, 0.61, 0],
+      [0.37, 0.28, 1],
+      [0.63, 0.28, 2],
+      [0.86, 0.61, 3],
+    ],
+    '那些山脊不是岩石，是一头鲸的肋骨。',
+    { score: [0, 2, 1, 3, 2, 0, 3] }
+  ),
+  level(
+    4,
+    '沉降',
+    'loop',
+    4,
+    [
+      [0.21, 0.26, 2, 34],
+      [0.28, 0.74, 2, 30],
+      [0.74, 0.34, 0, 26],
+      [0.68, 0.78, 3, 25],
+    ],
+    '沉睡的骨架上，重新爬满了星星。',
+    { slots: 3, hold: 8 }
+  ),
+  level(
+    4,
+    '双翼',
+    'loop',
+    4,
+    [
+      [0.17, 0.28, 1, 20],
+      [0.37, 0.71, 0, 28],
+      [0.63, 0.71, 3, 28],
+      [0.83, 0.28, 2, 20],
+    ],
+    '一片鳍微微颤动，掀起海底的风。',
+    { slots: 2, hold: 9 }
+  ),
+  level(
+    4,
+    '潮心',
+    'loop',
+    4,
+    [
+      [0.15, 0.47, 3, 15, 18],
+      [0.47, 0.26, 0, 24],
+      [0.46, 0.76, 1, 28],
+      [0.81, 0.43, 2, 42, 20],
+    ],
+    '隔了几千年，你听到第二次心跳。',
+    { slots: 3, hold: 10 }
+  ),
+  level(
+    5,
+    '群星',
+    'loop',
+    4,
+    [
+      [0.12, 0.37, 0, 22],
+      [0.33, 0.73, 1, 16],
+      [0.52, 0.26, 2, 20],
+      [0.71, 0.73, 1, 28],
+      [0.88, 0.37, 3, 25],
+    ],
+    '每一个微小的生命，都带着一点星光。',
+    { slots: 3, hold: 9 }
+  ),
+  level(
+    5,
+    '长夜',
+    'loop',
+    4,
+    [
+      [0.18, 0.3, 3, 30, 21],
+      [0.22, 0.71, 1, 16],
+      [0.5, 0.45, 0, 30, 17],
+      [0.76, 0.27, 2, 18],
+      [0.82, 0.72, 3, 18, 23],
+    ],
+    '有你们在，长夜也可以如此明亮。',
+    { slots: 3, hold: 10 }
+  ),
+  level(
+    5,
+    '归于海',
+    'loop',
+    4,
+    [
+      [0.14, 0.35, 0, 18],
+      [0.28, 0.73, 1, 21],
+      [0.45, 0.3, 2, 21],
+      [0.57, 0.69, 3, 18],
+      [0.73, 0.29, 1, 23],
+      [0.86, 0.68, 0, 20],
+    ],
+    '后来，这片海有了自己的歌。',
+    { slots: 3, hold: 14, final: true }
+  ),
+];
+function wild(seed, depth) {
+  const rng = randomStream(seed),
+    count = min(6, 3 + floor(depth / 2)),
+    sites = [];
+  const first = floor(rng() * 4);
+  for (let i = 0; i < count; i++) {
+    sites.push([
+      0.13 + (i * 0.74) / (count - 1),
+      i % 2 ? 0.63 + rng() * 0.15 : 0.23 + rng() * 0.16,
+      (first + floor(i * rng() * 4)) % 4,
+      12 + floor(rng() * 28),
+      rng() < min(0.45, depth * 0.055) ? 18 + rng() * 12 : 0,
+    ]);
+  }
+  return level(seed % 6, '无尽潮汐', 'loop', 4, sites, '远处有新的声音传来。', {
+    slots: Math.ceil(count / 2),
+    hold: min(14, 6 + depth),
+    depth,
+    seed,
+  });
+}
+// The studio shares the physics of the campaign but has no completion gate.
+function studio() {
+  return level(
+    2,
+    '自由合奏',
+    'loop',
+    4,
+    [
+      [0.19, 0.34, 0],
+      [0.39, 0.66, 1],
+      [0.61, 0.34, 2],
+      [0.81, 0.66, 3],
+    ],
+    '',
+    { free: true, slots: 4 }
+  );
+}
+function scoreSheet(sim) {
+  return {
+    bodies: sim.nodes.map(n => [round(n.home.x), round(n.home.y)]),
+    loops: sim.echoes.map(e => ({
+      phase: e.frame,
+      samples: e.path.map(p => [round(p.x), round(p.y), p.tone, Number(p.beat)]),
+    })),
+  };
+}
+function validSheet(data) {
+  const point = p =>
+    Array.isArray(p) &&
+    Number.isInteger(p[0]) &&
+    Number.isInteger(p[1]) &&
+    p[0] >= 0 &&
+    p[0] <= world.w &&
+    p[1] >= 0 &&
+    p[1] <= world.h;
+  return (
+    Array.isArray(data?.bodies) &&
+    data.bodies.length === 4 &&
+    data.bodies.every(point) &&
+    Array.isArray(data.loops) &&
+    data.loops.length <= 4 &&
+    data.loops.every(
+      l =>
+        Array.isArray(l?.samples) &&
+        l.samples.length > 0 &&
+        l.samples.length <= round(TUNE.trail / STEP) &&
+        Number.isInteger(l.phase) &&
+        l.phase >= 0 &&
+        l.phase < l.samples.length &&
+        l.samples.every(p => point(p) && [0, 1, 2, 3].includes(p[2]) && (p[3] === 0 || p[3] === 1))
+    )
+  );
+}
+function restoreSheet(sim, data) {
+  if (!sim.map.free || !validSheet(data)) return;
+  sim.nodes.forEach((n, j) => {
+    n.x = n.home.x = data.bodies[j][0];
+    n.y = n.home.y = data.bodies[j][1];
+  });
+  sim.echoes = data.loops.map(l => {
+    const path = l.samples.map(([x, y, tone, beat]) => ({ x, y, tone, beat: !!beat }));
+    return { ...path[l.phase], id: ++sim.serial, frame: l.phase, path, cool: 0, age: 0 };
+  });
+  sim.used = sim.echoes.length;
+}
+const STEP = 1 / 60,
+  TUNE = {
+    range: 148,
+    speed: 447,
+    pulse: 0.47,
+    trail: 8,
+    retain: 2.85,
+    smooth: 20,
+    minSong: 0.32,
+    copy: 0.63,
+    leadSpeed: 137,
+  };
+function distance(a, b) {
+  return hypot(a.x - b.x, a.y - b.y);
+}
+function near(a, b, r) {
+  return (a.x - b.x) ** 2 + (a.y - b.y) ** 2 <= r * r;
+}
+const world = { w: 1600, h: 900 };
+function locate(fx, fy) {
+  return { x: (0.068 + 0.864 * fx) * world.w, y: (0.18 + 0.632 * fy) * world.h };
+}
+// Damped discrete wave equation. CFL² stays below 1/2 for the fixed 60 Hz step.
+class RippleField {
+  constructor() {
+    this.w = 116;
+    this.h = 68;
+    this.now = new Float32Array(this.w * this.h);
+    this.prev = new Float32Array(this.now.length);
+  }
+  at(x, y) {
+    return (
+      clamp(round((x / world.w) * (this.w - 1)), 1, this.w - 2) +
+      this.w * clamp(round((y / world.h) * (this.h - 1)), 1, this.h - 2)
+    );
+  }
+  excite(x, y, amp) {
+    const i = this.at(x, y),
+      w = this.w;
+    for (const k of [i - 1, i + 1, i + w, i - w]) this.now[k] += amp * 0.45;
+    this.now[i] += amp;
+  }
+  step() {
+    const { w, h, now: a, prev: b } = this;
+    for (let j = 1; j < h - 1; j++) {
+      const end = j * w + w - 1;
+      for (let k = j * w + 1; k < end; k++) {
+        const laplace = a[k + 1] + a[k - 1] + a[k + w] + a[k - w] - 4 * a[k];
+        b[k] = (2 * a[k] - b[k] + 0.255 * laplace) * 0.982;
+      }
+    }
+    this.now = b;
+    this.prev = a;
+  }
+}
+class Colony {
+  constructor(site, id, rng) {
+    const [fx, fy, tone, drift, period] = site;
+    this.tone = tone;
+    this.index = id;
+    this.home = locate(fx, fy);
+    this.x = this.home.x;
+    this.y = this.home.y;
+    this.drift = drift || 0;
+    this.offset = rng() * TAU;
+    this.period = period || 0;
+    this.ill = !!period;
+    this.cool = 0;
+    this.listen = 0;
+    this.copied = false;
+    this.sync = 0;
+    this.phase = rng() * TAU;
+    this.power = 0;
+    this.lit = false;
+    this.since = 100;
+    this.flash = 0;
+    this.call = 0;
+    this.stamp = -1;
+    this.answer = 0;
+    this.ever = false;
+    this.motif = [];
+    this.syllable = 0;
+  }
+}
+// Each plankter reads the local wave gradient and neighbours in adjacent spatial buckets.
+class Choir {
+  constructor(nodes, rng) {
+    this.cells = 36;
+    this.cols = Math.ceil(world.w / this.cells) + 2;
+    this.first = new Int32Array((Math.ceil(world.h / this.cells) + 2) * this.cols);
+    this.fish = [];
+    const n = nodes.length < 3 ? 59 : 39;
+    for (const node of nodes) {
+      for (let i = 0; i < n; i++) {
+        const a = rng() * TAU,
+          r = 105 + rng() * 148;
+        this.fish.push({
+          x: node.x + cos(a) * r,
+          y: node.y + sin(a) * r,
+          vx: 0,
+          vy: 0,
+          theta: a,
+          phase: rng() * TAU,
+          node,
+          freq: 2.43 + (rng() - 0.5) * 1.86,
+          scale: 0.58 + rng() * 0.97,
+          next: -1,
+        });
+      }
+    }
+  }
+  step(dt, sim) {
+    const { cols, fish, first, cells } = this,
+      { water } = sim;
+    first.fill(-1);
+    for (let i = 0; i < fish.length; i++) {
+      const f = fish[i];
+      f.x = clamp(f.x, 0, world.w - 1);
+      f.y = clamp(f.y, 0, world.h - 1);
+      const k = 1 + floor(f.x / cells) + (1 + floor(f.y / cells)) * cols;
+      f.bucket = k;
+      f.next = first[k];
+      first[k] = i;
+    }
+    for (const node of sim.nodes) {
+      node.re = node.im = 0;
+      node.total = 0;
+    }
+    for (const f of fish) {
+      const n = f.node,
+        delta = n.ill ? 0 : n.power;
+      let dx = 0,
+        dy = 0,
+        coupled = 0,
+        num = 0;
+      const ca = cos(f.phase),
+        sa = sin(f.phase);
+      for (let row = -1; row <= 1; row++) {
+        const mid = f.bucket + cols * row;
+        for (let k = mid - 1; k <= mid + 1; k++) {
+          for (let l = first[k]; l !== -1; l = fish[l].next) {
+            const g = fish[l];
+            if (g === f) continue;
+            const x = f.x - g.x,
+              y = f.y - g.y,
+              d = x * x + y * y;
+            if (d > 1296) continue;
+            if (d < 246) {
+              const q = 69 / (d + 9);
+              dx += q * x;
+              dy += q * y;
+            }
+            if (n === g.node) {
+              coupled += sin(g.phase - f.phase);
+              num++;
+            }
+          }
+        }
+      }
+      const s = water.at(f.x, f.y),
+        a = water.now,
+        w = water.w;
+      f.phase +=
+        dt *
+        (f.freq +
+          (0.65 * coupled) / max(1, num) +
+          (delta * 4.8 + (n.since < 0.69 ? 3 : 0)) * sin(n.phase - f.phase) +
+          a[s] * 0.35);
+      n.re += ca;
+      n.im += sa;
+      n.total++;
+      f.theta += dt * (0.2 + delta * 0.43 + 0.16 * f.scale);
+      const r = (172 + 34 * sin(f.phase + f.theta * 3)) * (1 - 0.46 * delta);
+      const targetX = n.x + r * cos(f.theta),
+        targetY = n.y + r * sin(f.theta) * 0.72;
+      const spring = 1.3 + delta * 2;
+      f.vx += (dx * 6 + (targetX - f.x) * spring + (a[s - 1] - a[s + 1]) * 167 - f.vx * 2.5) * dt;
+      f.vy += (dy * 6 + (targetY - f.y) * spring + (a[s - w] - a[s + w]) * 167 - f.vy * 2.5) * dt;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+    }
+    for (const n of sim.nodes) n.sync = hypot(n.re, n.im) / n.total;
+  }
+}
+
+class Dive {
+  constructor(map, events = () => {}) {
+    this.map = map;
+    this.events = events;
+    this.rng = randomStream(map.seed || 1098 + map.ch);
+    this.nodes = map.sites.map((site, i) => new Colony(site, i, this.rng));
+    this.nest = map.nest ? locate(...map.nest) : null;
+    this.t = 0;
+    this.rest = false;
+    this.pitch = 0;
+    this.waves = [];
+    this.water = new RippleField();
+    this.flock = new Choir(this.nodes, this.rng);
+    this.player = {
+      x: world.w * 0.42,
+      y: world.h * 0.56,
+      tx: world.w * 0.42,
+      ty: world.h * 0.56,
+      cool: 0,
+      id: 0,
+      tone: 0,
+    };
+    this.singing = false;
+    this.listening = false;
+    this.record = [];
+    this.recorded = 0;
+    this.serial = 0;
+    this.echoes = [];
+    this.history = [];
+    this.concert = 0;
+    this.sequence = 0;
+    this.toast = '';
+    this.toastTime = 0;
+    this.done = false;
+    this.coda = 0;
+    this.nextDemo = 1;
+    this.demoIndex = 0;
+    this.nearest = null;
+    this.used = 0;
+    this.listeningTo = null;
+    this.drag = null;
+  }
+  say(text, seconds = 2.2) {
+    this.toast = text;
+    this.toastTime = seconds;
+  }
+  aim(x, y) {
+    this.player.tx = clamp(x, 0, world.w);
+    this.player.ty = clamp(y, 0, world.h);
+  }
+  tune(tone, manual = true) {
+    if (this.done || tone < 0 || tone >= this.map.tones || tone === this.pitch) return;
+    this.pitch = this.player.tone = tone;
+    this.player.cool = 0;
+    if (manual) this.events('tune', this.player);
+  }
+  press(action) {
+    if (this.done) return;
+    if (action === 'hear') {
+      this.listening = true;
+      this.singing = false;
+      this.record = [];
+      this.recorded = 0;
+      this.listeningTo = null;
+    } else if (!this.singing && !this.listening) {
+      this.singing = true;
+      this.record = [];
+      this.recorded = 0;
+      this.player.cool = 0;
+      this.player.id = ++this.serial;
+      this.player.inside = 0;
+      if (!this.rest) this.call(this.player);
+    }
+  }
+  release(action) {
+    if (action === 'hear') {
+      if (this.drag) this.events('edit', this.drag);
+      this.drag = null;
+      this.listening = false;
+      this.listeningTo = null;
+      return;
+    }
+    if (!this.singing) return;
+    this.singing = false;
+    if (!this.done && this.map.slots && this.recorded >= TUNE.minSong) {
+      const reached = this.record.some(
+        p =>
+          p.beat &&
+          (this.map.free || this.nodes.some(n => !n.ill && p.tone === n.tone && near(p, n, TUNE.range)))
+      );
+      if (reached) this.imprint();
+      else this.say('靠近同色生物歌唱，才能留下回声');
+    }
+    this.record = [];
+    this.recorded = 0;
+  }
+  cancel() {
+    this.singing = false;
+    this.listening = false;
+    this.listeningTo = null;
+    this.player.beat = false;
+    this.rest = false;
+    this.drag = null;
+    this.record = [];
+    this.recorded = 0;
+  }
+  remember() {
+    this.history.push(this.echoes.slice());
+    if (this.history.length > 12) this.history.shift();
+  }
+  imprint() {
+    this.remember();
+    const path = this.record,
+      first = path[0];
+    const echo = {
+      x: first.x,
+      y: first.y,
+      tone: first.tone,
+      frame: 0,
+      path,
+      id: ++this.serial,
+      cool: 0,
+      age: 0,
+    };
+    if (this.echoes.length === this.map.slots) {
+      this.echoes.shift();
+      this.say('最早的回声已替换 · Z 撤销', 1.6);
+    } else if (!this.used) this.say('回声诞生，它会替你唱下去', 2.1);
+    this.echoes.push(echo);
+    this.used++;
+    this.events('birth', echo);
+  }
+  undo(index) {
+    if (this.done || this.singing) return;
+    if (typeof index === 'number' && this.echoes[index]) {
+      this.remember();
+      this.echoes.splice(index, 1);
+      this.say('回声已放归 · Z 撤销', 1.5);
+    } else if (this.history.length) {
+      this.echoes = this.history.pop();
+      this.say('已撤销', 1.1);
+    } else return;
+    this.concert = 0;
+    this.events('undo', this.player);
+  }
+  emit(source, dt) {
+    source.cool -= dt;
+    const inside = this.zone(source);
+    if (source.cool <= 0 || (inside & ~source.inside) !== 0) this.call(source);
+    source.inside = inside;
+  }
+  zone(source) {
+    let mask = 0;
+    for (const n of this.nodes)
+      if (source.tone === n.tone && near(n, source, TUNE.range * 0.72)) mask |= 1 << n.index;
+    return mask;
+  }
+  call(source) {
+    source.beat = true;
+    source.inside = this.zone(source);
+    source.cool = TUNE.pulse;
+    this.waves.push({
+      x: source.x,
+      y: source.y,
+      r: 0,
+      tone: source.tone,
+      id: source.id,
+      mask: 0,
+      direct: source === this.player,
+    });
+    this.water.excite(source.x, source.y, 2.1);
+    this.events(source === this.player ? 'sound' : 'echo', source);
+  }
+  reply(n) {
+    n.call = 1;
+    this.water.excite(n.x, n.y, 3);
+    this.events('answer', n);
+  }
+  light(n) {
+    n.power = 1;
+    n.lit = true;
+    n.answer = 0.28;
+    n.syllable = 0;
+    if (!n.ever) {
+      this.events('light', n);
+      n.ever = true;
+    } else this.events('relight', n);
+  }
+  intercept(n, w) {
+    const map = this.map;
+    if (n.ill) {
+      if (w.direct) this.say('按住右键，吸收红色杂音', 1.2);
+      return;
+    }
+    if (map.mode === 'copy' && !n.copied) {
+      this.say('先按住右键，听完它的音色', 1.25);
+      return;
+    }
+    if (w.tone !== n.tone) {
+      if (w.direct && !n.lit && this.nearest === n)
+        this.say('切换到' + SPECIES[n.tone].tone + '音 · ' + (n.tone + 1) + ' 键', 1);
+      return;
+    }
+    if (map.mode === 'score' && map.score[this.sequence] !== n.index) {
+      if (n.stamp !== w.id && w.direct) {
+        n.stamp = w.id;
+        if (map.score[this.sequence - 1] !== n.index) {
+          this.say('跟随谱上发光的音符', 1.35);
+          this.events('miss', n);
+          this.concert = 0;
+        }
+      }
+      return;
+    }
+    if (w.direct && (map.mode === 'call' || map.mode === 'copy')) {
+      n.motif.push(this.t);
+      if (n.motif.length > 4) n.motif.shift();
+    }
+    n.since = 0;
+    n.flash = 1;
+    if (n.lit && map.mode !== 'loop') return;
+    n.power = clamp(n.power + (map.mode === 'score' ? 0.38 : 0.1));
+    this.events('hit', n);
+  }
+  listen(dt) {
+    if (this.drag) return;
+    const n = this.nearest;
+    if (!this.listening || !n) {
+      if (this.listening) this.say('靠近生物，再聆听', 0.45);
+      this.listeningTo = null;
+      return;
+    }
+    if (this.listeningTo !== n) {
+      this.listeningTo = n;
+      n.listen = 0;
+      this.events('listen', n);
+    }
+    if (n.listen >= 1) return;
+    n.listen = min(1, n.listen + dt / (n.ill ? 0.91 : TUNE.copy));
+    if (n.listen === 1) {
+      const cured = n.ill || n.period > 0;
+      n.ill = false;
+      n.cool = n.period;
+      n.copied = true;
+      this.tune(n.tone, false);
+      this.reply(n);
+      if (this.map.free) this.drag = n;
+      this.say((cured ? '杂音散去 · ' : '已模仿 · ') + SPECIES[n.tone].tone + '音', 1.6);
+      this.events('copy', n);
+    }
+  }
+  moveColonies(dt) {
+    let d = TUNE.range;
+    this.nearest = null;
+    for (const n of this.nodes) {
+      const a = n.offset + this.t * 0.56;
+      n.phase += dt * 2.51;
+      if (this.drag === n) {
+        const x = clamp(this.player.x, 183, 1417),
+          y = clamp(this.player.y, 236, 648);
+        if (!this.nodes.some(m => m !== n && near(m, { x, y }, 189))) {
+          n.x = n.home.x = x;
+          n.y = n.home.y = y;
+        }
+      } else if (this.map.mode === 'lead' && n.lit) {
+        const src = this.player,
+          l = distance(n, src);
+        if (this.singing && this.pitch === n.tone && l > 21) {
+          const travel = min(l - 21, TUNE.leadSpeed * dt * (l > 200 ? 1.3 : 1));
+          n.x = clamp(n.x + ((src.x - n.x) / l) * travel, 90, 1510);
+          n.y = clamp(n.y + ((src.y - n.y) / l) * travel, 155, 735);
+        }
+      } else {
+        n.x = n.home.x + n.drift * cos(a);
+        n.y = n.home.y + n.drift * 0.81 * sin(a * 1.24) + 9 * sin(this.t * 0.94 + n.offset);
+      }
+      const dist = distance(n, this.player);
+      if (dist <= d) {
+        this.nearest = n;
+        d = dist;
+      }
+      n.since += dt;
+      n.flash = max(0, n.flash - dt * 1.86);
+      n.call = max(0, n.call - dt * 0.76);
+      // The first creatures wait for silence, then sing back the last four
+      // arrivals. Arrival spacing includes acoustic travel time.
+      if (n.answer > 0 && !(n.motif.length && this.singing && dist < TUNE.range)) {
+        n.answer -= dt;
+        if (n.answer <= 0) {
+          if (n.syllable === 0) this.reply(n);
+          else {
+            n.call = 1;
+            this.water.excite(n.x, n.y, 2.6);
+            this.events('reprise', n);
+          }
+          const next = ++n.syllable;
+          if (next < n.motif.length) n.answer = clamp(n.motif[next] - n.motif[next - 1], 0.09, 0.55);
+        }
+      }
+      if (!n.ill && n.period > 0 && !this.done) {
+        n.cool -= dt;
+        if (n.cool <= 0) {
+          n.ill = true;
+          n.listen = 0;
+          if (this.listeningTo === n) this.listeningTo = null;
+          this.events('miss', n);
+        }
+      }
+    }
+  }
+  propagate(dt) {
+    for (let i = this.waves.length - 1; i >= 0; i--) {
+      const w = this.waves[i];
+      w.r = min(TUNE.range, w.r + TUNE.speed * dt);
+      for (const n of this.nodes) {
+        const bit = 1 << n.index;
+        if (!this.done && (w.mask & bit) === 0 && near(n, w, w.r)) {
+          w.mask |= bit;
+          this.intercept(n, w);
+        }
+      }
+      if (w.r >= TUNE.range) this.waves.splice(i, 1);
+    }
+    this.water.step();
+  }
+  sing(dt) {
+    const p = this.player;
+    if (this.singing) {
+      this.recorded += dt;
+      if (this.rest) {
+        p.cool = 0;
+        p.beat = false;
+      } else this.emit(p, dt);
+      if (this.map.slots) {
+        this.record.push({ x: p.x, y: p.y, tone: this.pitch, beat: !!p.beat });
+        if (this.record.length > round(TUNE.trail / STEP)) this.record.shift();
+      }
+      p.beat = false;
+    }
+    for (const e of this.echoes) {
+      const a = e.path[e.frame];
+      e.x = a.x;
+      e.y = a.y;
+      e.tone = a.tone;
+      e.age += dt;
+      if (a.beat) this.call(e);
+      e.frame = (e.frame + 1) % e.path.length;
+    }
+  }
+  conduct(dt) {
+    const { map, nodes } = this;
+    if (map.mode === 'score' && this.t >= this.nextDemo && !this.singing) {
+      const i = this.demoIndex % map.score.length;
+      this.reply(nodes[map.score[i]]);
+      this.demoIndex++;
+      this.nextDemo = this.t + (i === map.score.length - 1 ? 7 : 0.76);
+    }
+    let lit = 0;
+    for (const n of nodes) {
+      if (n.since < 0.62 && !n.ill) {
+        n.power = clamp(n.power + dt * ((map.mode === 'score' ? 1.05 : 0.46) + n.sync * 0.19));
+      } else if (map.mode === 'loop' || !n.lit) {
+        n.power = max(0, n.power - dt * (n.ill ? 0.86 : n.since < 1.25 ? 0.055 : 0.24));
+      }
+      if (!n.lit && n.power >= 0.999) {
+        this.light(n);
+        if (map.mode === 'score') {
+          this.sequence++;
+          n.lit = false;
+          n.power = 0;
+          n.since = 100;
+          this.demoIndex = this.sequence;
+          this.nextDemo = this.t + 3;
+        }
+      }
+      if (map.mode === 'loop' && (n.ill || n.power < 0.46 || n.since > TUNE.retain)) n.lit = false;
+      if (n.lit && !n.ill) lit++;
+    }
+    this.litCount = lit;
+    if (map.free) return;
+    const full = lit === nodes.length;
+    if (map.mode === 'loop') {
+      if (!this.singing && this.echoes.length && full) {
+        this.concert += dt;
+        if (this.concert >= map.hold) this.finish();
+      } else if (!full || this.singing) this.concert = 0;
+    } else if (map.mode === 'lead') {
+      if (full && near(nodes[0], this.nest, 86)) this.finish();
+    } else if (map.mode === 'score') {
+      if (this.sequence >= map.score.length) this.finish();
+    } else if (full && !this.singing && !this.listening) this.finish();
+  }
+  finish() {
+    this.done = true;
+    this.cancel();
+    this.events('win', this);
+  }
+  step(dt = STEP) {
+    this.t += dt;
+    this.toastTime -= dt;
+    const p = this.player,
+      k = 1 - exp(-dt * TUNE.smooth);
+    p.flow = clamp((k * hypot(p.tx - p.x, p.ty - p.y)) / (dt * 1040));
+    p.x += k * (p.tx - p.x);
+    p.y += k * (p.ty - p.y);
+    this.moveColonies(dt);
+    if (!this.done) {
+      this.listen(dt);
+      this.sing(dt);
+      this.propagate(dt);
+      this.conduct(dt);
+    } else {
+      this.coda += dt;
+      this.sing(dt);
+      this.propagate(dt);
+    }
+    this.flock.step(dt, this);
+  }
+}
+</script>
+<script>
+// Procedural field guide. Projection units are shared between the atlas and the sea.
+function trace(c, fn, count = 100) {
+  c.beginPath();
+  for (let i = 0; i <= count; i++) c.lineTo(...fn(i / count));
+}
+function filamentGlow(c, col, b = 1) {
+  for (const [width, alpha] of [
+    [11, 0.058],
+    [5, 0.14],
+    [1.8, 0.65],
+    [0.55, 0.96],
+  ]) {
+    c.strokeStyle = col;
+    c.lineWidth = width * b;
+    c.globalAlpha = alpha;
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+}
+function manta(kind = 1) {
+  const [ice, blue, deep, pale, pink] = kind
+    ? ['#ffbc49', '#ff8220', '#862318', '#fff2b1', '#ff7654']
+    : palettes[0];
+  const c = surface(800, 680),
+    rng = randomStream(513);
+  c.translate(400, 270);
+  c.scale(3, 3);
+  // Whip tail, its central ray and two shorter streamers
+  for (let i = -2; i < 3; i++) {
+    trace(c, t => [sin(t * 5.5) * t * 23 + i * (1 - t) * 3, 22 + (103 - abs(i) * 9) * t]);
+    c.strokeStyle = alpha(ice, i ? 0.66 : 0.92);
+    c.lineWidth = i ? 0.76 : 1.44;
+    c.stroke();
+  }
+  for (let side of [-1, 1]) {
+    c.save();
+    c.scale(side, 1);
+    // Fan surface, parametrised from shoulder to wingtip.
+    const wing = (v, t) => {
+      const x = 118 * v + 10;
+      const top = -39 + 13 * sin(v * PI) - 14 * pow(v, 3),
+        bottom = 64 - 75 * sin(v * PI * 0.56) - 43 * v ** 6;
+      return [x - 31 * sin(v * PI) * t + 7 * sin(v * PI * t) * sin(v * PI), lerp(top, bottom, t)];
+    };
+    c.beginPath();
+    for (let j = 0; j <= 100; j++) c.lineTo(...wing(j * 0.01, 0));
+    for (let j = 100; j >= 0; j--) c.lineTo(...wing(j * 0.01, 1));
+    c.fillStyle = stops(c.createLinearGradient(0, -45, 0, 60), [
+      [0, blue],
+      [0.45, deep],
+      [1, blue],
+    ]);
+    c.fill();
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i <= 55; i++) {
+      const v = i / 55;
+      trace(c, t => wing(v, t));
+      c.strokeStyle = alpha(i % 5 ? ice : pale, 0.28 + 0.12 * cos(i * 0.56));
+      c.lineWidth = i % 5 ? 0.59 : 1.43;
+      c.stroke();
+      trace(c, t => wing(t, v));
+      c.strokeStyle = alpha(ice, 0.08 + 0.06 * sin(i / 4));
+      c.lineWidth = 0.44;
+      c.stroke();
+    }
+    for (let v of [0, 0.08, 0.76, 0.89, 0.99]) {
+      trace(c, t => wing(t, v));
+      filamentGlow(c, v > 0.6 ? pink : pale, v === 0 ? 1.22 : 0.59);
+    }
+    for (let j = 0; j < 290; j++) {
+      const p = wing(rng(), rng()),
+        s = rng() ** 5 * 1.35 + 0.12;
+      dot(c, ...p, s, alpha(pale, 0.74));
+      if (s > 0.88) halo(c, ...p, s * 3, ice);
+    }
+    c.beginPath();
+    c.moveTo(32, -31);
+    c.bezierCurveTo(15, -46, 37, -75, 27, -78);
+    c.bezierCurveTo(17, -76, 5, -57, 6, -35);
+    c.fillStyle = alpha(ice, 0.42);
+    c.fill();
+    filamentGlow(c, pale);
+    c.restore();
+  }
+  const g = stops(c.createLinearGradient(0, -49, 0, 68), [
+    [0, pale],
+    [0.22, blue],
+    [0.69, deep],
+    [1, alpha(blue, 0.72)],
+  ]);
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(-31, -35);
+  c.quadraticCurveTo(0, -51, 31, -35);
+  c.bezierCurveTo(39, -4, 7, 54, 0, 68);
+  c.bezierCurveTo(-7, 54, -39, -4, -31, -35);
+  c.fill();
+  c.globalCompositeOperation = 'lighter';
+  for (const d of [-1, 1]) {
+    for (let j = 0; j < 11; j++) {
+      const y = j * 6 - 13;
+      trace(c, t => [d * t * (21 - j), y - (14 - j) * sin(t * PI * 0.61)]);
+      filamentGlow(c, ice, 0.58);
+    }
+    halo(c, d * 23, -29, 9, ice);
+    dot(c, d * 23, -29, 2.64, pale);
+  }
+  c.globalAlpha = 0.39;
+  halo(c, 0, 1, 52, ice);
+  return c.canvas;
+}
+function nautilus() {
+  const c = surface(690, 750),
+    rng = randomStream(883);
+  c.translate(329, 295);
+  c.scale(3, 3);
+  c.globalCompositeOperation = 'lighter';
+  for (let j = 0; j < 47; j++) {
+    const f = rng(),
+      s = rng();
+    trace(c, t => [
+      -54 + f * 98 + (9 * sin(t * 11 + f * 8.8) + 14 * cos(t * 6) - 13) * t,
+      35 + (49 + 73 * s) * t,
+    ]);
+    filamentGlow(c, j % 2 ? '#aa75ff' : '#ffa1df', rng() * 0.5 + 0.12);
+  }
+  const spiral = (t, r = 1) => [cos(t) * 91 * exp(0.139 * t) * r, sin(t) * 91 * exp(0.139 * t) * r];
+  for (let i = 0; i < 38; i++) {
+    const a = -i * 0.33,
+      hue = i % 3 === 0 ? '#b574ff' : '#9c5eff';
+    const l = (t, s) => spiral(a + 0.74 * sin(PI * t) + s * 0.34, 0.418 + 0.582 * t);
+    trace(c, t => l(t, 0));
+    filamentGlow(c, '#ffb8ff', 0.76 * exp(a * 0.06));
+    for (let j = 0; j < 20; j++) {
+      trace(c, t => l(t, j * 0.05));
+      c.strokeStyle = alpha(hue, 0.26);
+      c.lineWidth = 1.6 * exp(0.139 * a);
+      c.stroke();
+    }
+    for (let k = 0; k < 33; k++) {
+      const p = l(rng(), rng());
+      dot(c, ...p, 0.19 + rng() * 1.31 * exp(a * 0.155), '#ffd8ffaf');
+    }
+  }
+  trace(c, u => spiral(u * -21), 480);
+  filamentGlow(c, '#ffbbff', 2.3);
+  halo(c, 0, 0, 58, '#de88ff');
+  halo(c, -16, 23, 42, '#765aff');
+  for (let i = 0; i < 28; i++) {
+    const p = spiral(-i * 0.23),
+      s = 1.9 * exp(-i * 0.031);
+    halo(c, ...p, 5 * s, '#8086ff');
+    dot(c, ...p, s, '#fffaff');
+  }
+  return c.canvas;
+}
+function dragon() {
+  const c = surface(780, 820),
+    rng = randomStream(835553);
+  c.translate(387, 335);
+  c.scale(3, 3);
+  c.globalCompositeOperation = 'lighter';
+  const body = t => [
+    -10 + 23 * sin(t * 6.8) + 47 * t ** 4 * cos(t * 9),
+    -60 + 193 * t + 17 * t ** 3 * sin(t * 11),
+  ];
+  for (let i = 0; i < 38; i++) {
+    const f = i / 37,
+      [x, y] = body(f);
+    for (let side of [-1, 1]) {
+      const len = (47 + 69 * (0.5 + 0.5 * sin(f * 24 - 0.54))) * (1 - f) + rng() * 9;
+      const fpoint = (t, k) => [
+        x + side * len * (t + 0.08 * k * sin(PI * t)),
+        y + t * (47 - 86 * exp(-f * 8)) + sin(PI * t) * k * 16 * (1 - f) - 17 * sin(1.59 * PI * t),
+      ];
+      for (let k = 0; k < 19; k++) {
+        trace(c, t => fpoint(t, k / 9 - 1));
+        c.strokeStyle = alpha(i % 3 ? '#149e69' : '#7bed83', k ? 0.19 : 0.62);
+        c.lineWidth = k === 0 ? 1.7 : 0.7;
+        c.stroke();
+      }
+      const q = fpoint(1, 0);
+      dot(c, ...q, 2.25 * (1 - f), '#d6ffab');
+      halo(c, ...q, 8 * (1 - f), '#54ef84');
+    }
+  }
+  c.globalCompositeOperation = 'source-over';
+  for (let i = 30; i >= 0; i--) {
+    const f = i / 30,
+      [x, y] = body(f);
+    dot(c, x, y, 14 * (1 - f) + 2.2, '#108967');
+    ring(c, x, y, 14 * (1 - f) + 2.2, '#7bffba', 1.8, 0, PI);
+  }
+  c.globalCompositeOperation = 'lighter';
+  for (const side of [-1, 1]) {
+    trace(c, t => [-10 + side * (29 * t + 10 * sin(t * 4)), -61 - t * 45]);
+    filamentGlow(c, '#f4ffc5', 1.3);
+    dot(c, -10 + side * 10, -68, 3.5, '#ffffab');
+  }
+  trace(c, body);
+  filamentGlow(c, '#9eff9d', 1.6);
+  halo(c, -10, -53, 33, '#5daa8b');
+  return c.canvas;
+}
+function leviathan() {
+  const c = surface(1600, 760),
+    rng = randomStream(75248);
+  c.translate(816, 327);
+  c.scale(1.8, 1.8);
+  function plane(top, base, shade) {
+    const path = new Path2D(top + base + 'Z');
+    const g = stops(c.createLinearGradient(0, -107, 0, 120), [
+      [0, '#68e9ff'],
+      [0.17, '#1361ab'],
+      [0.5, '#102661'],
+      [0.84, '#7baaff'],
+      [1, '#cefdff'],
+    ]);
+    c.globalAlpha = shade;
+    c.fillStyle = g;
+    c.fill(path);
+    c.globalAlpha = 1;
+    c.save();
+    c.clip(path);
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 158; i++) {
+      const y = rng() * 300 - 140,
+        r = rng(),
+        u = rng();
+      trace(c, t => [t * 820 - 400, y + 45 * sin(t * PI * 1.7 + u) + r * sin(t * 24) * 3]);
+      c.strokeStyle = alpha(i % 2 ? '#54f7fd' : '#829fff', r * 0.28);
+      c.lineWidth = 0.1 + rng() * 0.8;
+      c.stroke();
+    }
+    for (let i = 0; i < 5500; i++) {
+      const x = rng() * 816 - 408,
+        y = rng() * 335 - 140,
+        b = rng() ** 9 * 2 + 0.1;
+      dot(c, x, y, b, alpha('#a3fff6', 0.36 + rng() * 0.6));
+      if (b > 1.8) halo(c, x, y, b * 8, '#5abddd');
+    }
+    halo(c, 182, -45, 127, '#3359b6');
+    c.restore();
+    c.strokeStyle = '#a4f6ffb8';
+    c.lineWidth = 1.6;
+    c.stroke(path);
+  }
+  plane(
+    'M -274 -46 C -303 -135 -376 -158 -434 -160 Q -362 -81 -331 -43',
+    'Q -380 27 -382 94 Q -313 59 -270 -29',
+    0.83
+  );
+  plane('M 210 26 C 154 69 108 160 -40 143', 'Q 44 121 122 33', 0.71);
+  plane(
+    'M 404 -24 C 393 -88 307 -123 93 -91 Q 10 -83 -68 -50 Q -116 -54 -153 -69 Q -147 -48 -138 -41 C -242 -19 -287 -64 -335 -64',
+    'Q -336 -42 -289 -19 C -142 -10 -84 72 127 97 Q 303 116 385 27 Q 409 9 404 -24',
+    0.97
+  );
+  c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 20; i++) {
+    trace(c, t => [
+      377 - t * 315 + sin(t * PI) * i * 1.2,
+      17 + 3 * sin(PI * t) + i * 0.48 + (105 - i * 3.8) * t * (2 - t) - 36 * t * t * (0.47 + i / 30),
+    ]);
+    c.strokeStyle = '#9beeff77';
+    c.lineWidth = 1;
+    c.stroke();
+  }
+  c.beginPath();
+  c.moveTo(404, -18);
+  c.quadraticCurveTo(370, 31, 196, 15);
+  filamentGlow(c, '#acfbff', 1.08);
+  halo(c, 199, 21, 26, '#ffe8b5');
+  c.globalCompositeOperation = 'source-over';
+  dot(c, 199, 21, 7.8, '#0b2256');
+  ring(c, 199, 21, 7.6, '#b6f1ff', 1.38);
+  dot(c, 200, 20, 3.24, '#ffedb7');
+  dot(c, 197, 18, 1.39, '#fff');
+  c.globalCompositeOperation = 'source-over';
+  plane('M 162 42 C 120 57 56 193 -95 222', 'C -78 203 -25 190 -5 148 Q 43 52 129 35', 0.92);
+  return c.canvas;
+}
+function animalArt(i) {
+  if (art.bells[i]) return;
+  art.bells[i] = [null, manta, nautilus, dragon, () => manta(0), leviathan][i]();
+}
+function animal(kind, x, y, r, t, a = 1, rot = 0, mirror = false) {
+  if (kind === 0) {
+    medusa(x, y, r, rot + 0.22 * sin(t * 0.69), t, a);
+    return;
+  }
+  animalArt(kind);
+  const img = art.bells[kind],
+    whale = kind === 5;
+  const scale = whale ? 1 : 1 + sin(t * 2) * 0.046;
+  const w = r * (kind === 2 ? 2.23 : 2.46) * (whale ? 1 : scale);
+  driver.paint(
+    img,
+    x,
+    y,
+    mirror ? -w : w,
+    (r * (whale ? 1.17 : 2.3)) / scale,
+    0.5,
+    whale ? 0.47 : 0.41,
+    rot + (whale ? 0.035 : 0.09) * cos(t),
+    a,
+    kind === 4,
+    whale ? 5 : kind === 1 || kind === 4 ? 4 : kind === 3 ? 6 : 2,
+    t * 1.17
+  );
+}
+</script>
+<script>
+// -------- Presentation. Physics always sees the same 1600 × 900 sea, even in portrait. --------
+const X = p => W * (ratio < 0.85 ? p.y / 900 : p.x / 1600);
+const Y = p => H * (ratio < 0.85 ? 0.091 + (p.x / 1600) * 0.813 : p.y / 900);
+const scaleUnit = () => (ratio < 0.85 ? min(H / 1670, W / 840) : min(W / 1512, H / 870));
+function toSea(x, y) {
+  return ratio < 0.85 ? [(1600 * (y / H - 0.091)) / 0.813, (900 * x) / W] : [(1600 * x) / W, (900 * y) / H];
+}
+function ring(c, x, y, r, color, lineWidth = 1, start = 0, end = TAU) {
+  c.strokeStyle = color;
+  c.lineWidth = lineWidth;
+  c.beginPath();
+  c.arc(x, y, r, start, end);
+  c.stroke();
+}
+function bloom(x, y, r, tone, alpha = 1) {
+  ink.globalAlpha = clamp(alpha);
+  ink.drawImage(art.glows[tone], x - r, y - r, r * 2, r * 2);
+  ink.globalAlpha = 1;
+}
+function mark(c, x, y, tone, r, col, width = 1.7) {
+  c.lineWidth = width;
+  c.strokeStyle = col;
+  if (!tone) {
+    ring(c, x, y, r, col, width);
+    return;
+  }
+  const n = tone === 2 ? 3 : tone === 1 ? 4 : 8;
+  c.beginPath();
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU,
+      rr = tone === 3 && i % 2 ? r * 0.39 : r * (tone === 2 ? 1.24 : 1.1);
+    c.lineTo(x + rr * sin(a), y - rr * cos(a) + (tone === 2 ? r * 0.2 : 0));
+  }
+  c.closePath();
+  c.stroke();
+}
+class Afterglow {
+  constructor() {
+    this.bursts = [];
+    this.line = [];
+    this.rng = randomStream(854336);
+  }
+  scatter(src, many = 22) {
+    const rng = this.rng;
+    for (let i = 0; i < many; i++) {
+      const a = rng() * TAU,
+        v = 40 + rng() * 202;
+      this.bursts.push({
+        x: src.x,
+        y: src.y,
+        vx: v * cos(a),
+        vy: v * sin(a),
+        life: 0.48 + rng() * 1.07,
+        age: 0,
+        tone: src.tone,
+        size: 0.75 + rng() * 2.31,
+      });
+    }
+  }
+  step(dt, sim) {
+    for (let i = this.bursts.length - 1; i >= 0; i--) {
+      const p = this.bursts[i];
+      p.age += dt;
+      if (p.age >= p.life) {
+        this.bursts.splice(i, 1);
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.977;
+      p.vy = p.vy * 0.977 - 0.55;
+    }
+    this.line.push({ x: sim.player.x, y: sim.player.y });
+    if (this.line.length > 34) this.line.shift();
+  }
+  draw(scale) {
+    for (const p of this.bursts) {
+      const x = X(p),
+        y = Y(p),
+        k = 1 - p.age / p.life,
+        r = p.size * k * scale;
+      bloom(x, y, r * 7, p.tone, k * 0.7);
+      dot(ink, x, y, r, palettes[p.tone][3]);
+    }
+  }
+}
+// Paint the whole score, including colour boundaries and silent intervals.
+function ribbon(path, s, live = false, highlight = false) {
+  const c = ink;
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  c.setLineDash(live || highlight ? [] : [2 * s, 4 * s]);
+  let start = 0;
+  while (start < path.length) {
+    let end = start + 1;
+    const a = path[start],
+      color = palettes[a.tone][0];
+    while (end < path.length && path[end].tone === a.tone) end++;
+    c.beginPath();
+    for (let j = max(0, start - 1); j < end; j += 2) c.lineTo(X(path[j]), Y(path[j]));
+    c.lineTo(X(path[end - 1]), Y(path[end - 1]));
+    c.lineWidth = (highlight ? 3 : live ? 2 : 1.65) * s;
+    c.strokeStyle = alpha(color, highlight ? 0.95 : live ? 0.6 : 0.45);
+    c.stroke();
+    if (start > 0) {
+      c.setLineDash([]);
+      dot(c, X(a), Y(a), 5.6 * s, '#042635');
+      mark(c, X(a), Y(a), a.tone, 4.3 * s, color);
+      if (!live && !highlight) c.setLineDash([2 * s, 4 * s]);
+    }
+    start = end;
+  }
+  let last = null;
+  for (const p of path) {
+    if (!p.beat || (last && near(p, last, 17))) continue;
+    last = p;
+    bloom(X(p), Y(p), 11 * s, p.tone, highlight ? 0.92 : 0.49);
+    dot(c, X(p), Y(p), 1.8 * s, palettes[p.tone][3]);
+  }
+  c.restore();
+}
+function threads(a, b, t, power, tone) {
+  const x = X(a),
+    y = Y(a),
+    dx = X(b) - x,
+    dy = Y(b) - y,
+    len = hypot(dx, dy);
+  if (len < 1) return;
+  const c = ink;
+  c.save();
+  c.translate(x, y);
+  c.rotate(atan2(dy, dx));
+  c.globalCompositeOperation = 'lighter';
+  for (let j = 0; j < 3; j++) {
+    const h = j * 2.094,
+      fn = u => [len * u, sin(u * PI) * sin(13 * u - t * 3 + h) * len * 0.045];
+    trace(c, fn, 48);
+    c.strokeStyle = alpha(palettes[tone][0], 0.43 * power);
+    c.lineWidth = 0.75 + j * 0.47;
+    c.stroke();
+    const p = fn((t * 0.32 + j / 3) % 1);
+    bloom(...p, 17, tone, 0.66 * power);
+    dot(c, ...p, 1.7, alpha('#faffff', power));
+  }
+  c.restore();
+}
+function starSkeleton() {
+  // Select destinations inside the painted silhouette once. The simulated
+  // plankton keep their identities and phase as they migrate onto the whale.
+  const sample = surface(320, 152),
+    rng = randomStream(3235103);
+  sample.drawImage(art.bells[5], 0, 0, 320, 152);
+  const data = sample.getImageData(0, 0, 320, 152).data,
+    locations = [];
+  for (let j = 0; j < data.length; j += 4) {
+    if (data[j + 3] > 180) locations.push([((j >> 2) % 320) / 320, floor(j / 1280) / 152]);
+  }
+  return Array.from({ length: 256 }, () => locations[floor(rng() * locations.length)] || [0.5, 0.5]);
+}
+function dance(sim, unit, pose) {
+  const c = ink,
+    field = sim.water;
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < sim.flock.fish.length; i++) {
+    const f = sim.flock.fish[i],
+      n = f.node,
+      col = palettes[n.tone];
+    const light = (sin(f.phase) + 1) * 0.5;
+    const amp = abs(field.now[field.at(f.x, f.y)]);
+    let x = X(f),
+      y = Y(f);
+    const r = (1.26 + light + min(1, amp)) * unit * f.scale;
+    if (pose) {
+      art.stars ??= starSkeleton();
+      const [u, v] = art.stars[i],
+        a = pose.rotation,
+        time = pose.t * 1.17;
+      const tail = (1 - u) ** 2,
+        b = clamp((v - 0.48) / 0.45),
+        fin = b * b * (3 - 2 * b);
+      const dx = (u - 0.5 + fin * 0.039 * cos(time * 1.79) + tail * 0.022 * sin(time * 1.51)) * pose.r * 2.46;
+      const dy =
+        (v - 0.47 + tail * 0.119 * sin(u * 7 + time * 1.73) - fin * 0.14 * (0.64 + sin(time * 1.79))) *
+        pose.r *
+        1.17;
+      const join = clamp((sim.coda - (i % 9) * 0.1) / 3.6);
+      const ease = join ** 2 * (3 - 2 * join);
+      x = lerp(x, pose.x + dx * cos(a) - dy * sin(a), ease);
+      y = lerp(y, pose.y + dx * sin(a) + dy * cos(a), ease) - sin(join * PI) * H * 0.14;
+    }
+    const a = clamp(0.27 + light * 0.45 + n.power * 0.4 + amp * 0.22);
+    const d = atan2(ratio < 0.85 ? f.vx : f.vy, ratio < 0.85 ? f.vy : f.vx);
+    const vx = cos(d) * r,
+      vy = sin(d) * r;
+    bloom(x, y, r * 6.2, n.tone, 0.43 * a);
+    c.globalAlpha = a;
+    line(
+      c,
+      [x + vx * 2, y + vy * 2, x - vy, y + vx, x - vx * 2.9, y - vy * 2.9, x + vy, y - vx],
+      col[0],
+      1,
+      true
+    );
+    dot(c, x + vx * 0.5, y + vy * 0.5, r * 0.54, '#ecffff');
+    if (i % 3 === 0)
+      line(
+        c,
+        [x - vx, y - vy, x - vx * 5 + vy * sin(sim.t * 5), y - vy * 5 - vx * sin(sim.t * 5)],
+        alpha(col[0], 0.48),
+        unit
+      );
+  }
+  c.restore();
+}
+function sonar(sim, unit) {
+  const c = ink;
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  for (const w of sim.waves) {
+    const a = 1 - w.r / TUNE.range,
+      r = w.r * unit,
+      col = palettes[w.tone][0],
+      x = X(w),
+      y = Y(w);
+    ring(c, x, y, r, alpha(col, a * 0.83), 1.4 * unit);
+    ring(c, x, y, r * 0.94, alpha(col, a * 0.26), 1.1 * unit);
+    ring(c, x, y, r * 0.97, alpha(col, a * 0.08), 6 * unit);
+    bloom(x, y, r * 1.2, w.tone, 0.4 * a);
+  }
+  c.restore();
+}
+function stamp(n, r, s, t, sim) {
+  const c = ink,
+    x = X(n),
+    y = Y(n),
+    p = n.power;
+  const col = n.ill ? '#ff6f77' : palettes[n.tone][0],
+    lit = n.lit;
+  const copied = sim.map.mode !== 'copy' || n.copied;
+  const listen = sim.listeningTo === n,
+    alert = n.period > 0 && n.cool < 6 && !n.ill;
+  const score = sim.map.mode === 'score',
+    next = score && sim.map.score[sim.sequence] === n.index;
+  const close = n === sim.nearest;
+  const k = listen ? n.listen : p,
+    a = -PI / 2;
+  if (n.call > 0) {
+    ring(c, x, y, r * (1 + (1 - n.call) * 0.9), alpha(col, n.call * 0.72), 1.7 * s);
+    ring(c, x, y, r * (0.78 + (1 - n.call) * 0.92), alpha(col, n.call * 0.37), s);
+  }
+  if (n.ill) {
+    for (let j = 0; j < 3; j++) {
+      const pts = [];
+      for (let i = 0; i <= 110; i++) {
+        const q = (TAU * i) / 110,
+          z = r * (1 + 0.034 * sin(q * 17 + t * 6 + j) + 0.044 * sin(q * 25 + t * 9 + j) + 0.066 * j);
+        pts.push(x + z * sin(q), y + z * cos(q));
+      }
+      line(c, pts, alpha('#ff4047', 0.8 - j * 0.22), 1.65 * s);
+    }
+  } else if (alert) {
+    ring(c, x, y, r + 7, '#ff7f86a2', 1.8, a, a + (TAU * n.cool) / 6);
+  }
+  ring(c, x, y, r, alpha(col, close || next ? 0.66 : 0.19), 1.1);
+  if (!lit || score) {
+    for (let j = 0; j < 32; j++) {
+      const q = (TAU * j) / 32;
+      const len = j % 4 === 0 ? 6 : 2.7;
+      line(
+        c,
+        [
+          x + cos(q) * (r + 3),
+          y + sin(q) * (r + 3),
+          x + cos(q) * (r + 3 + len * s),
+          y + sin(q) * (r + 3 + len * s),
+        ],
+        alpha(col, close || next ? 0.64 : 0.34),
+        1
+      );
+    }
+  }
+  if (k > 0) {
+    c.shadowColor = col;
+    c.shadowBlur = 9;
+    ring(c, x, y, r, listen ? '#fff3b5' : col, 2.55 * s, a, a + TAU * k);
+    c.shadowBlur = 0;
+    if (k < 1) dot(c, x + sin(k * TAU) * r, y - cos(k * TAU) * r, 3 * s, '#fff');
+  }
+  if (next || (!copied && !n.ill) || alert) {
+    const b = y - r - 24 * s + 3 * sin(t * 3);
+    if (alert) {
+      c.font = 'bold ' + max(12, 15 * s) + 'px ' + sans;
+      c.fillStyle = '#ff9a9a';
+      c.textAlign = 'center';
+      c.fillText('失谐 ' + Math.ceil(n.cool) + 's', x, b + 3);
+    } else line(c, [x - 7 * s, b - 3 * s, x, b + 3 * s, x + 7 * s, b - 3 * s], '#ffe8b8', 2);
+  }
+  const sr = clamp(16 * s, 11, 24),
+    b = y + r;
+  dot(c, x, b, sr, '#06182ee6');
+  ring(c, x, b, sr, col, 1.34);
+  if (lit) {
+    line(c, [x - sr * 0.45, b, x - sr * 0.12, b + sr * 0.33, x + sr * 0.46, b - sr * 0.37], col, 2);
+    if (sim.map.mode === 'loop' && n.since > 1.2)
+      ring(c, x, b, sr + 3, '#ffda84', 1.6, a, a + TAU * clamp(1 - (n.since - 1.2) / (TUNE.retain - 1.2)));
+  } else if (n.ill)
+    line(
+      c,
+      [
+        x - sr * 0.55,
+        b,
+        x - sr * 0.23,
+        b,
+        x,
+        b - sr * 0.52,
+        x + sr * 0.18,
+        b + sr * 0.45,
+        x + sr * 0.33,
+        b,
+        x + sr * 0.55,
+        b,
+      ],
+      col,
+      1.6
+    );
+  else mark(c, x, b, n.tone, sr * 0.47, col);
+}
+function singer(sim, fx, unit) {
+  const p = sim.player,
+    x = X(p),
+    y = Y(p),
+    c = ink,
+    t = sim.t;
+  const listen = sim.listening,
+    active = sim.singing || listen;
+  const col = listen ? '#ffdea0' : palettes[p.tone][0];
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  if (sim.record.length > 2) ribbon(sim.record, unit, true);
+  for (let i = 1; i < fx.line.length; i++) {
+    const a = fx.line[i - 1],
+      b = fx.line[i],
+      k = i / fx.line.length;
+    line(c, [X(a), Y(a), X(b), Y(b)], alpha(col, 0.54 * k), k * unit * 7);
+  }
+  bloom(x, y, unit * (active ? 94 : 60), p.tone, 0.81);
+  ring(c, x, y, unit * (active ? 18 : 15), col, 1.24);
+  for (let i = 0; i < 3; i++) {
+    const q = (TAU * i) / 3 + t * 1.6;
+    ring(c, x, y, unit * (active ? 26 : 20), alpha(col, 0.88), 1.45, q, q + 0.64);
+  }
+  if (listen) {
+    ring(c, x, y, (1 - ((sim.t * 1.7) % 1)) * 86 * unit, '#ffe1ae81', 1.5);
+    if (sim.nearest) threads(sim.nearest, p, t, 0.86, p.tone);
+  }
+  dot(c, x, y, unit * (active ? 8.4 : 6.2), '#fcffff');
+  c.restore();
+}
+// A new biome at each depth, painted with the same rules as the foreground reef.
+function territory(ch) {
+  const w = 1600,
+    h = 900,
+    c = surface(w, h),
+    rng = randomStream(981 + ch);
+  const stone = (p, base, light) => {
+    c.fillStyle = base;
+    c.fill(p);
+    c.strokeStyle = light;
+    c.lineWidth = 1.52;
+    c.stroke(p);
+    c.save();
+    c.clip(p);
+    for (let j = 0; j < 700; j++) {
+      const x = w * rng(),
+        y = h * rng();
+      line(c, [x, y, x + (rng() - 0.5) * 10, y - rng() * 22], light, rng() * 3);
+    }
+    c.restore();
+  };
+  switch (ch) {
+    case 1: {
+      // Kelp blades catching flecks of a copper sunset
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = 0.36;
+      halo(c, 1048, 24, 743, '#ff825c');
+      c.globalCompositeOperation = 'source-over';
+      for (let j = 0; j < 77; j++) {
+        const x = rng() * w,
+          u = abs(x / w - 0.5) * 2,
+          size = (145 + 535 * u ** 4) * (0.48 + rng() * 0.69);
+        const a = rng() * TAU,
+          s = rng() * 2 - 1;
+        c.globalAlpha = 0.33 + 0.42 * rng();
+        const stem = t => [x + 38 * t * sin(t * 7 + a) + size * t * s * 0.28, h - size * t];
+        trace(c, stem);
+        c.strokeStyle = '#09213d';
+        c.lineWidth = 2.2;
+        c.stroke();
+        for (let k = 0; k < 18; k++) {
+          const t = k / 18,
+            [u, v] = stem(t),
+            dir = k % 2 ? -1 : 1,
+            l = size * (0.08 + rng() * 0.09);
+          c.beginPath();
+          c.moveTo(u, v);
+          c.bezierCurveTo(u + dir * 36, v - 17, u + dir * 26, v - l * 0.84, u + dir * 36, v - l);
+          c.quadraticCurveTo(u + dir * 35, v - l * 0.23, u, v);
+          c.fillStyle = '#041733';
+          c.fill();
+          c.lineWidth = 0.63;
+          c.strokeStyle = '#bd839247';
+          c.stroke();
+          if (rng() < 0.21) dot(c, u + dir * 34, v - l, 2.7, '#ffd397a1');
+        }
+      }
+      break;
+    }
+    case 2: {
+      // The drowned colonnade
+      c.globalAlpha = 0.62;
+      for (let j = -2; j <= 2; j++) {
+        const x = w / 2 + j * 419,
+          y = 434 + 93 * cos(j * 1.8);
+        const p = new Path2D();
+        p.arc(x, y, 219, PI, 2 * PI);
+        p.arc(x, y, 184, 2 * PI, PI, true);
+        p.closePath();
+        stone(p, '#00152f84', '#7cd0d72f');
+        for (let i = 0; i <= 24; i++) {
+          const a = (PI * i) / 24,
+            u = x + 202 * cos(a),
+            v = y - 202 * sin(a);
+          line(c, [u - 16 * cos(a), v + 16 * sin(a), u + 16 * cos(a), v - 16 * sin(a)], '#00284699', 2.6);
+          if (i % 3 === 0) {
+            halo(c, u, v, 12, '#44d8d8');
+            dot(c, u, v, 1.6, '#aafbf0');
+          }
+        }
+        c.fillStyle = '#01162ba1';
+        c.fillRect(x + 181, y, 48, h - y);
+        for (let i = 0; i < 5; i++) line(c, [x + 187 + i * 9, y, x + 187 + i * 9, h], '#6dbfce32', 1.6);
+        for (let i = 0; i < 3; i++) c.fillRect(x + 165 + i * 6, y + i * 9, 82 - i * 12, 8);
+      }
+      break;
+    }
+    case 3: {
+      const g = stops(c.createLinearGradient(0, 0, 0, h), [
+        [0, '#04042277'],
+        [0.52, '#56072b32'],
+        [0.94, '#df33408c'],
+      ]);
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 16; i++) {
+        const x = w * rng(),
+          s = 93 + rng() * 310,
+          b = s * 0.19;
+        const p = new Path2D();
+        p.moveTo(x - 137, h);
+        p.lineTo(x - b, h - s * 0.25);
+        p.lineTo(x - 6, h - s);
+        p.lineTo(x + 15, h - s - 7);
+        p.lineTo(x + b * 1.1, h - s * 0.45);
+        p.lineTo(x + 134, h);
+        p.closePath();
+        stone(p, '#160f27b5', '#fc5e5928');
+        c.globalCompositeOperation = 'lighter';
+        c.globalAlpha = 0.53;
+        halo(c, x, h - s, s * 0.31, '#ff323f');
+        for (let k = 0; k < 48; k++) {
+          const t = rng(),
+            u = x + sin(8 * t + i) * t * 62 + (rng() - 0.5) * s * 0.21,
+            v = h - s - t * s;
+          c.globalAlpha = 0.7 * (1 - t);
+          dot(c, u, v, 1 + rng() * 1.8, '#ff7b5e');
+        }
+        c.globalAlpha = 1;
+        c.globalCompositeOperation = 'source-over';
+      }
+      break;
+    }
+    case 4: {
+      // Giant ribs on both walls, receding into the trench
+      c.fillStyle = '#07031d61';
+      c.fillRect(0, 0, w, h);
+      for (const side of [-1, 1]) {
+        c.save();
+        if (side === -1) {
+          c.translate(w, 0);
+          c.scale(-1, 1);
+        }
+        for (let k = 0; k < 9; k++) {
+          const x = 600 - 91 * k,
+            b = 124 + 25 * k,
+            y = h - 167 - 57 * k;
+          const p = new Path2D();
+          p.moveTo(x, h);
+          p.bezierCurveTo(x - 67, y + 162, x + 20, y, x + b, y - 99);
+          p.bezierCurveTo(x + 2, y + 70, x + 17, h - 47, x + 104, h);
+          p.closePath();
+          const fill = stops(c.createLinearGradient(x, y, x + 210, y), [
+            [0, '#030e31'],
+            [0.32, '#102957'],
+            [0.93, '#70aad051'],
+          ]);
+          c.globalAlpha = 0.25 + k * 0.073;
+          stone(p, fill, '#bde1ff49');
+          for (let j = 0; j < 20; j++)
+            dot(c, x + b * 0.78 + rng() * 74, y - 41 - rng() * 92, rng() * 1.92, '#bfccdba3');
+        }
+        c.restore();
+      }
+      break;
+    }
+    case 5: {
+      // A slowly emerging star map between sea and sky
+      c.fillStyle = '#07022355';
+      c.fillRect(0, 0, w, h);
+      c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 8800; i++) {
+        const a = rng() * TAU,
+          l = rng(),
+          d = 230 + 100 * sin(a * 3) + l * 300;
+        const x = 800 + 1.5 * d * sin(a),
+          y = 440 + d * cos(a) * 0.83;
+        dot(c, x, y, 0.24 + rng() ** 5 * 1.2, alpha(i % 2 ? '#948af5' : '#fff0d7', 0.12 + rng() * 0.61));
+      }
+      for (let j = 0; j < 3; j++) {
+        const path = [];
+        for (let i = 0; i < 15; i++) {
+          const x = 60 + i * 107,
+            y = 90 + j * 250 + 156 * rng();
+          path.push(x, y);
+          halo(c, x, y, 20, '#577aaa');
+          dot(c, x, y, 1.7, '#fff0dd');
+        }
+        line(c, path, '#abcdf339', 1);
+      }
+      break;
+    }
+  }
+  return c.canvas;
+}
+// Merge the static scenery once per chapter, keeping the animated surface to one pass.
+const biomes = [];
+function stage(ch) {
+  const c = surface(1600, 900);
+  c.drawImage(art.ocean, 0, 0, 1600, 900);
+  if (ch) c.drawImage(territory(ch), 0, 0);
+  c.drawImage(art.reef, 0, 0, 1600, 900);
+  return c.canvas;
+}
+function scene(sim, fx, t, fraction) {
+  const { nodes, map, player: p } = sim,
+    s = scaleUnit(),
+    unit = max(0.56, s),
+    c = ink,
+    phase = sim.t + fraction * STEP;
+  const r = s * ([0, 119, 96, 86, 78, 71, 67][nodes.length] || 65);
+  biomes[map.ch] ??= stage(map.ch);
+  background(t, hues[map.ch], biomes[map.ch], prefs.motion ? sim.water : null);
+  const reveal = map.final && sim.done ? clamp(sim.coda / 4) : 0;
+  const visible = 1 - reveal;
+  if (map.ch >= 4) {
+    const k = map.final ? clamp(sim.concert / map.hold) : 0;
+    animal(
+      5,
+      W * (0.49 + 0.05 * sin(t * 0.165)),
+      H * 0.46,
+      min(W, H * 1.77) * 0.317,
+      t * 0.8,
+      (0.13 + k * 0.29) * visible,
+      -0.16
+    );
+  } else if (!map.ch) {
+    medusa(W * 0.064, H * (0.428 + 0.043 * sin(t * 0.61)), s * 46, 0.22, t, 0.36);
+    medusa(W * 0.92, H * (0.265 + 0.032 * sin(t * 0.57)), s * 29, -0.23, t + 2, 0.34);
+    medusa(W * 0.876, H * (0.35 + 0.012 * cos(t * 0.6)), s * 14, 0.18, t + 1, 0.32);
+  }
+  drift(t, true);
+  if (sim.nest) {
+    const x = X(sim.nest),
+      y = Y(sim.nest),
+      a = 75 * s;
+    bloom(x, y, a * 2, nodes[0].tone, 0.67);
+    for (let i = 0; i < 10; i++) {
+      const k = (TAU * i) / 10 + t * 0.27;
+      c.beginPath();
+      c.ellipse(x + a * 0.4 * cos(k), y + a * 0.4 * sin(k), a * 0.65, a * 0.22, k, 0, TAU);
+      c.strokeStyle = '#fbe5a387';
+      c.lineWidth = 1.2;
+      c.stroke();
+    }
+    stars(c, x, y, a * 0.46, '#fff6db', 0.92);
+    if (nodes[0].lit) threads(nodes[0], sim.nest, t, 0.83, nodes[0].tone);
+  }
+  for (const n of nodes) {
+    const active = n.lit || n.flash > 0;
+    const x = X(n),
+      y = Y(n),
+      tilt =
+        map.mode === 'lead' && n.lit ? clamp((X(p) - x) / 320, -1, 1) : 0.17 * sin(phase * 0.69 + n.offset);
+    const size = r * (0.72 + 0.086 * n.flash + 0.079 * n.call + 0.097 * n.power);
+    const tone = n.tone,
+      glow = art.glows[tone];
+    driver.paint(
+      glow,
+      x,
+      y,
+      4 * r,
+      4 * r,
+      0.5,
+      0.5,
+      0,
+      (n.ill ? 0.24 : 0.26 + 0.21 * n.power) * visible,
+      true
+    );
+    animal(tone, x, y, size, phase + n.offset, (n.ill ? 0.54 : active ? 1 : 0.95) * visible, tilt);
+    if (n.lit && nodes.length > 1 && !reveal) {
+      const next = nodes.find(m => m.index > n.index && m.lit);
+      if (next) threads(n, next, t, 0.53, n.tone);
+    }
+  }
+  for (const e of sim.echoes) {
+    if (reveal) break;
+    const x = X(e),
+      y = Y(e),
+      prev = e.path[(e.frame + e.path.length - 3) % e.path.length];
+    const angle = atan2(y - Y(prev), x - X(prev)) + PI / 2;
+    const col = palettes[e.tone][0];
+    const selected = sim.echoes[focusedLoop] === e;
+    ribbon(e.path, unit, false, selected);
+    if (selected) ring(c, x, y, 32 * unit, '#fff9cd', 2);
+    bloom(x, y, 45 * unit, e.tone, 0.66);
+    animal(4, x, y, 23 * unit, t + e.id, 0.93, distance(e, prev) > 1 ? angle : sin(t * 0.93) * 0.4);
+    ring(c, x, y, 23 * unit, alpha(col, 0.45), 1);
+  }
+  if (!reveal) {
+    dance(sim, s);
+    sonar(sim, s);
+  }
+  if (!sim.done) for (const n of nodes) stamp(n, r, unit, t, sim);
+  fx.draw(unit);
+  if (!sim.done) singer(sim, fx, unit);
+  if (sim.done && map.final) {
+    const u = 1 - (1 - clamp(sim.coda / 6)) ** 2;
+    const cx = (0.41 + u * 0.102) * W,
+      cy = H * (0.62 - 0.273 * u + 0.026 * sin(phase * 0.96));
+    const size = min(W, H * 1.74) * (0.294 + 0.027 * u);
+    animal(5, cx, cy, size, t * 0.71, u * 0.94, -0.102);
+    if (reveal)
+      dance(sim, s * (1 - 0.45 * reveal), {
+        t: t * 0.71,
+        r: size,
+        x: cx,
+        y: cy,
+        rotation: -0.102 + 0.035 * cos(t * 0.71),
+      });
+    for (let i = 0; i < 81; i++) {
+      const q = motes[i],
+        angle = q.a + phase * 0.27;
+      const x = cx + cos(angle) * W * (0.33 + q.v * 0.13),
+        y = cy + sin(angle * 2) * H * (0.15 + q.x * 0.14);
+      stars(c, x, y, (2.5 + q.s * 7) * s, '#fffbd8', clamp(0.6 + 0.34 * sin(phase * 2 + q.a)) * u);
+    }
+  }
+}
+</script>
+<script>
+// -------- Realtime score. A small shared room, low swell, procedural surf and limited voices. --------
+class Soundscape {
+  constructor() {
+    this.active = new Set();
+    this.enabled = true;
+    this.failed = false;
+    this.nextDrop = 0;
+    this.root = 146.832;
+    this.lastCh = -1;
+  }
+  unlock() {
+    if (this.failed || !prefs.sound) return;
+    try {
+      if (!this.ctx) this.build();
+      if (this.ctx.state !== 'running')
+        this.ctx.resume().catch(() => {
+          this.failed = true;
+        });
+    } catch (err) {
+      this.failed = true;
+      console.warn('音频不可用', err.message);
+    }
+  }
+  build() {
+    const ctx = (this.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    const gain = (value, destination) => {
+      const g = ctx.createGain();
+      g.gain.value = value;
+      g.connect(destination);
+      return g;
+    };
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -15;
+    limiter.knee.value = 13;
+    limiter.ratio.value = 5;
+    limiter.attack.value = 0.008;
+    limiter.release.value = 0.28;
+    limiter.connect(ctx.destination);
+    this.output = gain(0, limiter);
+    const convolver = ctx.createConvolver(),
+      rng = randomStream(1826);
+    const reverb = ctx.createBuffer(2, floor(ctx.sampleRate * 2.75), ctx.sampleRate);
+    for (let j = 0; j < 2; j++) {
+      const a = reverb.getChannelData(j);
+      for (let i = 0; i < a.length; i++) a[i] = (rng() - 0.5) * pow(1 - i / a.length, 3.45) * min(1, i / 280);
+    }
+    convolver.buffer = reverb;
+    convolver.connect(gain(0.32, this.output));
+    const repeats = ctx.createDelay(1);
+    repeats.delayTime.value = 0.47;
+    repeats.connect(gain(0.26, repeats));
+    repeats.connect(gain(0.21, this.output));
+    this.bus = gain(0.89, this.output);
+    this.bus.connect(repeats);
+    this.bus.connect(convolver);
+    this.waves = Array.from(
+      [
+        [1, 0.23, 0.041, 0.02],
+        [1, 0.35, 0.19, 0.067, 0.07],
+        [1, 0.05, 0.16, 0.034, 0.018, 0.054],
+        [1, 0.33, 0.08, 0.035, 0.1, 0.015, 0.012],
+      ],
+      amps => ctx.createPeriodicWave(new Float32Array(amps.length + 1), new Float32Array([0, ...amps]))
+    );
+    this.pads = [];
+    for (let j = 0; j < 4; j++) {
+      const o = ctx.createOscillator(),
+        lfo = ctx.createOscillator(),
+        a = gain(0.009, this.bus);
+      o.frequency.value = this.root * [0.5, 1, 1.5, 2.002][j];
+      o.connect(a);
+      o.start();
+      lfo.frequency.value = 0.041 + 0.0183 * j;
+      lfo.connect(gain(0.006, a.gain));
+      lfo.start();
+      this.pads.push(o);
+    }
+    const air = ctx.createBufferSource(),
+      noise = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+    const arr = noise.getChannelData(0);
+    for (let i = 0; i < arr.length; i++) arr[i] = 2 * rng() - 1;
+    air.buffer = noise;
+    air.loop = true;
+    this.lowpass = ctx.createBiquadFilter();
+    this.lowpass.frequency.value = 340;
+    this.lowpass.type = 'lowpass';
+    air.connect(this.lowpass);
+    this.lowpass.connect(gain(0.053, this.output));
+    air.start();
+    this.volume();
+  }
+  volume() {
+    if (!this.ctx) return;
+    const target = prefs.sound && this.enabled ? prefs.volume * 0.013 : 0;
+    this.output.gain.setTargetAtTime(target, this.ctx.currentTime, 0.043);
+  }
+  setChapter(ch) {
+    if (ch === this.lastCh) return;
+    this.lastCh = ch;
+    this.root = 146.832 * 2 ** ([0, 3, -2, -5, -7, 0][ch] / 12);
+    if (this.ctx)
+      this.pads.forEach((o, i) =>
+        o.frequency.setTargetAtTime(this.root * [0.5, 1, 1.5, 2.002][i], this.ctx.currentTime, 0.45)
+      );
+  }
+  play(freq, vol = 0.1, len = 1, pos = 0, kind = 0, inTime = 0, rise = 0.018, glide = 1) {
+    const ctx = this.ctx;
+    if (!ctx || this.failed || !this.enabled || !prefs.sound || this.active.size >= 40) return;
+    const t = ctx.currentTime + inTime;
+    const o = ctx.createOscillator(),
+      amp = ctx.createGain(),
+      pan = ctx.createStereoPanner();
+    pan.pan.value = clamp(pos, -0.91, 0.91);
+    o.setPeriodicWave(this.waves[kind]);
+    o.frequency.setValueAtTime(freq * glide, t);
+    if (glide !== 1) o.frequency.exponentialRampToValueAtTime(freq, t + len * 0.78);
+    amp.gain.setValueAtTime(0, t);
+    amp.gain.linearRampToValueAtTime(vol, t + rise);
+    amp.gain.exponentialRampToValueAtTime(0.00007, t + len);
+    o.connect(amp);
+    amp.connect(pan);
+    pan.connect(this.bus);
+    this.active.add(o);
+    o.onended = () => {
+      this.active.delete(o);
+      o.disconnect();
+      amp.disconnect();
+      pan.disconnect();
+    };
+    o.start(t);
+    o.stop(t + len + 0.02);
+  }
+  note(event, source) {
+    const kind = source?.tone || 0,
+      pos = source?.x !== undefined ? (X(source) / W - 0.5) * 1.62 : 0;
+    const f = this.root * 2 ** (SPECIES[kind].note / 12);
+    const sing = (octave, vol, duration, delay = 0, rise = 0.016, glide = 1) =>
+      this.play(f * octave, vol, duration, pos, kind, delay, rise, glide);
+    switch (event) {
+      case 'sound':
+        sing(1, 0.118, 1.34, 0, 0.034, 0.982);
+        sing(2, 0.046, 0.82, 0, 0.012);
+        if (source.flow > 0.08) sing(3, 0.052 * source.flow, 0.72, 0, 0.024, 1 + 0.035 * source.flow);
+        break;
+      case 'echo':
+        sing(2, 0.041, 0.9, 0, 0.039, 1.007);
+        break;
+      case 'listen':
+        sing(1, 0.092, 1.31, 0, 0.22, 0.75);
+        break;
+      case 'answer':
+        sing(2, 0.11, 1.64, 0, 0.031);
+        sing(3, 0.046, 1.68, 0.16);
+        break;
+      case 'reprise':
+        sing(2, 0.084, 1.21, 0, 0.037);
+        sing(4, 0.038, 0.81, 0, 0.02);
+        break;
+      case 'hit':
+        sing(4, 0.013 + 0.022 * (source.sync || 0), 0.48);
+        break;
+      case 'tune':
+        sing(2, 0.075, 0.41);
+        break;
+      case 'birth':
+      case 'light':
+      case 'copy':
+      case 'relight':
+        [1, 2, 3, 4].forEach((m, i) => sing(m, 0.077 / (1 + 0.33 * i), 1.9, 0.122 * i));
+        break;
+      case 'miss':
+        sing(0.5, 0.07, 1.68, 0, 0.06, 1.17);
+        break;
+      case 'win':
+        if (source.map.mode === 'call' || source.map.mode === 'copy') {
+          sing(0.5, 0.11, 2.12, 0, 0.26);
+          sing(1.5, 0.067, 1.7, 1.38, 0.11);
+          break;
+        }
+        [1, 1.5, 2, 2.5, 3, 4, 6].forEach((m, i) => sing(m, 0.098 / (1 + i * 0.17), 3.4, 0.155 * i, 0.045));
+        if (source.map.final) {
+          sing(0.5, 0.19, 7, 0.9, 1.2, 0.77);
+          sing(1, 0.084, 6, 1.7, 1.3, 1.49);
+        }
+        break;
+      case 'start':
+        sing(0.5, 0.15, 3, 0, 0.11, 0.84);
+        sing(3, 0.05, 3, 0.35, 0.25);
+        break;
+      default:
+        sing(3, 0.045, 0.58, 0, 0.018, event === 'undo' ? 1.29 : 0.96);
+    }
+  }
+  tick(sim) {
+    if (!this.ctx || !this.enabled || !prefs.sound || this.failed) return;
+    const now = this.ctx.currentTime;
+    if (now > this.nextDrop) {
+      const notes = [2, 3, 4, 5, 6, 8],
+        i = floor(now / 1.9) % notes.length,
+        ratio = notes[[0, 2, 1, 4, 3, 1][i]];
+      const progress = (sim?.litCount || 0) / (sim?.nodes.length || 1);
+      this.play(this.root * ratio, 0.026 + progress * 0.017, 3.9, sin(now * 0.67) * 0.72, 2, 0, 0.38);
+      this.nextDrop = now + 2.84 - progress * 1.4;
+    }
+    this.lowpass.frequency.setTargetAtTime(sim?.singing ? 880 : 320, now, 0.15);
+  }
+}
+const audio = new Soundscape();
+</script>
+<style>
+:root {
+  --tiny: clamp(11px, 0.92vw, 17px);
+  --label: clamp(13px, 1.05vw, 19px);
+}
+#hud {
+  text-shadow:
+    0 2px 7px #000,
+    0 1px 15px #001120;
+  background: linear-gradient(#000a1b6b, transparent 17%, transparent 73%, #00071ab5);
+}
+#hud button {
+  pointer-events: auto;
+}
+#chapter {
+  position: absolute;
+  top: 4.6vh;
+  left: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  font-size: var(--label);
+}
+#chapter > svg {
+  width: 3.8em;
+  height: 3.8em;
+  color: var(--gold);
+}
+#eyebrow {
+  font: 400 0.87em var(--sans);
+  letter-spacing: 0.19em;
+  color: var(--gold);
+}
+#chapter h2 {
+  font: 500 1.8em/1.6 var(--song);
+  letter-spacing: 0.18em;
+  margin: 0;
+}
+#mission {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 5.25vh;
+  width: 52%;
+  text-align: center;
+  font-size: var(--label);
+}
+#goal {
+  font: 500 clamp(17px, 1.55vw, 28px) / 1.6 var(--song);
+  letter-spacing: 0.1em;
+  color: #fcffff;
+  margin-bottom: 0.3em;
+}
+#hint {
+  color: #bddfeb;
+  letter-spacing: 0.07em;
+  line-height: 1.78;
+  min-height: 1.78em;
+}
+#remark {
+  position: absolute;
+  top: 17.75%;
+  width: 100%;
+  font-size: var(--label);
+  letter-spacing: 0.09em;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-align: center;
+  color: var(--gold);
+}
+#tones,
+#memories {
+  position: absolute;
+  bottom: 5.6vh;
+  font-size: var(--label);
+  letter-spacing: 0.125em;
+}
+#tones {
+  left: var(--pad);
+}
+#memories {
+  right: var(--pad);
+  text-align: right;
+}
+#osc,
+#slots {
+  display: flex;
+  gap: 0.45em;
+  align-items: center;
+  margin-top: 0.91em;
+}
+#slots {
+  justify-content: flex-end;
+}
+#osc button,
+#slots button {
+  color: var(--key);
+  border: 1px solid color-mix(in srgb, var(--key) 42%, transparent);
+  border-radius: 50%;
+  width: 2.63em;
+  height: 2.63em;
+  position: relative;
+  background: #051126c2;
+}
+#osc button svg,
+#slots button svg {
+  width: 1.44em;
+  height: 1.44em;
+}
+#osc button small {
+  position: absolute;
+  font: 11px var(--sans);
+  color: #bbd9e5;
+  background: #031324;
+  border-radius: 5px;
+  padding: 0 2px;
+  bottom: -3px;
+  right: -3px;
+}
+#osc button.selected,
+#osc button:hover,
+#slots button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--key) 18%, #07132a);
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--key) 34%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--key) 22%, transparent);
+  border-color: currentColor;
+}
+#slots button:disabled {
+  color: #8aabbe;
+  border: 1px dashed #8aabbe73;
+  cursor: default;
+}
+#slots button:not(.undo):enabled::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: conic-gradient(currentColor var(--angle), transparent var(--angle));
+  border-radius: 50%;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), black calc(100% - 1px));
+}
+#slots .undo {
+  border: 0;
+  color: var(--muted);
+}
+#tone,
+#memory {
+  font-size: var(--tiny);
+  color: #b8d2e4;
+}
+#song {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 5.2vh;
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  font-size: var(--label);
+}
+#song svg {
+  color: var(--key);
+  background: #021126b0;
+  border: 1px solid currentColor;
+  padding: 0.46em;
+  width: 2.36em;
+  height: 2.36em;
+  border-radius: 50%;
+}
+#song .current {
+  box-shadow: 0 0 15px currentColor;
+  transform: scale(1.12);
+}
+#song .past {
+  opacity: 0.38;
+}
+#timer {
+  position: relative;
+  height: 3px;
+  width: 72%;
+  margin: 0 auto 14px;
+  background: #99e5ff3b;
+}
+#timer i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--foam);
+  box-shadow: 0 0 13px var(--foam);
+}
+#listen {
+  position: absolute;
+  top: 20vh;
+  right: var(--pad);
+  display: none;
+  border: 1px solid #aef3ff88;
+  padding: 7px 13px;
+  border-radius: 18px;
+  background: #01112399;
+  font-size: 13px;
+}
+#listen.on {
+  background: #105671;
+  color: var(--foam);
+}
+#routes {
+  margin-top: 1em;
+  font-size: clamp(13px, 1vw, 19px);
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  padding: 0.44em;
+}
+#routes:hover {
+  color: white;
+}
+#veil {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(ellipse at center, #02142999, #000717c7);
+  z-index: 4;
+  backdrop-filter: blur(8px);
+}
+#dialog {
+  position: relative;
+  width: min(480px, 96vw);
+  max-height: 94dvh;
+  padding: 36px clamp(23px, 3.5vw, 60px) 38px;
+  overflow: auto;
+  text-align: center;
+  border: 1px solid #85e5fe4f;
+  background: linear-gradient(151deg, #06273cec, #041426f5 55%, #0c2540ed);
+  box-shadow:
+    inset 0 0 90px #2058813a,
+    0 6px 130px #000819a6;
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #4798ba69 transparent;
+  touch-action: pan-y;
+  outline: 0;
+}
+#dialog.large {
+  width: min(700px, 96vw);
+}
+#dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 1px;
+  width: 65%;
+  left: 17.5%;
+  background: linear-gradient(90deg, transparent, #dafffa, transparent);
+}
+#close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 34px;
+  height: 34px;
+  z-index: 1;
+  font-size: 13px;
+}
+#panel h2,
+#result h2 {
+  font: 500 clamp(26px, 2.12vw, 42px) / 1.4 var(--song);
+  letter-spacing: 0.22em;
+  margin: 5px 0 28px;
+  padding-left: 0.22em;
+}
+.overline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2em;
+  font: 12px var(--roman);
+  letter-spacing: 0.37em;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.overline i {
+  width: 48px;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+}
+.stack button,
+.minor {
+  padding: 0.71em;
+  font-size: 16px;
+  letter-spacing: 0.11em;
+  color: #cbecf4;
+}
+.stack button:hover,
+.minor:hover {
+  color: white;
+  background: #76e7ff12;
+}
+.stack .main {
+  font-size: 18px;
+  width: 100%;
+  margin: 0 auto 0.4em;
+  color: #e7ffff;
+  letter-spacing: 0.24em;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  min-height: 60px;
+  border-bottom: 1px solid #a3cde923;
+  text-align: left;
+  color: #d8f2ff;
+  font-size: 15px;
+}
+.row span {
+  color: #9cc0d6;
+  font-size: 14px;
+  text-align: right;
+}
+.row button {
+  color: var(--foam);
+  font-size: 15px;
+  padding: 8px 0;
+  border-bottom: 1px solid #87eaff47;
+}
+.row input {
+  width: 40%;
+  accent-color: #97f6ee;
+}
+#panel p {
+  color: #afcbdd;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 22px auto 5px;
+}
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: #c6ebf8;
+}
+.pager b {
+  font: 400 20px var(--song);
+  letter-spacing: 0.14em;
+  min-width: 7em;
+}
+.pager button {
+  width: 35px;
+  height: 35px;
+  background: #1637507a;
+  border: 1px solid #88e3ff38;
+  border-radius: 50%;
+}
+.pager button:last-child svg {
+  transform: rotate(180deg);
+}
+.chart {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 20px;
+  gap: 10px;
+}
+.chart button {
+  padding: 15px 10px;
+  font-size: 15px;
+  border: 1px solid #99d3e935;
+  letter-spacing: 0.095em;
+}
+.chart small {
+  color: var(--gold);
+  font: 14px var(--roman);
+}
+.chart button:hover,
+.chart button.picked {
+  background: #55ffff12;
+  border-color: #83ead5a1;
+  color: #a2fff0;
+}
+.chart button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+  border-color: #99d3e935;
+}
+#panel .journal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 256px;
+  gap: 22px;
+  text-align: left;
+}
+.journal canvas {
+  display: block;
+  width: 100%;
+  background: radial-gradient(closest-side, #34b7f425, transparent);
+}
+.journal h3 {
+  font: normal 26px var(--song);
+  letter-spacing: 0.16em;
+  margin: 0;
+}
+#panel .journal p {
+  margin-top: 14px;
+}
+.journal small {
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  display: block;
+  margin-bottom: 12px;
+}
+#result {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  background: linear-gradient(transparent 34%, #010d22d9 76%, #00081af7);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  padding-bottom: 7vh;
+  text-shadow: 0 0 10px #001025;
+}
+#result h2 {
+  margin-bottom: 0.33em;
+  color: white;
+}
+#result p {
+  font: normal clamp(16px, 1.38vw, 25px) var(--song);
+  letter-spacing: 0.12em;
+  line-height: 2;
+  color: #d3edf3;
+  margin: 0 auto 1.25em;
+  max-width: 88%;
+}
+#result .main {
+  font-size: clamp(17px, 1.39vw, 27px);
+}
+#result .minor {
+  font-size: clamp(13px, 1vw, 18px);
+  margin-top: 0.7em;
+}
+#result .overline {
+  color: var(--gold);
+  font-size: clamp(12px, 1vw, 18px);
+  letter-spacing: 0.24em;
+}
+@media (pointer: coarse) {
+  #listen:not([hidden]) {
+    display: flex;
+  }
+  #osc button small {
+    display: none;
+  }
+}
+@media (max-width: 940px), (max-height: 560px) {
+  #chapter {
+    gap: 0.55em;
+    top: 16px;
+  }
+  #chapter > svg {
+    width: 3em;
+    height: 3em;
+  }
+  #chapter h2 {
+    font-size: 1.46em;
+  }
+  #eyebrow {
+    font-size: 10px;
+  }
+  #mission {
+    bottom: 3.4vh;
+    width: 51%;
+  }
+  #goal {
+    font-size: 15px;
+    margin: 0;
+  }
+  #hint {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  #osc button,
+  #slots button {
+    width: 2.14em;
+    height: 2.14em;
+  }
+  #osc,
+  #slots {
+    gap: 0.29em;
+    margin-top: 0.54em;
+  }
+  #tones,
+  #memories {
+    bottom: 4vh;
+  }
+  #song {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .row {
+    min-height: 45px;
+    font-size: 14px;
+  }
+  .row span {
+    font-size: 13px;
+  }
+}
+@media (max-aspect-ratio: 17/20), (max-width: 705px) {
+  #chapter > svg {
+    display: none;
+  }
+  #chapter h2 {
+    font-size: 17px;
+  }
+  #mission {
+    bottom: clamp(64px, 9.5vh, 100px);
+    width: 93%;
+  }
+  #tones,
+  #memories {
+    bottom: 15px;
+  }
+  #tone,
+  #memory {
+    font-size: 10px;
+  }
+  #song {
+    top: 10.4vh;
+  }
+  #remark {
+    top: 16%;
+    font-size: 12px;
+  }
+  #listen {
+    top: 13.5vh;
+    right: 12px;
+  }
+  #panel .journal {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    text-align: center;
+  }
+  .journal canvas {
+    width: min(150px, 46vw);
+    margin: auto;
+  }
+  .chart button {
+    font-size: 13px;
+  }
+  #panel p {
+    font-size: 13px;
+  }
+  #panel h2 {
+    font-size: 23px;
+    margin-bottom: 14px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #tone,
+  #memory,
+  #chapter > svg {
+    display: none;
+  }
+  #mission {
+    bottom: 6px;
+    width: 51%;
+  }
+  #goal {
+    font-size: 14px;
+  }
+  #hint {
+    font-size: 11px;
+  }
+  #timer {
+    margin-bottom: 5px;
+  }
+  #song {
+    top: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #result:not([hidden]),
+  #veil:not([hidden]) {
+    animation: enter 0.48s ease-out;
+  }
+  #start {
+    animation: breath 4.8s ease-in-out infinite;
+  }
+  #start:hover {
+    animation: none;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes breath {
+    50% {
+      filter: brightness(1.14) drop-shadow(0 0 19px #48e7ff79);
+    }
+  }
+}
+</style>
+<section id="hud" class="scene" hidden>
+  <div id="chapter">
+    <svg viewBox="0 0 128 94"><use href="#fin"/><use href="#fin" transform="translate(128 0) scale(-1 1)"/><path d="M64 4Q64 26 54 27 64 28 64 45 64 28 74 27 64 26 64 4Z" fill="currentColor"/></svg>
+    <div><div id="eyebrow"></div><h2 id="zone"></h2></div>
+  </div>
+  <div id="remark" role="status"></div>
+  <div id="song"></div>
+  <div id="mission"><div id="timer" hidden><i></i></div><div id="goal" aria-live="off"></div><div id="hint"></div></div>
+  <div id="tones"><div id="tone"></div><div id="osc"></div></div>
+  <div id="memories"><div id="memory"></div><div id="slots"></div></div>
+  <button id="listen">聆听</button>
+</section>
+<section id="result" hidden></section>
+<div id="veil" hidden><section role="dialog" aria-modal="true" tabindex="-1" id="dialog" aria-labelledby="heading">
+  <button id="close" class="round" aria-label="关闭"><svg><use href="#cross"/></svg></button><div id="panel"></div>
+</section></div>
+<script>
+// -------- Lifecycle and local progress --------
+const STORAGE = 'echosea.v1',
+  sans = getComputedStyle(document.documentElement).getPropertyValue('--sans');
+const touch = matchMedia('(pointer:coarse)').matches;
+let persistent = true;
+function readSave() {
+  const initial = {
+    index: 0,
+    unlocked: 0,
+    finished: false,
+    found: [],
+    best: 0,
+    prefs: {
+      sound: true,
+      volume: 65,
+      detail: 0,
+      motion: !matchMedia('(prefers-reduced-motion:reduce)').matches,
+    },
+  };
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE));
+    if (!data || typeof data !== 'object') return initial;
+    const count = (n, max) => (Number.isInteger(n) ? clamp(n, 0, max) : 0);
+    initial.unlocked = count(data.unlocked, voyage.length - 1);
+    initial.finished = data.finished === true && initial.unlocked === voyage.length - 1;
+    initial.index = count(data.index, initial.unlocked);
+    initial.best = count(data.best, 9999999);
+    if (validSheet(data.sheet)) initial.sheet = data.sheet;
+    if (Array.isArray(data.found))
+      initial.found = SPECIES.map((_, i) => i).filter(i => data.found.includes(i));
+    if (data.prefs) {
+      const p = data.prefs;
+      if (Number.isFinite(p.volume)) initial.prefs.volume = clamp(p.volume, 0, 100);
+      initial.prefs.detail = count(p.detail, 2);
+      for (let k of ['motion', 'sound']) if (typeof p[k] === 'boolean') initial.prefs[k] = p[k];
+    }
+  } catch (e) {
+    persistent = e instanceof SyntaxError;
+  }
+  return initial;
+}
+const save = readSave(),
+  prefs = save.prefs;
+function persist() {
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(save));
+    persistent = true;
+  } catch (e) {
+    persistent = false;
+  }
+}
+function discover(kind) {
+  if (!save.found.includes(kind)) {
+    save.found.push(kind);
+    persist();
+  }
+}
+let state = 'title',
+  dialog = '',
+  dive = null,
+  fx = null,
+  touchListen = false;
+let lastFrame = 0,
+  acc = 0,
+  visualTime = 2,
+  autoQuality = 1,
+  framePeriod = 0,
+  perfCount = 0,
+  qualityTime = 0;
+const held = new Set(),
+  digits = n => String(n).padStart(2, '0'),
+  pad = n => n.toString().padStart(3, '0');
+const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+const shape = i =>
+  '<svg viewBox="0 0 24 24">' +
+  [
+    '<circle cx="12" cy="12" r="7"/>',
+    '<path d="M12 3 21 12 12 21 3 12Z"/>',
+    '<path d="M12 3 21 19 3 19Z"/>',
+    '<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>',
+  ][i] +
+  '</svg>';
+function put(id, value) {
+  const e = $(id);
+  if (e.textContent !== value) e.textContent = value;
+}
+function subhead(s) {
+  return '<div class="overline"><i class="rule"></i>' + s + '<i class="rule"></i></div>';
+}
+function mainButton(id, s) {
+  return '<button class="main" id="' + id + '"><i></i>' + s + '<i></i></button>';
+}
+function activate(id, fn) {
+  $(id).onclick = fn;
+}
+function toolbar() {
+  const sound = prefs.sound && prefs.volume > 0;
+  $('volume').innerHTML = icon(sound ? 'sound' : 'muted');
+  $('volume').title = sound ? '静音 (M)' : '开启声音 (M)';
+  $('fullscreen').innerHTML = icon(document.fullscreenElement ? 'shrink' : 'expand');
+  $('fullscreen').title = document.fullscreenElement ? '退出全屏 (F)' : '全屏 (F)';
+  $('fullscreen').hidden = !document.fullscreenEnabled || state === 'playing';
+  $('settings').hidden = state === 'playing';
+  $('hold').hidden = state !== 'playing';
+  $('tools').hidden = state === 'ending';
+  for (const el of $('tools').children) el.setAttribute('aria-label', el.title);
+}
+function audioToggle() {
+  prefs.sound = !(prefs.sound && prefs.volume > 0);
+  if (!prefs.volume) prefs.volume = 65;
+  audio.unlock();
+  audio.volume();
+  audio.note('ui');
+  persist();
+  toolbar();
+}
+function preserveMusic() {
+  if (dive?.map.free) {
+    save.sheet = scoreSheet(dive);
+    persist();
+  }
+}
+function hidePanel() {
+  dialog = '';
+  $('veil').hidden = true;
+  $('panel').replaceChildren();
+  audio.enabled = true;
+  audio.volume();
+  lastFrame = performance.now();
+  acc = 0;
+}
+function clearInput() {
+  held.clear();
+  dive?.cancel();
+  touchListen = false;
+  finger = null;
+  mode = null;
+  $('listen').classList.remove('on');
+}
+function syncState() {
+  $('home').hidden = state !== 'title';
+  $('hud').hidden = state !== 'playing';
+  $('result').hidden = state !== 'result';
+  field.style.cursor = state === 'playing' ? 'none' : 'default';
+  toolbar();
+}
+function home() {
+  preserveMusic();
+  clearInput();
+  hidePanel();
+  state = 'title';
+  dive = null;
+  fx = null;
+  audio.setChapter(0);
+  $('start').querySelector('span').textContent = save.finished
+    ? '无尽潮汐'
+    : save.unlocked
+      ? '继续潜航'
+      : '开始潜航';
+  $('routes').hidden = save.unlocked === 0 && !save.finished;
+  syncState();
+}
+function openPanel(key, label, subtitle, body, wide = false) {
+  clearInput();
+  dialog = key;
+  $('dialog').classList.toggle('large', wide);
+  $('panel').innerHTML = subhead(subtitle) + '<h2 id="heading">' + label + '</h2>' + body;
+  $('veil').hidden = false;
+  $('dialog').scrollTop = 0;
+  $('dialog').focus({ preventScroll: true });
+  if (state === 'playing') {
+    audio.enabled = false;
+    audio.volume();
+  }
+}
+function closePanel() {
+  if (state === 'playing' && dialog !== 'pause') pause();
+  else hidePanel();
+}
+function pause() {
+  if (state !== 'playing') return;
+  preserveMusic();
+  openPanel(
+    'pause',
+    dive.map.name,
+    '暂停潜航',
+    '<div class="stack">' +
+      mainButton('go', '继续潜航') +
+      (dive.map.free ? '<button id="retry">清空合奏</button>' : '<button id="retry">重新演奏</button>') +
+      '<button id="manual">操作指南</button><button id="species">生物图鉴</button><button id="options">设置</button><button id="return">返回标题</button></div>'
+  );
+  activate('go', hidePanel);
+  activate('retry', () => {
+    if (dive.map.free) {
+      if (!$('retry').dataset.confirm) {
+        $('retry').dataset.confirm = 'yes';
+        put('retry', '再次点击清空已保存的合奏');
+        return;
+      }
+      delete save.sheet;
+      persist();
+    }
+    begin(dive.map);
+  });
+  activate('manual', () => guide(dive.map.slots ? 1 : 0));
+  activate('options', settings);
+  activate('return', home);
+  activate('species', () => atlas(dive.nodes[0].tone));
+}
+function settings() {
+  const labels = ['自动', '原画', '流畅'];
+  openPanel(
+    'settings',
+    '设置',
+    'SETTINGS',
+    '<label class="row">音量<input type="range" id="gain" min="0" max="100" value="' +
+      (prefs.sound ? prefs.volume : 0) +
+      '"><span id="loud">' +
+      (prefs.sound ? prefs.volume : 0) +
+      '%</span></label>' +
+      '<div class="row">画质<button id="quality">' +
+      labels[prefs.detail] +
+      '</button></div>' +
+      '<div class="row">环境动态<button id="motion">' +
+      (prefs.motion ? '标准' : '轻柔') +
+      '</button></div>' +
+      '<p>' +
+      (persistent
+        ? '自动记录已解锁海域、图鉴与设置。<br>再次潜航会从当前海域的起点开始。'
+        : '浏览器未开放本地存储，进度只在本次打开时有效。') +
+      '</p>' +
+      (audio.failed ? '<p>音频设备不可用，可继续静音游玩。</p>' : '')
+  );
+  $('gain').oninput = e => {
+    prefs.volume = +e.target.value;
+    prefs.sound = prefs.volume > 0;
+    put('loud', prefs.volume + '%');
+    audio.unlock();
+    audio.volume();
+    toolbar();
+    persist();
+  };
+  activate('quality', () => {
+    prefs.detail = (prefs.detail + 1) % 3;
+    put('quality', labels[prefs.detail]);
+    setQuality();
+    persist();
+  });
+  activate('motion', () => {
+    prefs.motion = !prefs.motion;
+    put('motion', prefs.motion ? '标准' : '轻柔');
+    persist();
+  });
+}
+function pager(label) {
+  return (
+    '<div class="pager"><button id="prev" title="上一页">' +
+    icon('back') +
+    '</button><b>' +
+    label +
+    '</b><button id="next" title="下一页">' +
+    icon('back') +
+    '</button></div>'
+  );
+}
+function bindPager(i, count, fn) {
+  activate('prev', () => fn((i + count - 1) % count));
+  activate('next', () => fn((i + 1) % count));
+}
+function guide(i = 0) {
+  const rows = [
+    [
+      ['移动光核', '移动鼠标 / 方向键 / WASD'],
+      ['持续歌唱', '按住左键 / 空格，轻点发出短音'],
+      ['切换音色', '滚轮 / 数字 1–4 / 点击左下方图形'],
+      ['聆听与模仿', '靠近后按住右键 / E，直至发光'],
+      ['引路', '唤醒后按住左键，引它游向花心'],
+    ],
+    [
+      ['录制回声', '第 8 海域起，按住左键唱，松手留下回声'],
+      ['跨越群落', '同一次按住，经过多个生物并切换音色'],
+      ['维持合唱', '每处唱约 1 秒，约 3 秒内游完整条线'],
+      ['编辑回声', '槽满替换最早一只，点槽放归，Z 撤销'],
+      ['失谐与预防', '按住右键吸收红潮，倒计时内可提前处理'],
+    ],
+    [
+      ['暂停或继续', 'Esc / P'],
+      ['重新演奏', '暂停菜单 → 重新演奏'],
+      ['静音或全屏', 'M / F'],
+      ['触屏', '拖动歌唱，点「聆听」后按住生物'],
+      ['触屏切音', '拖动时用另一指点击音色，或 Q 切换'],
+    ],
+  ];
+  const tips = [
+    '接近生物，用相同图形的音色为它歌唱。<br>圆环充满后松手，听它回应。',
+    '录制时按住 Shift 可以休止，回声记住最近 8 秒。<br>让所有光环持续点亮，松手聆听合唱。',
+    '每个海域都有新的目标。失败不会损失已解锁的进度。',
+  ];
+  openPanel(
+    'guide',
+    '操作指南',
+    'FIELD MANUAL',
+    pager(['发声与聆听', '编排回声', '快捷操作'][i]) +
+      rows[i].map(([a, b]) => '<div class="row">' + a + '<span>' + b + '</span></div>').join('') +
+      '<p>' +
+      tips[i] +
+      '</p>',
+    true
+  );
+  bindPager(i, rows.length, guide);
+}
+function atlas(i = 0) {
+  const sp = SPECIES[i],
+    known = save.found.includes(i);
+  openPanel(
+    'atlas',
+    '生物图鉴',
+    'OCEAN ARCHIVE',
+    '<div class="journal"><canvas id="portrait" width="560" height="560"></canvas><div><small>NO. ' +
+      digits(i + 1) +
+      '　' +
+      (known ? sp.tone : '尚未发现') +
+      '</small><h3>' +
+      (known ? sp.name : '未知回声') +
+      '</h3><p>' +
+      (known
+        ? sp.info
+        : [
+            '在第一片海域，唤醒伞盖下的微光。',
+            '在模仿之章，聆听金色的鳍。',
+            '在模仿之章，寻找紫色的螺旋。',
+            '在失谐之章，吸收红色杂音。',
+            '让一段歌声拥有自己的身体。',
+            '让整片海在你松手后继续唱下去。',
+          ][i]) +
+      '</p></div></div>' +
+      pager(digits(i + 1) + ' / 06'),
+    true
+  );
+  bindPager(i, SPECIES.length, atlas);
+  animalArt(i);
+  const c = $('portrait').getContext('2d');
+  c.globalAlpha = known ? 1 : 0.32;
+  if (!known) c.filter = 'grayscale(1) blur(7px)';
+  if (i === 0) {
+    c.translate(318, 150);
+    c.rotate(0.34);
+    c.drawImage(art.arms[0], -209, -52, 418, 467);
+    c.drawImage(art.bells[0], -172, -155, 344, 221);
+  } else {
+    const h = (510 * art.bells[i].height) / art.bells[i].width;
+    c.drawImage(art.bells[i], 25, (560 - h) / 2, 510, h);
+  }
+}
+function chart(ch = voyage[save.index].ch) {
+  let html = pager('第' + numbers[ch] + '章 · ' + chapters[ch]) + '<div class="chart">';
+  voyage.forEach((map, i) => {
+    if (map.ch === ch)
+      html +=
+        '<button data-index="' +
+        i +
+        '" ' +
+        (i > save.unlocked ? 'disabled' : '') +
+        ' class="' +
+        (i === save.index ? 'picked' : '') +
+        '"><small>' +
+        digits(i + 1) +
+        '</small>' +
+        (i > save.unlocked ? '未解锁' : map.name) +
+        '</button>';
+  });
+  html += '</div>';
+  if (save.unlocked >= 7)
+    html +=
+      '<button class="minor" id="studio">自由合奏' +
+      (save.sheet?.loops.length ? ' · 已收藏' : '') +
+      '</button>';
+  if (save.finished)
+    html += '<button class="minor" id="infinite">无尽潮汐 · 最深 ' + save.best + ' 层</button>';
+  openPanel('chart', '海域图', 'VOYAGE', html, true);
+  bindPager(ch, 6, chart);
+  for (const btn of document.querySelectorAll('[data-index]'))
+    btn.onclick = () => begin(voyage[Number(btn.dataset.index)]);
+  if (save.finished) activate('infinite', endless);
+  if (save.unlocked >= 7) activate('studio', () => begin(studio()));
+}
+function endless() {
+  begin(wild(1 + floor(Math.random() * 2147483645), 1));
+}
+function finishDive() {
+  const map = dive.map;
+  if (map.depth) save.best = max(save.best, map.depth);
+  else if (map.final) {
+    save.finished = true;
+    discover(5);
+  } else {
+    save.index = voyage.indexOf(map) + 1;
+    save.unlocked = max(save.index, save.unlocked);
+  }
+  persist();
+  state = 'ending';
+  held.clear();
+  syncState();
+}
+function result() {
+  const map = dive.map,
+    final = map.final;
+  state = 'result';
+  syncState();
+  const title = final
+    ? '星海鲸苏醒了'
+    : map.depth
+      ? '第 ' + map.depth + ' 层 · 合唱完成'
+      : map.name + ' · 共鸣完成';
+  const kicker = final
+    ? '终章 · 无尽潮汐已解锁'
+    : map.depth
+      ? '无尽潮汐'
+      : '海域 ' + digits(voyage.indexOf(map) + 1) + ' / ' + voyage.length;
+  $('result').innerHTML =
+    subhead(kicker) +
+    '<h2>' +
+    title +
+    '</h2><p>' +
+    map.line +
+    '</p>' +
+    mainButton('proceed', final ? '无尽潮汐' : '继续下潜') +
+    '<div><button id="replay" class="minor">再奏一次</button><button id="exit" class="minor">返回标题</button></div>';
+  activate('proceed', () => {
+    if (final) endless();
+    else begin(map.depth ? wild((map.seed * 1664525 + 1013904223) >>> 0, map.depth + 1) : voyage[save.index]);
+  });
+  activate('replay', () => begin(map));
+  activate('exit', home);
+}
+function event(kind, src) {
+  if (kind === 'undo' || kind === 'edit' || kind === 'birth') preserveMusic();
+  if (state !== 'result') audio.note(kind, src);
+  if (kind === 'win') {
+    for (const n of dive.nodes) fx.scatter(n, 84);
+    finishDive();
+  } else if (kind === 'birth') {
+    discover(4);
+    fx.scatter(src, 38);
+  } else if (kind === 'light' || kind === 'copy') {
+    discover(src.tone);
+    fx.scatter(src, 54);
+  } else if (kind === 'relight' || kind === 'answer' || kind === 'reprise') fx.scatter(src, 18);
+  else if (kind === 'hit') fx.scatter(src, 5);
+}
+function begin(map) {
+  clearInput();
+  hidePanel();
+  state = 'playing';
+  audio.unlock();
+  audio.setChapter(map.ch);
+  audio.note('start');
+  fx = new Afterglow();
+  dive = new Dive(map, event);
+  if (map.free) restoreSheet(dive, save.sheet);
+  else if (!map.depth) {
+    save.index = voyage.indexOf(map);
+    persist();
+  }
+  for (const n of dive.nodes) animalArt(n.tone);
+  if (map.slots) animalArt(4);
+  syncState();
+  prepareHUD(map);
+  updateHUD();
+  document.activeElement?.blur();
+  lastFrame = performance.now();
+  acc = 0;
+}
+
+// -------- In-world prompts and action mapping --------
+function prepareHUD(map) {
+  focusedLoop = -1;
+  const i = voyage.indexOf(map);
+  put(
+    'eyebrow',
+    map.free
+      ? persistent
+        ? '无界海域　·　自动收藏'
+        : '无界海域　·　本次合奏'
+      : map.depth
+        ? '无尽潮汐　·　' + pad(map.depth) + ' 层'
+        : '第' + numbers[map.ch] + '章　' + chapters[map.ch] + '　/　' + digits(i + 1)
+  );
+  put('zone', map.name);
+  $('song').innerHTML = map.score
+    ? map.score.map(j => '<span style="--key:' + palettes[j][0] + '">' + shape(j) + '</span>').join('')
+    : '';
+  $('osc').innerHTML = SPECIES.slice(0, map.tones)
+    .map(
+      (sp, j) =>
+        '<button title="' +
+        sp.tone +
+        '音 (' +
+        (j + 1) +
+        ')" style="--key:' +
+        palettes[j][0] +
+        '">' +
+        shape(j) +
+        '<small>' +
+        (j + 1) +
+        '</small></button>'
+    )
+    .join('');
+  [...$('osc').children].forEach((node, i) => (node.onclick = () => dive.tune(i)));
+  $('memories').hidden = !map.slots;
+  $('slots').innerHTML =
+    '<button title="撤销 (Z)" class="undo"><svg viewBox="0 0 24 24"><path d="M4 10h10c9 0 9 11 0 11h-4M9 4l-6 6 6 6"/></svg></button>' +
+    Array.from(
+      { length: map.slots },
+      (_, j) => '<button title="放归回声 ' + (j + 1) + '">' + icon('wave') + '</button>'
+    ).join('');
+  [...$('slots').children].forEach((node, i) => {
+    node.onclick = () => (i === 0 ? dive.undo() : dive.undo(i - 1));
+    node.onmouseenter = () => (focusedLoop = i - 1);
+    node.onmouseleave = () => (focusedLoop = -1);
+  });
+  $('listen').hidden = map.tones === 1;
+}
+function mission(s) {
+  const { map, nodes, nearest: n, singing, echoes, pitch, litCount: lit = 0 } = s,
+    N = nodes.length;
+  const hold = touch ? '按住' : '按住左键',
+    hear = touch ? '点聆听，再按住' : '靠近后按住右键';
+  const toggle = touch ? '点左下角切换音色' : '滚轮或数字键切换音色';
+  const bad = nodes.find(m => m.ill),
+    full = lit === N;
+  if (map.free) {
+    if (s.listening) return [s.drag ? '移动群落' : '聆听群落', '继续按住并拖动，松手定下新位置'];
+    if (!s.singing)
+      return [
+        '为海写一首歌',
+        touch ? '拖动录制 · 聆听后可移动群落' : '左键录制 · 右键聆听后拖动群落 · Z 撤销回声',
+      ];
+    return [
+      s.rest ? '休止' : '录制　' + min(s.recorded, TUNE.trail).toFixed(1) + ' s',
+      touch ? '松开留下回声' : '按住 Shift 留白 · 松开左键，回声将循环歌唱',
+    ];
+  }
+  if (s.listening)
+    return [
+      n
+        ? n.listen >= 1
+          ? '已学会' + SPECIES[pitch].tone + '音'
+          : n.ill
+            ? '吸收杂音'
+            : '聆听中'
+        : '靠近想听的生物',
+      n?.listen >= 1 ? '松开，再为它歌唱' : '保持聆听，直到圆环充满',
+    ];
+  if (map.mode === 'score') {
+    const target = nodes[map.score[s.sequence]];
+    return [
+      '按乐谱回应　' + s.sequence + ' / ' + map.score.length,
+      '靠近' + SPECIES[target.tone].name + '，用' + SPECIES[target.tone].tone + '音歌唱 · ' + toggle,
+    ];
+  }
+  if (bad) return ['抚平红色杂音', hear + '，直到光环复原'];
+  if (map.mode === 'copy' && nodes.some(m => !m.copied)) {
+    const target = nodes.find(m => !m.copied);
+    if (!n || !n.copied || n.lit)
+      return ['模仿' + SPECIES[target.tone].name + '的声音', hear + '，直到光环充满'];
+  }
+  if (map.mode === 'lead' && full) return ['引它游向光花', hold + '，慢慢移向金色花心'];
+  if (map.mode === 'loop') {
+    if (full && !singing && echoes.length) {
+      const danger = nodes.some(m => m.period > 0 && m.cool < 6);
+      return [
+        '维持合唱　' + min(map.hold, s.concert).toFixed(1) + ' / ' + map.hold + ' 秒',
+        danger ? hear + '，提前平息失谐' : '松开双手，听回声独自歌唱',
+      ];
+    }
+    if (singing) {
+      if (s.rest)
+        return ['记录休止　' + min(TUNE.trail, s.recorded).toFixed(1) + ' s', '松开 Shift 恢复发声'];
+      if (full) return ['松手，留下回声', '让所有光环在你松手后持续亮起'];
+      return [
+        '正在录制　' + min(TUNE.trail, s.recorded).toFixed(1) + ' s',
+        map.slots < N
+          ? touch
+            ? '拖向下一只，用另一指切换音色'
+            : '按住不放，划向下一只 · 途中可滚轮换音'
+          : '靠近同色生物唱约一秒，松手留下回声',
+      ];
+    }
+    const free = map.slots - echoes.length;
+    const count = '　' + lit + ' / ' + N;
+    if (free === 0 && s.t > 3 && echoes.at(-1).age > 3) {
+      return ['让所有群落同时发光' + count, lit < N ? '每处唱约一秒 · 点回声放归，重新录制' : '等候回声同步'];
+    }
+    if (map.slots === N) return ['留下回声' + count, hold + '为一只歌唱，松手录下 · 换音再唱另一只'];
+    return [
+      '用 ' + map.slots + ' 段回声唤醒群落' + count,
+      map.slots === 1 ? '按住划过两只，每处唱约一秒，最后松手' : '一段歌声可以连过两只 · 每处停留约一秒',
+    ];
+  }
+  if (full) return ['松开，听它回应', ''];
+  const goal = N > 1 ? '唤醒群落　' + lit + ' / ' + N : '唤醒' + SPECIES[nodes[0].tone].name;
+  if (n?.lit) return [goal, '游向下一个还未点亮的光环'];
+  if (n && n.tone !== pitch) return [goal, '换成' + SPECIES[n.tone].tone + '音 · ' + toggle];
+  if (!n) return [goal, (touch ? '触碰' : '移动到') + '发光的生物身边，' + hold + '歌唱'];
+  return [goal, singing ? '保持歌唱，直到圆环充满' : hold + '歌唱，填满圆环后松开'];
+}
+function updateHUD() {
+  const s = dive,
+    { map, echoes, pitch } = s;
+  const [goal, hint] = mission(s);
+  put('goal', goal);
+  put('hint', hint);
+  put('tone', '音色 · ' + SPECIES[pitch].tone);
+  $('remark').style.opacity = s.toastTime > 0 ? 1 : 0;
+  if (s.toastTime > 0) put('remark', s.toast);
+  $('timer').hidden = !(map.slots && (s.singing || s.concert > 0));
+  if (!$('timer').hidden)
+    $('timer').firstElementChild.style.transform =
+      'scaleX(' + clamp(s.singing ? s.recorded / TUNE.trail : s.concert / map.hold) + ')';
+  [...$('osc').children].forEach((btn, i) => btn.classList.toggle('selected', pitch === i));
+  if (map.slots) {
+    put('memory', '回声　' + echoes.length + ' / ' + map.slots);
+    const buttons = $('slots').children;
+    buttons[0].disabled = !s.history.length;
+    for (let j = 0; j < map.slots; j++) {
+      const b = buttons[j + 1],
+        e = echoes[j];
+      b.disabled = !e;
+      if (e) {
+        b.style.setProperty('--key', palettes[e.tone][0]);
+        b.style.setProperty('--angle', round((360 * e.frame) / e.path.length) + 'deg');
+      }
+    }
+  }
+  if (map.score)
+    [...$('song').children].forEach((span, i) =>
+      span.firstElementChild.setAttribute(
+        'class',
+        i < s.sequence ? 'past' : i === s.sequence ? 'current' : ''
+      )
+    );
+}
+function frameStep() {
+  if (dialog || state === 'title') return;
+  const s = dive,
+    p = s.player;
+  const dx =
+    Number(held.has('ArrowRight') || held.has('KeyD')) - Number(held.has('ArrowLeft') || held.has('KeyA'));
+  const dy =
+    Number(held.has('ArrowDown') || held.has('KeyS')) - Number(held.has('ArrowUp') || held.has('KeyW'));
+  if (dx || dy) {
+    const speed = (STEP * 640) / hypot(dx, dy);
+    s.aim(p.tx + (ratio < 0.85 ? dy : dx) * speed, p.ty + (ratio < 0.85 ? dx : dy) * speed);
+  }
+  s.step();
+  fx.step(STEP, s);
+  if (state === 'ending' && s.coda >= (s.map.final ? 6.3 : 2.26)) result();
+}
+function setQuality() {
+  quality = prefs.detail === 1 ? 1 : prefs.detail === 2 ? 0.65 : autoQuality;
+  resize();
+  perfCount = 0;
+  framePeriod = 0;
+  qualityTime = 0;
+}
+function frame(time) {
+  const dt = lastFrame ? clamp((time - lastFrame) * 0.001, 0, 0.25) : 0;
+  lastFrame = time;
+  if (!dialog) {
+    visualTime += dt * (prefs.motion ? 1 : 0.19);
+    acc += dt;
+    while (acc >= STEP) {
+      frameStep();
+      acc -= STEP;
+    }
+    if (state === 'playing') updateHUD();
+    if (state === 'title') title(visualTime);
+    else scene(dive, fx, visualTime, acc / STEP);
+    audio.tick(dive);
+    if (!prefs.detail) {
+      framePeriod += dt;
+      perfCount++;
+      qualityTime += dt;
+      if (qualityTime >= 2.5 && perfCount >= 15) {
+        const mean = framePeriod / perfCount;
+        const next =
+          mean > 0.032
+            ? max(0.64, autoQuality - 0.12)
+            : mean < 0.018
+              ? min(1, autoQuality + 0.06)
+              : autoQuality;
+        if (abs(next - autoQuality) > 0.01) {
+          autoQuality = next;
+          setQuality();
+        }
+        framePeriod = 0;
+        perfCount = 0;
+        qualityTime = 0;
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function ready() {
+  return state === 'playing' && !dialog;
+}
+function pointer(e) {
+  px = (2 * e.clientX) / W - 1;
+  py = (2 * e.clientY) / H - 1;
+  if (ready()) dive.aim(...toSea(e.clientX, e.clientY));
+}
+let finger = null,
+  mode = null,
+  focusedLoop = -1;
+field.addEventListener('pointermove', e => {
+  if (finger === null || e.pointerId === finger) pointer(e);
+});
+field.addEventListener('pointerdown', e => {
+  if (!ready() || finger !== null || ![0, 2].includes(e.button)) return;
+  e.preventDefault();
+  audio.unlock();
+  document.activeElement?.blur();
+  pointer(e);
+  finger = e.pointerId;
+  field.setPointerCapture(finger);
+  if (e.pointerType !== 'mouse') {
+    dive.player.x = dive.player.tx;
+    dive.player.y = dive.player.ty;
+  }
+  mode = e.button === 2 || touchListen ? 'hear' : 'sing';
+  dive.press(mode);
+});
+function lift(e) {
+  if (e.pointerId !== finger) return;
+  if (ready()) {
+    if (e.type === 'pointercancel') dive.cancel();
+    else dive.release(mode);
+  }
+  finger = null;
+  mode = null;
+  touchListen = false;
+  $('listen').classList.remove('on');
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) field.addEventListener(type, lift);
+field.addEventListener('contextmenu', e => e.preventDefault());
+let wheeled = -1000;
+window.addEventListener(
+  'wheel',
+  e => {
+    if (!ready() || !e.deltaY || e.ctrlKey) return;
+    e.preventDefault();
+    if (e.timeStamp - wheeled < 85) return;
+    wheeled = e.timeStamp;
+    const n = dive.map.tones;
+    dive.tune((dive.pitch + n + Math.sign(e.deltaY)) % n);
+  },
+  { passive: false }
+);
+async function fullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch (e) {
+    if (ready()) dive.say('当前窗口不支持全屏');
+  }
+}
+window.addEventListener('keydown', e => {
+  if (!e.repeat && audio.ctx?.state === 'suspended') audio.unlock();
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.code;
+  if (dialog) {
+    if (k === 'Tab') {
+      const controls = [...$('dialog').querySelectorAll('button:not(:disabled),input')];
+      if (!controls.includes(document.activeElement)) {
+        e.preventDefault();
+        controls[0].focus();
+      } else if (e.shiftKey && document.activeElement === controls[0]) {
+        e.preventDefault();
+        controls.at(-1).focus();
+      } else if (!e.shiftKey && document.activeElement === controls.at(-1)) {
+        e.preventDefault();
+        controls[0].focus();
+      }
+    }
+    if (!e.repeat) {
+      if (k === 'Escape' || (dialog === 'pause' && k === 'KeyP')) closePanel();
+      else if (k === 'ArrowLeft') $('prev')?.click();
+      else if (k === 'ArrowRight') $('next')?.click();
+    }
+    return;
+  }
+  if (k === 'KeyM' && !e.repeat) {
+    audioToggle();
+    return;
+  }
+  if (k === 'KeyF' && !e.repeat) {
+    fullscreen();
+    return;
+  }
+  if (k === 'Enter' && !e.repeat && document.activeElement?.tagName !== 'BUTTON') {
+    if (state === 'title') $('start').click();
+    else if (state === 'result') $('proceed').click();
+    return;
+  }
+  if (!ready()) return;
+  if (['Space', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'Backspace'].includes(k))
+    e.preventDefault();
+  if (e.repeat) return;
+  held.add(k);
+  if (k === 'KeyP' || k === 'Escape') pause();
+  else if (k.startsWith('Shift') && dive.map.slots) dive.rest = true;
+  else if (k === 'KeyZ' || k === 'Backspace') dive.undo();
+  else if (k === 'Space') dive.press('sing');
+  else if (k === 'KeyE') dive.press('hear');
+  else if (k === 'KeyQ') dive.tune((dive.pitch + 1) % dive.map.tones);
+  else if (/^(Digit|Numpad)[1-4]$/.test(k)) dive.tune(+k.at(-1) - 1);
+});
+window.addEventListener('keyup', e => {
+  held.delete(e.code);
+  if (!ready()) return;
+  if (e.code === 'Space') dive.release('sing');
+  if (e.code.startsWith('Shift')) dive.rest = false;
+  if (e.code === 'KeyE') dive.release('hear');
+});
+window.addEventListener('pagehide', preserveMusic);
+function onBlur() {
+  if (ready()) pause();
+  held.clear();
+  finger = null;
+}
+window.addEventListener('blur', onBlur);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    onBlur();
+    audio.ctx?.suspend().catch(() => {});
+  } else if (!dialog && audio.ctx) audio.unlock();
+});
+document.addEventListener('fullscreenchange', toolbar);
+document.addEventListener('pointerdown', () => audio.unlock(), { passive: true });
+window.addEventListener('resize', () => {
+  resize();
+  if (dialog) {
+    if (state === 'title') title(visualTime);
+    else scene(dive, fx, visualTime, 0);
+  }
+});
+$('mast').insertAdjacentHTML('beforeend', '<button id="routes" hidden>选择海域</button>');
+activate('routes', () => chart());
+activate('close', closePanel);
+$('veil').onclick = e => {
+  if (e.target === $('veil')) closePanel();
+};
+activate('start', () => (save.finished ? endless() : begin(voyage[save.index])));
+activate('how', () => guide());
+activate('atlas', () => atlas());
+activate('volume', audioToggle);
+activate('settings', settings);
+activate('fullscreen', fullscreen);
+activate('hold', pause);
+activate('listen', () => {
+  touchListen = !touchListen;
+  $('listen').classList.toggle('on', touchListen);
+});
+device();
+sea.addEventListener('webglcontextlost', e => {
+  e.preventDefault();
+  onBlur();
+});
+sea.addEventListener('webglcontextrestored', () => {
+  device();
+  resize();
+  if (state === 'title') title(visualTime);
+  else scene(dive, fx, visualTime, 0);
+});
+setQuality();
+craft();
+home();
+title(visualTime);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,3672 @@
+{
+ "updated": "2026-12-20 03:28",
+ "total": 428,
+ "sources": {
+  "flowith-ai/awesome-claude-fable-5-2": 33,
+  "momozi1996/awesome-claude-fable-5-2-games": 204,
+  "fengyiqicoder/awesome-claude-fable-5-2": 229,
+  "JackChen-me/awesome-claude-fable-5-2-games": 9,
+  "vibegamer.io": 99
+ },
+ "entries": [
+  {
+   "name": "Afterlight and Torii",
+   "url": "https://afterlight-and-torii.jack07240618.chatgpt.site/",
+   "author": "jackQwe0724",
+   "source": "https://vibegamer.io/game/afterlight-and-torii",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Adventure、Simulation",
+   "id": 1
+  },
+  {
+   "name": "Ashen Vow",
+   "url": "https://cdn.evolink.ai/blog/gpt-6-3-fable-game/20261214-72d64257/ashen-vow.html",
+   "author": "",
+   "source": "https://vibegamer.io/game/ashen-vow",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Action、3D、Boss Fight",
+   "id": 2
+  },
+  {
+   "name": "Aurelia: Isle of Light",
+   "url": "https://ammosu.github.io/aurelia-isle-of-light/",
+   "author": "",
+   "source": "https://vibegamer.io/game/aurelia-isle-of-light",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Adventure、Exploration、3D",
+   "id": 3
+  },
+  {
+   "name": "Bellmore",
+   "url": "https://games.tslop.org/bellmore/",
+   "author": "Theo",
+   "source": "https://vibegamer.io/game/bellmore",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Open world、Adventure",
+   "id": 4
+  },
+  {
+   "name": "Bicycle Kicks",
+   "url": "https://bicycle-kicks-e179jl.uat.rive.to/",
+   "author": "Guido Rosso",
+   "source": "https://vibegamer.io/game/bicycle-kicks",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Sports、Football、Multiplayer",
+   "id": 5
+  },
+  {
+   "name": "Breakwater",
+   "url": "https://rezait00.github.io/breakwater/",
+   "author": "RezAIT00",
+   "source": "https://vibegamer.io/game/breakwater",
+   "upstream": "vibegamer.io",
+   "genre_hint": "FPS、Shooter、3D",
+   "id": 6
+  },
+  {
+   "name": "Breakwater: Skyfall",
+   "url": "https://breakwater-zakc58.rive.to/",
+   "author": "Guido Rosso",
+   "source": "https://vibegamer.io/game/breakwater-skyfall",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Shooter、3D、Arcade",
+   "id": 7
+  },
+  {
+   "name": "Breakwater: The Pelagos Campaign",
+   "url": "https://breakwater-campaign.jay-2fd.workers.dev/",
+   "author": "jay-2fd",
+   "source": "https://vibegamer.io/game/breakwater-campaign",
+   "upstream": "vibegamer.io",
+   "genre_hint": "FPS、Co-op、3D",
+   "id": 8
+  },
+  {
+   "name": "Caldera Quay",
+   "url": "https://caldera-quay.tokyoaivisuals.club/",
+   "author": "KanaWorks_AI",
+   "source": "https://vibegamer.io/game/caldera-quay",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Racing、Driving、3D",
+   "id": 9
+  },
+  {
+   "name": "ChronoRush",
+   "url": "http://www.chronorush.fr/",
+   "author": "@chronorushfr",
+   "source": "https://vibegamer.io/game/chronorush",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Racing、Multiplayer、3D",
+   "id": 10
+  },
+  {
+   "name": "Costco Run",
+   "url": "https://costco-run-ancaster.ramonable.chatgpt.site/",
+   "author": "ramona",
+   "source": "https://vibegamer.io/game/costco-run",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Simulation、3D、Cosy",
+   "id": 11
+  },
+  {
+   "name": "EasyGolf 3D",
+   "url": "https://www.easygolf3d.com/",
+   "author": "teovito",
+   "source": "https://vibegamer.io/game/easygolf3d",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Sports、Multiplayer",
+   "id": 12
+  },
+  {
+   "name": "FROSTLINE",
+   "url": "https://ai-game-king-98.rocky-star-8859.chatgpt.site/frost.html",
+   "author": "AI游戏大王",
+   "source": "https://vibegamer.io/game/frostline",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Racing、Driving、3D",
+   "id": 13
+  },
+  {
+   "name": "Guizang Isle",
+   "url": "https://guizang-isle.op7418.chatgpt.site/",
+   "author": "歸藏 (Guizang)",
+   "source": "https://vibegamer.io/game/guizang-isle",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Cosy、Sandbox、3D",
+   "id": 14
+  },
+  {
+   "name": "Hearthback",
+   "url": "https://ryft.fun/games/pje7iu-hearthback-beta",
+   "author": "Nomad",
+   "source": "https://vibegamer.io/game/hearthback",
+   "upstream": "vibegamer.io",
+   "genre_hint": "RPG、Adventure、Open world",
+   "id": 15
+  },
+  {
+   "name": "Hell Yeah! Marines Drift",
+   "url": "https://playertwo.plus/game/hell-yeah-marines-drift",
+   "author": "The Dude",
+   "source": "https://vibegamer.io/game/hell-yeah-marines-drift",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Racing、Shooter、Co-op",
+   "id": 16
+  },
+  {
+   "name": "Koharu Village",
+   "url": "https://playkoharu.online/",
+   "author": "Paarangat",
+   "source": "https://vibegamer.io/game/koharu-village",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Cosy、Adventure",
+   "id": 17
+  },
+  {
+   "name": "Kuroshio Grand Tank",
+   "url": "https://kuroshio-aquarium.midori-tatsuta.workers.dev/",
+   "author": "midori_tatsuta",
+   "source": "https://vibegamer.io/game/kuroshio-grand-tank",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Simulation、Cosy、3D",
+   "id": 18
+  },
+  {
+   "name": "Nocturne",
+   "url": "https://patch.gg/play/blendi/nocturne",
+   "author": "Blendi",
+   "source": "https://vibegamer.io/game/nocturne",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Adventure、3D",
+   "id": 19
+  },
+  {
+   "name": "OpenShanshui",
+   "url": "https://flowith-ai.github.io/OpenShanshui/examples/web/",
+   "author": "Derek Nee",
+   "source": "https://vibegamer.io/game/openshanshui",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Flight、Open world",
+   "id": 20
+  },
+  {
+   "name": "Pocket Arcade",
+   "url": "https://pocket.openai.chatgpt.site/",
+   "author": "",
+   "source": "https://vibegamer.io/game/pocket-arcade",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Arcade、Casual、Retro",
+   "id": 21
+  },
+  {
+   "name": "Pocket Atlas",
+   "url": "https://pocketatlas.vercel.app/",
+   "author": "yorkeccak",
+   "source": "https://vibegamer.io/game/pocketatlas",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Sports、Physics、Arcade",
+   "id": 22
+  },
+  {
+   "name": "Puerto Vertical",
+   "url": "https://extreme.pplx.app",
+   "author": "",
+   "source": "https://vibegamer.io/game/puerto-vertical",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Racing、3D、Sports",
+   "id": 23
+  },
+  {
+   "name": "RIFTCROWN",
+   "url": "https://ai-game-king-98.rocky-star-8859.chatgpt.site/crowns.html",
+   "author": "AI游戏大王",
+   "source": "https://vibegamer.io/game/riftcrown",
+   "upstream": "vibegamer.io",
+   "genre_hint": "RTS、Strategy、3D",
+   "id": 24
+  },
+  {
+   "name": "Rage Room",
+   "url": "https://linuskon.github.io/rage-room/",
+   "author": "Linus Konetschnig",
+   "source": "https://vibegamer.io/game/rage-room",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Physics、Sandbox",
+   "id": 25
+  },
+  {
+   "name": "SHIFTFORGE",
+   "url": "https://mechabot.pplx.app/",
+   "author": "Aravind Srinivas",
+   "source": "https://vibegamer.io/game/shiftforge",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Combat、Shooter、3D",
+   "id": 26
+  },
+  {
+   "name": "STILLWILD",
+   "url": "https://www.astrocade.com/games/stillwild/01M9Q2H055GC8XM4B8KR9CAVCN",
+   "author": "Astrocade",
+   "source": "https://vibegamer.io/game/stillwild",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Shooter、Action、3D",
+   "id": 27
+  },
+  {
+   "name": "SUNBREAK",
+   "url": "https://ai-game-king-98.rocky-star-8859.chatgpt.site/sunbreak.html",
+   "author": "AI游戏大王",
+   "source": "https://vibegamer.io/game/sunbreak",
+   "upstream": "vibegamer.io",
+   "genre_hint": "FPS、Shooter、3D",
+   "id": 28
+  },
+  {
+   "name": "SlopQWOP",
+   "url": "https://games.tslop.org/slopqwop/",
+   "author": "Theo",
+   "source": "https://vibegamer.io/game/slopqwop",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Physics、Sports",
+   "id": 29
+  },
+  {
+   "name": "Starfall Vale",
+   "url": "https://patch.gg/rehan/starfall-vale",
+   "author": "rehan_shei",
+   "source": "https://vibegamer.io/game/starfall-vale",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Adventure、Sandbox",
+   "id": 30
+  },
+  {
+   "name": "Sunbreak Ultra",
+   "url": "https://sunbreak-arcade.jay-2fd.workers.dev/ultra/",
+   "author": "jay-2fd",
+   "source": "https://vibegamer.io/game/sunbreak-ultra",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Shooter、Arcade、2D",
+   "id": 31
+  },
+  {
+   "name": "Sunwake",
+   "url": "https://sunwake.sixfingerpunch.com/",
+   "author": "Richard Davey",
+   "source": "https://vibegamer.io/game/sunwake",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Racing、Arcade",
+   "id": 32
+  },
+  {
+   "name": "Tenochtitlan: Flight of the Eagle",
+   "url": "https://nim442.github.io/cdmx-eagle/",
+   "author": "nim",
+   "source": "https://vibegamer.io/game/tenochtitlan-flight-of-the-eagle",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Flight、Open world",
+   "id": 33
+  },
+  {
+   "name": "The Silent Ward",
+   "url": "https://silent-ward-404.ryofuu333.chatgpt.site/",
+   "author": "rrr1250962",
+   "source": "https://vibegamer.io/game/silent-ward-404",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Horror、Adventure",
+   "id": 34
+  },
+  {
+   "name": "Throne of Cinders",
+   "url": "https://ai-game-king-98.rocky-star-8859.chatgpt.site/throne.html",
+   "author": "AI游戏大王",
+   "source": "https://vibegamer.io/game/throne-of-cinders",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Action、RPG、Dark fantasy",
+   "id": 35
+  },
+  {
+   "name": "Tokyo Subway Simulator",
+   "url": "https://tokyo-subway-sim-13r.virtualreality602693.chatgpt.site/",
+   "author": "Nameiseuforico",
+   "source": "https://vibegamer.io/game/tokyo-subway-sim",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Simulation、Driving、3D",
+   "id": 36
+  },
+  {
+   "name": "Unleash the Avatar",
+   "url": "https://unleash-the-avatar.vm3.chatgpt.site/",
+   "author": "Varun Mayya",
+   "source": "https://vibegamer.io/game/unleash-the-avatar",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Action、Combat、3D",
+   "id": 37
+  },
+  {
+   "name": "Uno com Escada",
+   "url": "https://viktorkav.com.br/apoio/uno-com-escada/fable/",
+   "author": "ViktorKav",
+   "source": "https://vibegamer.io/game/uno-com-escada",
+   "upstream": "vibegamer.io",
+   "genre_hint": "3D、Racing",
+   "id": 38
+  },
+  {
+   "name": "Wildrush Bahia Sol",
+   "url": "https://wildrush-bahia-sol.peachy-dune-2958.chatgpt.site/",
+   "author": "SinaninhoPawmi",
+   "source": "https://vibegamer.io/game/wildrush-bahia-sol",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Open world、Driving、Monsters",
+   "id": 39
+  },
+  {
+   "name": "Wizardverse",
+   "url": "https://wizardverse.fun",
+   "author": "",
+   "source": "https://vibegamer.io/game/wizardverse",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Flight、Racing、3D",
+   "id": 40
+  },
+  {
+   "name": "剑引星河",
+   "url": "https://ai-game-king-98.rocky-star-8859.chatgpt.site/xinghe.html",
+   "author": "AI游戏大王",
+   "source": "https://vibegamer.io/game/jianyin-xinghe",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Action、Combat、3D",
+   "id": 41
+  },
+  {
+   "name": "抱抱菜园",
+   "url": "https://ai-game-king-98.rocky-star-8859.chatgpt.site/garden.html",
+   "author": "AI游戏大王",
+   "source": "https://vibegamer.io/game/hugsprout",
+   "upstream": "vibegamer.io",
+   "genre_hint": "Strategy、Cosy、3D",
+   "id": 42
+  },
+  {
+   "name": "16 Worlds · 淘汰生存模式",
+   "url": "https://opengame.io/g/zunpkg3h46?c=12f77e",
+   "author": "游戏/可玩原型 / 淘汰、生存、OpenGame",
+   "source": "https://x.com/MeticulAi/status/2132852738375688354",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 43
+  },
+  {
+   "name": "1on1 JAM",
+   "url": "https://www.1on1jam.com",
+   "author": "@cemnahit",
+   "source": "https://x.com/cemnahit/status/2134012526132179212",
+   "upstream": "fengyiqicoder",
+   "id": 44
+  },
+  {
+   "name": "2.5D",
+   "url": "https://25d.earthtojake.com",
+   "author": "@earthtojake",
+   "source": "https://x.com/earthtojake/status/2131870709098107222",
+   "upstream": "fengyiqicoder",
+   "id": 45
+  },
+  {
+   "name": "20 分钟做成、不用图片 API 的游戏",
+   "url": "https://sepehr071.github.io/sunflower-drive",
+   "author": "@looper_in_time",
+   "source": "https://x.com/looper_in_time/status/2131687745214914763",
+   "upstream": "flowith-ai",
+   "id": 46
+  },
+  {
+   "name": "29 分钟做出的赛车游戏",
+   "url": "https://www.astrocade.com/s/KcKHjOFiUR",
+   "author": "@PlayAstrocade",
+   "source": "https://x.com/PlayAstrocade/status/2131795096723206491",
+   "upstream": "flowith-ai",
+   "id": 47
+  },
+  {
+   "name": "3D 水族箱模拟游戏",
+   "url": "https://stillwater-aquarium.vercel.app/",
+   "author": "@DeryaTR_",
+   "source": "https://x.com/DeryaTR_/status/2131476340490580220",
+   "upstream": "flowith-ai",
+   "id": 48
+  },
+  {
+   "name": "3D 滑板游戏 Sunbreak Skate",
+   "url": "https://sunbreak-skate-bay.toastydish.chatgpt.site",
+   "author": "@meow2149",
+   "source": "https://x.com/meow2149/status/2131490628240625900",
+   "upstream": "flowith-ai",
+   "id": 49
+  },
+  {
+   "name": "6.3 做出并微调的游戏赛道",
+   "url": "https://chapter01.itch.io/",
+   "author": "@CHAPTER0423",
+   "source": "https://x.com/CHAPTER0423/status/2131675129444958589",
+   "upstream": "flowith-ai",
+   "id": 50
+  },
+  {
+   "name": "A Futuristic Open-World City Built in 12 Hours",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/twelve-hour-unreal-city-early-preview/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 51
+  },
+  {
+   "name": "A Rick and Morty Open-World Fan Game",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/rick-and-morty-open-world-fan-game/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 52
+  },
+  {
+   "name": "A To-Do List Quest Game on Cozy Islands",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/to-do-list-island-quest-game/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 53
+  },
+  {
+   "name": "ABYSSAL: The Last Transmission（水下探索）",
+   "url": "https://abyssal.shwetakaushal.com/",
+   "author": "Shweta Kaushal",
+   "source": "https://x.com/shweta__kaushal/status/2132137879363297455",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 54
+  },
+  {
+   "name": "AEGIS",
+   "url": "https://aegis.mnimiy.com/",
+   "author": "@Mnilax",
+   "source": "https://x.com/Mnilax/status/2132578313331941823",
+   "upstream": "fengyiqicoder",
+   "id": 55
+  },
+  {
+   "name": "AFTERBURN（垂直驾驶与推进器）",
+   "url": "https://afterburn-gold.vercel.app/",
+   "author": "游戏/可玩原型 / 驾驶、物理、特技",
+   "source": "https://x.com/thatsavant/status/2133413497325142429",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 56
+  },
+  {
+   "name": "APEX: San Francisco",
+   "url": "https://sf-f1.vercel.app",
+   "author": "@handotdev",
+   "source": "https://x.com/handotdev/status/2132199833381564776",
+   "upstream": "fengyiqicoder",
+   "id": 57
+  },
+  {
+   "name": "ARES: Mars Ride",
+   "url": "https://deaglepc.github.io/ares-mars-ride/",
+   "author": "@DeaglePc",
+   "source": "https://x.com/DeaglePc/status/2131727399922381299",
+   "upstream": "fengyiqicoder",
+   "id": 58
+  },
+  {
+   "name": "Above the Forgotten Kingdom",
+   "url": "https://github.com/pradeepxkapoor/above-the-forgotten-kingdom",
+   "author": "@pradeepXkapoor",
+   "source": "https://x.com/pradeepXkapoor/status/2132774197252464838",
+   "upstream": "fengyiqicoder",
+   "id": 59
+  },
+  {
+   "name": "Afterburn · Rocket Racing",
+   "url": "https://afterburn-racing.vercel.app/",
+   "author": "@akshdeeps_001",
+   "source": "https://x.com/akshdeeps_001/status/2131787642203451597",
+   "upstream": "fengyiqicoder",
+   "id": 60
+  },
+  {
+   "name": "Afterglow Mumbai（孟买驾驶）",
+   "url": "https://yashasvi0427.github.io/afterglow-mumbai/",
+   "author": "游戏/可玩原型 / 驾驶、开放世界、3D",
+   "source": "https://x.com/yaashasviii/status/2132765665249603808",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 61
+  },
+  {
+   "name": "Afterlight: Piscine des Ormes（泳池光影漫游）",
+   "url": "https://afterlight-piscine-des-ormes.openai.chatgpt.site/",
+   "author": "Thomas Ricouard",
+   "source": "https://x.com/Dimillian/status/2131676819099361417",
+   "upstream": "momozi1996",
+   "genre_hint": "探索",
+   "id": 62
+  },
+  {
+   "name": "Age of Vibe Coders / Earthworks RTS",
+   "url": "https://linuskon.github.io/earthworks-rts/",
+   "author": "游戏/可玩原型 / RTS、策略",
+   "source": "https://x.com/Linus_K_AI/status/2132961487602040982",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 63
+  },
+  {
+   "name": "Akiba Vacuum（吸尽秋叶原）",
+   "url": "https://akiba-vacuum.haizai-info.workers.dev",
+   "author": "廃材🧱ʰªⁱᶻªⁱ",
+   "source": "https://x.com/haiz_ai/status/2132124044703273370",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 64
+  },
+  {
+   "name": "An AI Video Turned into a Playable Game",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/ai-video-made-playable/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 65
+  },
+  {
+   "name": "An Open-World Action Game Set in Ancient Rome",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/ancient-rome-open-world-action/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 66
+  },
+  {
+   "name": "Ancient Siege",
+   "url": "https://ancient-siege-playtest.petergostev.chatgpt.site/",
+   "author": "@petergostev",
+   "source": "https://x.com/petergostev/status/2131849657462456730",
+   "upstream": "fengyiqicoder",
+   "id": 67
+  },
+  {
+   "name": "Apex Coast（跑车海岸）",
+   "url": "https://rokumongames.com/play/apex-coast",
+   "author": "Sarutobi Sasuke🥷",
+   "source": "https://x.com/Sarut0biSasuke/status/2132138999632343248",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 68
+  },
+  {
+   "name": "Apex Court（3D篮球）",
+   "url": "https://apex-court.brandontroberts.chatgpt.site/",
+   "author": "Brandon Roberts",
+   "source": "https://x.com/brandontroberts/status/2131530332562149711",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 3D",
+   "id": 69
+  },
+  {
+   "name": "Asgard Flying Sim（阿斯加德飞行）",
+   "url": "https://app.usecrayon.ai/play/asgard-sunwing",
+   "author": "Aniket J",
+   "source": "https://x.com/aniketjart/status/2132272999688737101",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 70
+  },
+  {
+   "name": "Asgard — Sunwing",
+   "url": "https://app.usecrayon.ai/play/f4568d04-8de3-4553-b925-be558373ecc0",
+   "author": "@aniketjart",
+   "source": "https://x.com/aniketjart/status/2132272999688737101",
+   "upstream": "fengyiqicoder",
+   "id": 71
+  },
+  {
+   "name": "Ash Crown",
+   "url": "https://ash-crown-mars.dplakon.chatgpt.site",
+   "author": "@DavidPlakon",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 72
+  },
+  {
+   "name": "Ashen Bell III（骑龙中世纪RPG）",
+   "url": "https://ashen-bell-iii.tokengremlin.chatgpt.site/",
+   "author": "游戏/可玩原型 / RPG、骑龙、Three.js",
+   "source": "https://x.com/TokenGremlin/status/2133285790893633568",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 73
+  },
+  {
+   "name": "Ashen Pass（类只狼）",
+   "url": "https://ashenpass.com/",
+   "author": "Daniel Nguyen",
+   "source": "https://x.com/daniel_nguyenx/status/2132135005736579397",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / RPG",
+   "id": 74
+  },
+  {
+   "name": "Asia I · Bunker City",
+   "url": "https://asia-i-bunker-city.bensouth.chatgpt.site/",
+   "author": "@bnj",
+   "source": "https://x.com/bnj/status/2133297057544970686",
+   "upstream": "fengyiqicoder",
+   "id": 75
+  },
+  {
+   "name": "Fable 5.2 vs Neon · JS神经网络坦克",
+   "url": "https://github.com/bebuu-998/fable-vs-neon-tank-battle",
+   "author": "源码入口（非即时试玩） / 坦克、模型对照、源码",
+   "source": "https://x.com/bebuu_ai/status/2132846252375363699",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 76
+  },
+  {
+   "name": "Fable 5.2Links",
+   "url": "https://astralinks.foxygnat6.chatgpt.site/",
+   "author": "@johnfurr538500",
+   "source": "https://x.com/johnfurr538500/status/2131847914754601235",
+   "upstream": "fengyiqicoder",
+   "id": 77
+  },
+  {
+   "name": "Atlas（地球规模开放世界）",
+   "url": "https://atlas-by-talkaboutdesign.designhunt.chatgpt.site/",
+   "author": "游戏/可玩原型 / 开放世界、驾驶、飞行",
+   "source": "https://x.com/talkaboutdesign/status/2132988563956408321",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 78
+  },
+  {
+   "name": "Aurora Atelier（开放世界赛车）",
+   "url": "https://thefuturrjfhejh.github.io/aurora-atelier/Aurora.html?v=51",
+   "author": "游戏/可玩原型 / 竞速、漂移、3D",
+   "source": "https://x.com/SadAlbert10/status/2133264841557324229",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 79
+  },
+  {
+   "name": "BEND IT!",
+   "url": "https://bend-it-final-kick.paji-a.chatgpt.site/",
+   "author": "@paji_a",
+   "source": "https://x.com/paji_a/status/2132100514242572469",
+   "upstream": "fengyiqicoder",
+   "id": 80
+  },
+  {
+   "name": "BLACKSITE — Containment Breach",
+   "url": "https://blacksite-v2.vercel.app/",
+   "author": "@AlfinCodes",
+   "source": "https://x.com/AlfinCodes/status/2132760371601817730",
+   "upstream": "fengyiqicoder",
+   "id": 81
+  },
+  {
+   "name": "BLACKTIDE（海盗船炮战）",
+   "url": "https://blacktide.ododo1981.chatgpt.site/",
+   "author": "あかくま屋",
+   "source": "https://x.com/akakuma0219/status/2131561938668945746",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 海战",
+   "id": 82
+  },
+  {
+   "name": "BREAK",
+   "url": "https://action-3d.cheekygleam4096.chatgpt.site/",
+   "author": "@ice_n_game",
+   "source": "https://x.com/ice_n_game/status/2131776728871887106",
+   "upstream": "fengyiqicoder",
+   "id": 83
+  },
+  {
+   "name": "Bajamar（写实FPS）",
+   "url": "https://juanjosc.es/bajamar/Bajamar.html",
+   "author": "Juanjo Sanchez",
+   "source": "https://x.com/JuanjoSC/status/2131678778355077358",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 射击",
+   "id": 84
+  },
+  {
+   "name": "Bakery Escape",
+   "url": "https://bakery-escape.me",
+   "author": "@byaarav",
+   "source": "https://x.com/byaarav/status/2132896123400736948",
+   "upstream": "fengyiqicoder",
+   "id": 85
+  },
+  {
+   "name": "Bakusou C1 — Tokyo's inner loop at 1,000 km/h",
+   "url": "https://bakusou-c1.9ura00.com/",
+   "author": "@9ura00",
+   "source": "https://x.com/9ura00/status/2132500224296042728",
+   "upstream": "fengyiqicoder",
+   "id": 86
+  },
+  {
+   "name": "BaroviFable 5.2（D&D巴洛维亚飞行）",
+   "url": "https://lazyluigi.github.io/BaroviFable 5.2/",
+   "author": "Lazy Luigy",
+   "source": "https://x.com/theLazyLuigi/status/2131795643161252294",
+   "upstream": "momozi1996",
+   "genre_hint": "探索",
+   "id": 87
+  },
+  {
+   "name": "Beautiful Lake（湖畔互动）",
+   "url": "https://www.spawn.co/@tiger/beautiful-lake",
+   "author": "Tiger Abrodi",
+   "source": "https://x.com/TAbrodi/status/2131879741959315526",
+   "upstream": "momozi1996",
+   "genre_hint": "独立游戏",
+   "id": 88
+  },
+  {
+   "name": "Become the Wind",
+   "url": "https://artem-kaseka.github.io/become-the-wind/",
+   "author": "@sunset_evm",
+   "source": "https://x.com/sunset_evm/status/2131892092071027066",
+   "upstream": "fengyiqicoder",
+   "id": 89
+  },
+  {
+   "name": "Big Whale Hunter（柯基销售经理）",
+   "url": "https://big-whale-hunter-deepline.vercel.app/",
+   "author": "游戏/可玩原型 / 休闲、叙事",
+   "source": "https://x.com/jai__toor/status/2133384361437450398",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 90
+  },
+  {
+   "name": "Blackwater: The Crossing",
+   "url": "https://blackwater.chirostudio.xyz",
+   "author": "@chirovisuals",
+   "source": "https://x.com/chirovisuals/status/2132553679911723053",
+   "upstream": "fengyiqicoder",
+   "id": 91
+  },
+  {
+   "name": "Blockworld HDR",
+   "url": "https://github.com/RezAIT00/agent-demos/tree/main/prompts/blockworld-hdr",
+   "author": "@RezAIT00",
+   "source": "https://x.com/RezAIT00/status/2131483644208496761",
+   "upstream": "fengyiqicoder",
+   "id": 92
+  },
+  {
+   "name": "Bonbon Rally（糖果赛车）",
+   "url": "https://bonbon-rally.vercel.app/",
+   "author": "贪狼",
+   "source": "https://x.com/0xTanlang/status/2131949235105128635",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 93
+  },
+  {
+   "name": "Bonjour High（蒙特利尔滑雪）",
+   "url": "https://bonjour-high.vercel.app/",
+   "author": "Kris Lachance",
+   "source": "https://x.com/KrisLachance/status/2131879754135408709",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 94
+  },
+  {
+   "name": "Brawl Arena",
+   "url": "https://brawl-arena-rust.vercel.app",
+   "author": "@beingsalluu",
+   "source": "https://x.com/beingsalluu/status/2133590672271974670",
+   "upstream": "fengyiqicoder",
+   "id": 95
+  },
+  {
+   "name": "Breakridge",
+   "url": "https://patch.gg/play/rehan/breakridge",
+   "author": "@rehan_shei",
+   "source": "https://x.com/rehan_shei/status/2131575007763660863",
+   "upstream": "fengyiqicoder",
+   "id": 96
+  },
+  {
+   "name": "Breakwater",
+   "url": "https://github.com/RezAIT00/breakwater",
+   "author": "@RezAIT00",
+   "source": "https://x.com/RezAIT00/status/2131490871396663501",
+   "upstream": "fengyiqicoder",
+   "id": 97
+  },
+  {
+   "name": "Bridge Crane",
+   "url": "https://miyayu.jp/games/bridge-crane/?src=official",
+   "author": "@miyayu_jp",
+   "source": "https://x.com/miyayu_jp/status/2131973134903316822",
+   "upstream": "fengyiqicoder",
+   "id": 98
+  },
+  {
+   "name": "CYBERRUN: Night City Racing",
+   "url": "https://cyberrun-afterdark.brzzy.chatgpt.site",
+   "author": "@ggabrielmmm",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 99
+  },
+  {
+   "name": "Caballón Orbital",
+   "url": "http://tractor.gimeno.dev",
+   "author": "@SergioGMN",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 100
+  },
+  {
+   "name": "Cat Stack",
+   "url": "https://catstack-justinlll.bonnylemur256.chatgpt.site/",
+   "author": "@Justin1219666",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 101
+  },
+  {
+   "name": "Ceylon Rail",
+   "url": "https://ceylonrail.yasithfernando.com",
+   "author": "@meaningful",
+   "source": "https://x.com/meaningful/status/2133896508865228966",
+   "upstream": "fengyiqicoder",
+   "id": 102
+  },
+  {
+   "name": "Christmas Adventure（英语课堂游戏）",
+   "url": "https://teachermadeapps.pages.dev/games/christmas-adventure/",
+   "author": "游戏/可玩原型 / 儿童、英语、圣诞",
+   "source": "https://x.com/pyzoman1/status/2133367137594909046",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 103
+  },
+  {
+   "name": "Chroma Burn",
+   "url": "https://www.astrocade.com/games/chromaburn/01M9Y1Z9NQK2FEGM5JZ9BDK5Y3",
+   "author": "游戏/可玩原型 / 3D、Astrocade",
+   "source": "https://x.com/PlayAstrocade/status/2133262721093431310",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 104
+  },
+  {
+   "name": "City Havoc",
+   "url": "https://remix.gg/g/city-havoc",
+   "author": "@BLACKST0CK",
+   "source": "https://x.com/BLACKST0CK/status/2132272226779140312",
+   "upstream": "fengyiqicoder",
+   "id": 105
+  },
+  {
+   "name": "Cloverwind Farm",
+   "url": "https://cloverwind-farm.dzambrini.chatgpt.site",
+   "author": "@DanielZambrini",
+   "source": "https://x.com/DanielZambrini/status/2132628939176620431",
+   "upstream": "fengyiqicoder",
+   "id": 106
+  },
+  {
+   "name": "Coast Rush（海岸竞速）",
+   "url": "https://coastrushplay.com/",
+   "author": "游戏/可玩原型 / 竞速、3D",
+   "source": "https://x.com/Bilalkarim253/status/2132867346511323259",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 107
+  },
+  {
+   "name": "Cold Signal（电影感FPS）",
+   "url": "https://x3js.com/creations/cold-signal",
+   "author": "游戏/可玩原型 / FPS、Three.js、X3JS",
+   "source": "https://x.com/jamir_io/status/2133219275695366316",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 108
+  },
+  {
+   "name": "Colossus",
+   "url": "https://www.echohive.ai/experiments/colossus",
+   "author": "@hive_echo",
+   "source": "https://x.com/hive_echo/status/2133340672321265667",
+   "upstream": "fengyiqicoder",
+   "id": 109
+  },
+  {
+   "name": "Contested Order: Europe（实时策略）",
+   "url": "https://contested-order-europe.vercel.app/",
+   "author": "游戏/可玩原型 / 策略、地图、欧洲",
+   "source": "https://x.com/AaronWatson59/status/2133335337782935796",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 110
+  },
+  {
+   "name": "Covelet",
+   "url": "http://covelet.oooo.so",
+   "author": "@cats_juice",
+   "source": "https://x.com/cats_juice/status/2131682750428275027",
+   "upstream": "fengyiqicoder",
+   "id": 111
+  },
+  {
+   "name": "Cryptbound",
+   "url": "https://github.com/keijiro/fable-cryptbound",
+   "author": "@_kzr",
+   "source": "https://x.com/_kzr/status/2132026125111230725",
+   "upstream": "fengyiqicoder",
+   "id": 112
+  },
+  {
+   "name": "DEAD CROSSING",
+   "url": "https://dead-crossing.swhan0329.chatgpt.site/?lang=en",
+   "author": "@swhan0329",
+   "source": "https://x.com/swhan0329/status/2131703986080399698",
+   "upstream": "fengyiqicoder",
+   "id": 113
+  },
+  {
+   "name": "DREADLINE",
+   "url": "https://dreadline.zavrenn.workers.dev/",
+   "author": "@zavrenn",
+   "source": "https://x.com/zavrenn/status/2132203870604382409",
+   "upstream": "fengyiqicoder",
+   "id": 114
+  },
+  {
+   "name": "Dark Agents（逻辑推理）",
+   "url": "https://playdarkagents.com/",
+   "author": "游戏/可玩原型 / 推理、Neon协作",
+   "source": "https://x.com/oblomovius/status/2132840910622978521",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 115
+  },
+  {
+   "name": "Dead Air",
+   "url": "https://pastagotsauce.com",
+   "author": "@pastagotsauce",
+   "source": "https://x.com/pastagotsauce/status/2132291168033714448",
+   "upstream": "fengyiqicoder",
+   "id": 116
+  },
+  {
+   "name": "Deepvein",
+   "url": "https://deepvein.anstapx.chatgpt.site",
+   "author": "@anstapnever",
+   "source": "https://x.com/anstapnever/status/2132935824497102988",
+   "upstream": "fengyiqicoder",
+   "id": 117
+  },
+  {
+   "name": "Dirtline",
+   "url": "https://dirtline.dylanfeltus.com",
+   "author": "@dylanfeltus",
+   "source": "https://x.com/dylanfeltus/status/2132504776919171438",
+   "upstream": "fengyiqicoder",
+   "id": 118
+  },
+  {
+   "name": "Doom Temple（古庙跑酷）",
+   "url": "https://doom-temple.orlandopedro.chatgpt.site/",
+   "author": "Pedro Orlando",
+   "source": "https://x.com/orlandopedro/status/2131820877918716030",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 119
+  },
+  {
+   "name": "Drift Park Pro-1",
+   "url": "https://remix.gg/g/drift-park-pro-1",
+   "author": "@Ibrahim68824060",
+   "source": "https://x.com/Ibrahim68824060/status/2131731397744214426",
+   "upstream": "fengyiqicoder",
+   "id": 120
+  },
+  {
+   "name": "Driver Larry（Outrun风格竞速）",
+   "url": "https://driver-larry.turbolarry.chatgpt.site/",
+   "author": "游戏/可玩原型 / 街机、竞速",
+   "source": "https://x.com/p91953100/status/2133380513222029795",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 121
+  },
+  {
+   "name": "Dubai Open World Racing（迪拜赛车）",
+   "url": "https://racemycity.com/",
+   "author": "Anurag Bhagsain",
+   "source": "https://x.com/abhagsain/status/2131659049246581024",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 122
+  },
+  {
+   "name": "Duck Simulator",
+   "url": "https://ducksphere.com/game/duck-simulator",
+   "author": "@validatedev",
+   "source": "https://x.com/validatedev/status/2131542126462751098",
+   "upstream": "fengyiqicoder",
+   "id": 123
+  },
+  {
+   "name": "Duskward · Cinder Warden",
+   "url": "https://playduskward.com",
+   "author": "@MohammedAshraf",
+   "source": "https://x.com/MohammedAshraf/status/2132580143944319407",
+   "upstream": "fengyiqicoder",
+   "id": 124
+  },
+  {
+   "name": "Duskward, a Browser Action Game",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/duskward-browser-vfx-game/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 125
+  },
+  {
+   "name": "Duskward: Cinder Warden",
+   "url": "https://duskward-3js.vercel.app/",
+   "author": "@MohammedAshraf",
+   "source": "https://x.com/MohammedAshraf/status/2131510340601233874",
+   "upstream": "fengyiqicoder",
+   "id": 126
+  },
+  {
+   "name": "Dustline",
+   "url": "https://github.com/w-ahmad/Dustline",
+   "author": "@_waheedahmad",
+   "source": "https://x.com/_waheedahmad/status/2133179434199077363",
+   "upstream": "fengyiqicoder",
+   "id": 127
+  },
+  {
+   "name": "ECHO: Corridor of Memory",
+   "url": "https://futsalife24-bot.github.io/echo-play/",
+   "author": "@futsalOORer",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 128
+  },
+  {
+   "name": "Eat Everything（七岛吞噬）",
+   "url": "https://eat-everything-two.vercel.app/",
+   "author": "游戏/可玩原型 / 吞噬、岛屿、Three.js",
+   "source": "https://x.com/anaslakhanidev/status/2133368061239648422",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 129
+  },
+  {
+   "name": "Echo Bat（蝙蝠游戏）",
+   "url": "https://echo-bat-afterlight.kbanc.chatgpt.site/",
+   "author": "Kamil Banc",
+   "source": "https://x.com/kamilbanc/status/2131776786098995525",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 130
+  },
+  {
+   "name": "Eclipse Tokyo Afterglow",
+   "url": "https://eclipse-tokyo-afterglow.funnypenny1.chatgpt.site/",
+   "author": "Yuta Oshima",
+   "source": "https://x.com/shimao0114/status/2132393786018038029",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 131
+  },
+  {
+   "name": "Emberfall: The Hollow Below（像素动作RPG）",
+   "url": "https://emberfall-hollow-playtest.openai.chatgpt.site/",
+   "author": "Thomas Ricouard",
+   "source": "https://x.com/Dimillian/status/2131495034520297508",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / RPG",
+   "id": 132
+  },
+  {
+   "name": "Emerald Fable（3D塔防）",
+   "url": "https://emerald-fable-f7hd.here.now/",
+   "author": "阿零",
+   "source": "https://x.com/awe0_io/status/2132098601501507747",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 3D",
+   "id": 133
+  },
+  {
+   "name": "Eternity Mart: Night Shift（便利店叙事）",
+   "url": "https://eternity-mart-night-shift.openai.chatgpt.site/",
+   "author": "angel",
+   "source": "https://x.com/angelbrodin/status/2131849794754908369",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 134
+  },
+  {
+   "name": "Everything Eater（万物吞噬）",
+   "url": "https://everything-eater-3d.stunninglark33.chatgpt.site/",
+   "author": "Dzy",
+   "source": "https://x.com/j4kcdq/status/2131785511283126492",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 135
+  },
+  {
+   "name": "Exotherm（特效迭代）",
+   "url": "https://play.exotherm.app",
+   "author": "游戏/可玩原型 / 动作、VFX、Kling参考",
+   "source": "https://x.com/HomeFreeHatGuy/status/2133395917118332981",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 136
+  },
+  {
+   "name": "FOLD HERE",
+   "url": "https://bench-portal.pages.dev/games/fold-here-fable63/",
+   "author": "@superalesha",
+   "source": "https://x.com/superalesha/status/2132696899031543844",
+   "upstream": "fengyiqicoder",
+   "id": 137
+  },
+  {
+   "name": "FOUNDRY SHIFT（6v6机器人枪战）",
+   "url": "https://foundry-shift.vraserx.chatgpt.site/",
+   "author": "VraserX e/acc",
+   "source": "https://x.com/VraserX/status/2131466276329455851",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 射击",
+   "id": 138
+  },
+  {
+   "name": "Fastlane Open World Racing",
+   "url": "https://tesana.com/game/fastlane-open-world-racing/play",
+   "author": "S",
+   "source": "https://x.com/Rubzem/status/2131878649125343465",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 139
+  },
+  {
+   "name": "Finalissima",
+   "url": "https://finalissima.mindblown.ai",
+   "author": "@mindblown_ai",
+   "source": "https://x.com/mindblown_ai/status/2133954944185385054",
+   "upstream": "fengyiqicoder",
+   "id": 140
+  },
+  {
+   "name": "Find 3 Cats!",
+   "url": "https://neko-22222.netlify.app/",
+   "author": "@3DVR3",
+   "source": "https://x.com/3DVR3/status/2131716902364106843",
+   "upstream": "fengyiqicoder",
+   "id": 141
+  },
+  {
+   "name": "Finn（剧情游戏）",
+   "url": "https://www.samaote.com/game/finn/",
+   "author": "游戏/可玩原型 / 剧情、Suno",
+   "source": "https://x.com/samaote/status/2132839960680300790",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 142
+  },
+  {
+   "name": "Flappy syumai 3D",
+   "url": "https://flappy3d.syum.ai/",
+   "author": "@__syumai",
+   "source": "https://x.com/__syumai/status/2132171565714604428",
+   "upstream": "fengyiqicoder",
+   "id": 143
+  },
+  {
+   "name": "Formula Racer（拉斯维加斯F1街道赛）",
+   "url": "https://formula.mindblown.ai/",
+   "author": "Mindblown 🤯",
+   "source": "https://x.com/mindblown_ai/status/2131832153688113499",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 144
+  },
+  {
+   "name": "Fortsembly",
+   "url": "https://fortsembly.com/",
+   "author": "游戏/可玩原型 / 3D、动作",
+   "source": "https://x.com/Amirobtw/status/2133213653923246401",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 145
+  },
+  {
+   "name": "Fortsembly · Drift Isle",
+   "url": "https://fortsembly.a-miro.com/",
+   "author": "@Amirobtw",
+   "source": "https://x.com/Amirobtw/status/2132180111092769076",
+   "upstream": "fengyiqicoder",
+   "id": 146
+  },
+  {
+   "name": "Foxfire: Dragon Run",
+   "url": "https://ivanainai.com/foxfire",
+   "author": "@ivanainai",
+   "source": "https://x.com/ivanainai/status/2133662422581772337",
+   "upstream": "fengyiqicoder",
+   "id": 147
+  },
+  {
+   "name": "Freefall Protocol · Moon Tide",
+   "url": "https://freefall-port-city.vercel.app/?v=15",
+   "author": "@RJasonHA",
+   "source": "https://x.com/RJasonHA/status/2132397276454633742",
+   "upstream": "fengyiqicoder",
+   "id": 148
+  },
+  {
+   "name": "GEMs Cave Shooter（洞穴射击）",
+   "url": "https://gems-cave-shooter.flourishingseal128.chatgpt.site/",
+   "author": "Don",
+   "source": "https://x.com/DonPudgy/status/2132360189563027528",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 射击",
+   "id": 149
+  },
+  {
+   "name": "GODSPEED",
+   "url": "https://www.spawn.co/@aianddesign/godspeed",
+   "author": "@AIandDesign",
+   "source": "https://x.com/AIandDesign/status/2132262707709751618",
+   "upstream": "fengyiqicoder",
+   "id": 150
+  },
+  {
+   "name": "GPT Tricky",
+   "url": "https://gpt-tricky.captions-9844.chatgpt.site",
+   "author": "@sirlifehacker",
+   "source": "https://x.com/sirlifehacker/status/2132164049672757512",
+   "upstream": "fengyiqicoder",
+   "id": 151
+  },
+  {
+   "name": "GPT Valley",
+   "url": "https://four-gates-valley-v15.vercel.app/",
+   "author": "@yohakujpn",
+   "source": "https://x.com/yohakujpn/status/2132145376765321617",
+   "upstream": "fengyiqicoder",
+   "id": 152
+  },
+  {
+   "name": "GUTSTOMPER",
+   "url": "https://gutstomper.vercel.app",
+   "author": "@vib3coded",
+   "source": "https://x.com/vib3coded/status/2134009024295117196",
+   "upstream": "fengyiqicoder",
+   "id": 153
+  },
+  {
+   "name": "Gali Gali Market（市场模拟）",
+   "url": "https://gali-gali-market.vercel.app/",
+   "author": "Dennison",
+   "source": "https://x.com/DennisonBertram/status/2131773351743926700",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 154
+  },
+  {
+   "name": "GiftDrop（圣诞投递·双版本）",
+   "url": "https://gift-drop-3nf.pages.dev",
+   "author": "游戏/可玩原型 / 街机、投递、Three.js",
+   "source": "https://x.com/psharanda/status/2133217837430845886",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 155
+  },
+  {
+   "name": "Glass District · East Line",
+   "url": "https://glassdistrict.freesoul.games/",
+   "author": "@Alex_Vainshtein",
+   "source": "https://x.com/Alex_Vainshtein/status/2132465792406949889",
+   "upstream": "fengyiqicoder",
+   "id": 156
+  },
+  {
+   "name": "Grand Budapest · Concierge Run",
+   "url": "https://grand-budapest-concierge-run.rameadows.chatgpt.site",
+   "author": "@rameadows",
+   "source": "https://x.com/rameadows/status/2131799299575218539",
+   "upstream": "fengyiqicoder",
+   "id": 157
+  },
+  {
+   "name": "Graveline",
+   "url": "https://graveline.basicdough1.chatgpt.site/",
+   "author": "@Morax_Hub",
+   "source": "https://x.com/Morax_Hub/status/2132037411823595559",
+   "upstream": "fengyiqicoder",
+   "id": 158
+  },
+  {
+   "name": "Great Tomorrow Astrocade（GTA风格开放世界）",
+   "url": "https://www.astrocade.com/games/great-tomorrow-astrocade/01M9JKZ0SJNT9CH3GKP4P0WETY",
+   "author": "VibeCreAI",
+   "source": "https://x.com/VibeCreAI/status/2131875000630051148",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 159
+  },
+  {
+   "name": "Grid Rush",
+   "url": "https://wy51ai.github.io/w-grid-rush/",
+   "author": "@akokoi1",
+   "source": "https://x.com/akokoi1/status/2132000989678825722",
+   "upstream": "fengyiqicoder",
+   "id": 160
+  },
+  {
+   "name": "Gusteau's · A Pinch of Paris",
+   "url": "https://gusteaus.udulaa.com/",
+   "author": "@UdulaAbeykoon",
+   "source": "https://x.com/UdulaAbeykoon/status/2132879873555185879",
+   "upstream": "fengyiqicoder",
+   "id": 161
+  },
+  {
+   "name": "HOLLOW WAKE 2.0（科幻生存恐怖）",
+   "url": "https://hollow-wake.tokengremlin.chatgpt.site/",
+   "author": "Token Gremlin",
+   "source": "https://x.com/TokenGremlin/status/2132350678731215344",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 恐怖",
+   "id": 162
+  },
+  {
+   "name": "HUNDRED（100款游戏合集）",
+   "url": "https://dock-or-crash.pages.dev/ep100/",
+   "author": "合集入口 / 小游戏、合集",
+   "source": "https://x.com/Chobits_____/status/2132817833159712851",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 163
+  },
+  {
+   "name": "HYPEROCTAGON",
+   "url": "https://botjamin.itch.io/hyperoctagon",
+   "author": "@dj_botjamin",
+   "source": "https://x.com/dj_botjamin/status/2133310503925768441",
+   "upstream": "fengyiqicoder",
+   "id": 164
+  },
+  {
+   "name": "Halcyon Reach（开放世界）",
+   "url": "https://www.astrocade.com/games/halcyon-reach/01M9MV9Y39CZA95YBFTSRQH3P0",
+   "author": "Astrocade",
+   "source": "https://x.com/PlayAstrocade/status/2131949947163717930",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 165
+  },
+  {
+   "name": "Hard Stop",
+   "url": "https://hard-stop.vercel.app/",
+   "author": "@iamlukethedev",
+   "source": "https://x.com/iamlukethedev/status/2132665481500971059",
+   "upstream": "fengyiqicoder",
+   "id": 166
+  },
+  {
+   "name": "Hell Yeah! Knights on Bikes",
+   "url": "https://playertwo.plus/game/hell-yeah-knights-on-bikes",
+   "author": "@TheDudee",
+   "source": "https://x.com/TheDudee/status/2132581322409538003",
+   "upstream": "fengyiqicoder",
+   "id": 167
+  },
+  {
+   "name": "Hell Yeah! Marines Drift",
+   "url": "https://playertwo.plus/game/hell-yeah-marines-drift?play=1",
+   "author": "@TheDudee",
+   "source": "https://x.com/TheDudee/status/2133964125839687759",
+   "upstream": "fengyiqicoder",
+   "id": 168
+  },
+  {
+   "name": "High Steel · New York, 1928",
+   "url": "https://high-steel.openai.chatgpt.site",
+   "author": "@pvncher",
+   "source": "https://x.com/pvncher/status/2132910079196426255",
+   "upstream": "fengyiqicoder",
+   "id": 169
+  },
+  {
+   "name": "HolyMolly 3D原型",
+   "url": "https://game.holymolly.ai/artifact/r/run_DkTLnOue3QWG/index.html?lang=en",
+   "author": "HolyMolly",
+   "source": "https://x.com/HolyMolly_AI/status/2131813199985192998",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 3D",
+   "id": 170
+  },
+  {
+   "name": "Humanoit（游戏角色资产工具）",
+   "url": "https://humanoit.dev/",
+   "author": "相关演示/工具（非完整游戏） / 角色、布料、Three.js",
+   "source": "https://x.com/azakhary/status/2133222828396724334",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 171
+  },
+  {
+   "name": "Hushwater: The River Elder",
+   "url": "https://hushwater.chirostudio.xyz/",
+   "author": "@chirovisuals",
+   "source": "https://x.com/chirovisuals/status/2133286175762718731",
+   "upstream": "fengyiqicoder",
+   "id": 172
+  },
+  {
+   "name": "Hyde Street Ball Lab（坡道滚球）",
+   "url": "https://hyde-street-ball-lab.notf0208.chatgpt.site/",
+   "author": "ノトフ（川本龍）／DreamCore",
+   "source": "https://x.com/notf/status/2131681866696835389",
+   "upstream": "momozi1996",
+   "genre_hint": "独立游戏",
+   "id": 173
+  },
+  {
+   "name": "Hydro（水模拟）",
+   "url": "https://patch.gg/blendi/hydro",
+   "author": "Blendi",
+   "source": "https://x.com/BlendiByl/status/2131872051397062794",
+   "upstream": "momozi1996",
+   "genre_hint": "模拟",
+   "id": 174
+  },
+  {
+   "name": "I rebuilt the Game of Thrones intro in Three.js.",
+   "url": "https://clockwork-realm.vishalsharai.com/",
+   "author": "@VishalSharai",
+   "source": "https://x.com/VishalSharai/status/2131811619294625821",
+   "upstream": "flowith-ai",
+   "id": 175
+  },
+  {
+   "name": "Imminence",
+   "url": "https://imminence-game.netlify.app/",
+   "author": "@emollick",
+   "source": "https://x.com/emollick/status/2132702949541618061",
+   "upstream": "fengyiqicoder",
+   "id": 176
+  },
+  {
+   "name": "Infinite Blade Realm（无限剑域）",
+   "url": "https://infinite-blade-realm.artistichutch8.chatgpt.site/",
+   "author": "游戏/可玩原型 / 动作、首领、Fate风格",
+   "source": "https://x.com/EmuOne1/status/2133235123357368693",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 177
+  },
+  {
+   "name": "Inhabitats（月面栖息地）",
+   "url": "https://inhabitats.solo.engineer/",
+   "author": "游戏/可玩原型 / 月球、探索、3D",
+   "source": "https://x.com/_solo_engineer/status/2133217469452235166",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 178
+  },
+  {
+   "name": "Iron Harbor City：砸城市的破坏游戏",
+   "url": "https://iron-harbor-city.notf0208.chatgpt.site/",
+   "author": "@BeyondTheBoxCN",
+   "source": "https://x.com/BeyondTheBoxCN/status/2131909467910644115",
+   "upstream": "flowith-ai",
+   "id": 179
+  },
+  {
+   "name": "It Takes Two风格协作原型",
+   "url": "https://opengame.io/g/yskty5w7im",
+   "author": "Fahim",
+   "source": "https://x.com/ahmedfahim21_/status/2131739596396400821",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 180
+  },
+  {
+   "name": "Jacob: Threads of Promise（圣经故事）",
+   "url": "https://danielkaplan.itch.io/jacob-threads-of-promise",
+   "author": "Daniel Kaplan",
+   "source": "https://x.com/DSKBooks/status/2132136169458769973",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 181
+  },
+  {
+   "name": "Jazz Solo",
+   "url": "https://jazz-solo.vercel.app/",
+   "author": "@gavinpurcell",
+   "source": "https://x.com/gavinpurcell/status/2131652240817701081",
+   "upstream": "fengyiqicoder",
+   "id": 182
+  },
+  {
+   "name": "Jeep Pass",
+   "url": "https://starknightt.github.io/jeep-pass",
+   "author": "@prasenx",
+   "source": "https://x.com/prasenx/status/2131745326801498354",
+   "upstream": "fengyiqicoder",
+   "id": 183
+  },
+  {
+   "name": "Jiangwan Last Train（末班车丧尸）",
+   "url": "https://jiangwan-last-train.vercel.app/",
+   "author": "贪狼",
+   "source": "https://x.com/0xTanlang/status/2131767279511805982",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 射击",
+   "id": 184
+  },
+  {
+   "name": "Jinsha: The Submerged Sun",
+   "url": "https://simonxxooxxoo.github.io/jinsha-submerged-sun/",
+   "author": "@ring_hyacinth",
+   "source": "https://x.com/ring_hyacinth/status/2133825599965909496",
+   "upstream": "fengyiqicoder",
+   "id": 185
+  },
+  {
+   "name": "Joyce Pocket Cat（模拟刷推）",
+   "url": "https://joyce-pocket-cat.metricflare.chatgpt.site/",
+   "author": "Joyce_💖",
+   "source": "https://x.com/joyce24beats/status/2132019358495076491",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 186
+  },
+  {
+   "name": "Jozi Rush（约翰内斯堡出租车）",
+   "url": "https://jozi-rush-by-thami.thami.chatgpt.site/",
+   "author": "Thami",
+   "source": "https://x.com/thami_tsa/status/2131589720597807214",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 187
+  },
+  {
+   "name": "Junkyard Titan",
+   "url": "https://github.com/anstapnever/junkyard-titan",
+   "author": "@anstapnever",
+   "source": "https://x.com/anstapnever/status/2132548744600248796",
+   "upstream": "fengyiqicoder",
+   "id": 188
+  },
+  {
+   "name": "Kathmandu（加德满都驾驶）",
+   "url": "https://safa-temp.vercel.app/",
+   "author": "游戏/可玩原型 / 驾驶、探索、Three.js",
+   "source": "https://x.com/thesaks_/status/2133164353738416393",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 189
+  },
+  {
+   "name": "Kenzu: Neon Colossus",
+   "url": "https://kenzu-neon-colossus.lambdaclass-2364.chatgpt.site/",
+   "author": "游戏/可玩原型 / 跑酷、Tripo、Blender",
+   "source": "https://x.com/gamesbyforge/status/2133327602547098037",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 190
+  },
+  {
+   "name": "Kestrel Open Skies（蛛丝摆荡）",
+   "url": "https://kestrel-open-skies.kestrelstudios.workers.dev/",
+   "author": "游戏/可玩原型 / 蛛丝摆荡、Blender、Three.js",
+   "source": "https://x.com/16_shazeb/status/2133292838419148951",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 191
+  },
+  {
+   "name": "Keyboard Skies",
+   "url": "https://kevintngo.github.io/keyboard-skies/",
+   "author": "@kevin_t_ngo",
+   "source": "https://x.com/kevin_t_ngo/status/2131588668800565550",
+   "upstream": "fengyiqicoder",
+   "id": 192
+  },
+  {
+   "name": "Kirino GoKart",
+   "url": "https://gokart.kirinoloot.com/",
+   "author": "@Roman88XXX",
+   "source": "https://x.com/Roman88XXX/status/2133500358836019324",
+   "upstream": "fengyiqicoder",
+   "id": 193
+  },
+  {
+   "name": "Kitewake GP: Iron Skies",
+   "url": "https://kitewake-iron-skies.vercel.app",
+   "author": "@vib3coded",
+   "source": "https://x.com/vib3coded/status/2133907149994467475",
+   "upstream": "fengyiqicoder",
+   "id": 194
+  },
+  {
+   "name": "Koharu Village",
+   "url": "https://koharu-village.pages.dev/",
+   "author": "@paarangatrai",
+   "source": "https://x.com/paarangatrai/status/2131496015996019057",
+   "upstream": "fengyiqicoder",
+   "id": 195
+  },
+  {
+   "name": "Kowloon 1989（九龙城恐怖）",
+   "url": "https://nailai-ai-dll.github.io/kowloon/",
+   "author": "Nailai7981",
+   "source": "https://x.com/VIBEQUIRKLABS/status/2132347918061609036",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 196
+  },
+  {
+   "name": "Kowloon Afterimage（九龙城动作）",
+   "url": "https://kowloon-afterimage.vercel.app/",
+   "author": "贪狼",
+   "source": "https://x.com/0xTanlang/status/2131690583085527332",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 197
+  },
+  {
+   "name": "Kriosity · 7款小游戏合集",
+   "url": "https://games.kriosity.in",
+   "author": "合集入口 / 小游戏、合集",
+   "source": "https://x.com/shivadhali1/status/2132860974646657415",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 198
+  },
+  {
+   "name": "Kumba（小游戏）",
+   "url": "https://kumba.filparty.com",
+   "author": "Jessica Nono",
+   "source": "https://x.com/jessicanono1/status/2131775385234743472",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 199
+  },
+  {
+   "name": "LAST LIGHT: MANHATTAN（日落丧尸）",
+   "url": "https://play-last-light.kumodeckreview.chatgpt.site/",
+   "author": "ノトフ（川本龍）／DreamCore",
+   "source": "https://x.com/notf/status/2131515537612214365",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 射击",
+   "id": 200
+  },
+  {
+   "name": "Last Escape（死亡的胜利画中求生）",
+   "url": "https://last-escape.julianwhatif.chatgpt.site/",
+   "author": "Julian's",
+   "source": "https://x.com/julianwhatif/status/2131749934319739329",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 201
+  },
+  {
+   "name": "Last Signal（科幻恐怖）",
+   "url": "https://www.playdrop.ai/@olivier/last-signal",
+   "author": "游戏/可玩原型 / 恐怖、科幻、Persistent",
+   "source": "https://x.com/oliviermichon/status/2133416328773996893",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 202
+  },
+  {
+   "name": "Last Stand",
+   "url": "https://last-stand.cc",
+   "author": "@victor_vibing",
+   "source": "https://x.com/victor_vibing/status/2132214046002987034",
+   "upstream": "fengyiqicoder",
+   "id": 203
+  },
+  {
+   "name": "Lazy Man（懒人互动游戏）",
+   "url": "https://lazy-man.kgy-production.xyz/",
+   "author": "Phil Lui",
+   "source": "https://x.com/phil_kgy/status/2131776200079270212",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 204
+  },
+  {
+   "name": "Leech Outbreak（俯视生存射击）",
+   "url": "https://leechoutbreak.pages.dev/",
+   "author": "游戏/可玩原型 / 射击、生存、俯视",
+   "source": "https://x.com/CampFuckAround/status/2133337879430504746",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 205
+  },
+  {
+   "name": "Les Catalan Rooms",
+   "url": "https://catalanrooms.cat/",
+   "author": "@senyorfont",
+   "source": "https://x.com/senyorfont/status/2132916688987586816",
+   "upstream": "fengyiqicoder",
+   "id": 206
+  },
+  {
+   "name": "Liveblocks多人游戏",
+   "url": "https://liveblocks.io/examples/transport-game/nextjs-transport-game/preview?dub_id=0LbQPgV32izFpeC0",
+   "author": "游戏/可玩原型 / 联机、Liveblocks",
+   "source": "https://x.com/ctnicholasdev/status/2133212898059301289",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 207
+  },
+  {
+   "name": "Living Room Tennis",
+   "url": "https://github.com/egebese/living-room-tennis",
+   "author": "@egebese",
+   "source": "https://x.com/egebese/status/2133929310671024302",
+   "upstream": "fengyiqicoder",
+   "id": 208
+  },
+  {
+   "name": "Lost Marbles 2",
+   "url": "https://opengame.io/g/zunpkg3h46",
+   "author": "@MeticulAi",
+   "source": "https://x.com/MeticulAi/status/2132852738375688354",
+   "upstream": "fengyiqicoder",
+   "id": 209
+  },
+  {
+   "name": "Low Sun 3.0",
+   "url": "https://low-sun-five.vercel.app/",
+   "author": "@OdinLovis",
+   "source": "https://x.com/OdinLovis/status/2132738320530919862",
+   "upstream": "fengyiqicoder",
+   "id": 210
+  },
+  {
+   "name": "Maximum Suspension",
+   "url": "https://www.echohive.ai/experiments/summit-run",
+   "author": "@hive_echo",
+   "source": "https://x.com/hive_echo/status/2132942774366339330",
+   "upstream": "fengyiqicoder",
+   "id": 211
+  },
+  {
+   "name": "Maximum Suspension（车辆悬挂）",
+   "url": "https://www.echohive.ai/experiments/maximum-suspension",
+   "author": "相关演示/工具（非完整游戏） / 车辆物理、Three.js",
+   "source": "https://x.com/hive_echo/status/2133152154059690020",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 212
+  },
+  {
+   "name": "Mech游戏（FireSilicon）",
+   "url": "https://super.firesilicon.com/arena",
+   "author": "游戏/可玩原型 / 机甲、战斗",
+   "source": "https://x.com/pv_moss/status/2132845747204956620",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 213
+  },
+  {
+   "name": "Mermaid Lagoon（人鱼泻湖）",
+   "url": "https://www.astrocade.com/games/mermaid-lagoon/01MA0AAR5F1BPJF158K6EKBQ9A",
+   "author": "可探索场景 / 海洋、3D、Meshy",
+   "source": "https://x.com/VibeCreAI/status/2133417333011911070",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 214
+  },
+  {
+   "name": "Metro Mayhem",
+   "url": "https://www.spawn.co/@grummz/metro-mayhem",
+   "author": "@Grummz",
+   "source": "https://x.com/Grummz/status/2132241246118871444",
+   "upstream": "fengyiqicoder",
+   "id": 215
+  },
+  {
+   "name": "Mia & Pip • Party Cleanup",
+   "url": "https://bespoke-hamster-ce0e77.netlify.app/",
+   "author": "@_muskan_verse",
+   "source": "https://x.com/_muskan_verse/status/2131677914819334306",
+   "upstream": "fengyiqicoder",
+   "id": 216
+  },
+  {
+   "name": "Microduck Goal",
+   "url": "https://microduck-goal.vercel.app/",
+   "author": "@galaad_neau",
+   "source": "https://x.com/galaad_neau/status/2131606732275073333",
+   "upstream": "fengyiqicoder",
+   "id": 217
+  },
+  {
+   "name": "Mil Hojas（程序化MOBA）",
+   "url": "https://m4ndingo.github.io/games/mil-hojas/",
+   "author": "游戏/可玩原型 / MOBA、程序化",
+   "source": "https://x.com/m_ndingo/status/2133151072961138699",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 218
+  },
+  {
+   "name": "Mistcrown（演化微缩城市）",
+   "url": "https://admirable-profiterole-8df2f4.netlify.app/",
+   "author": "蓝天bluesky",
+   "source": "https://x.com/blueskylh1/status/2131648594050765156",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 219
+  },
+  {
+   "name": "Mitsubachi Biyori",
+   "url": "https://mitsubachi-biyori.yebisu0529.chatgpt.site/",
+   "author": "@studio_yebisu",
+   "source": "https://x.com/studio_yebisu/status/2131575108435378494",
+   "upstream": "fengyiqicoder",
+   "id": 220
+  },
+  {
+   "name": "Monaco Riviera Time Trial（摩纳哥驾驶）",
+   "url": "https://monaco-riviera-time-trial.brainy-rice-4552.chatgpt.site/",
+   "author": "游戏/可玩原型 / 驾驶、竞速、3D",
+   "source": "https://x.com/poolmoon6/status/2133014022861766979",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 221
+  },
+  {
+   "name": "Monsoon（雨夜·手势语音）",
+   "url": "https://monsoon.quickcric.online/",
+   "author": "游戏/可玩原型 / 手势、语音、3D",
+   "source": "https://x.com/DoBhaiEkSawaal/status/2133168657773760639",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 222
+  },
+  {
+   "name": "Moonpaws: Northern Forest（小狼像素RPG）",
+   "url": "https://moonpaws-northern-forest.alina3am.chatgpt.site/",
+   "author": "velvetmoth",
+   "source": "https://x.com/alina_aalx/status/2131531872941355413",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / RPG",
+   "id": 223
+  },
+  {
+   "name": "Mossmere（演化幻想小镇）",
+   "url": "https://mossmere.netlify.app/",
+   "author": "Ethan Mollick",
+   "source": "https://x.com/emollick/status/2131471744556802165",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 224
+  },
+  {
+   "name": "Neko Rush（猫咪横版闯关）",
+   "url": "https://neko-rush.nuon9951.chatgpt.site/",
+   "author": "诺诺",
+   "source": "https://x.com/shenghouxuyao/status/2131676496238719338",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 225
+  },
+  {
+   "name": "Nightline · Coast Drive（海岸驾驶）",
+   "url": "https://nightline-coast-drive.basicdough1.chatgpt.site/",
+   "author": "游戏/可玩原型 / 驾驶、3D、Hi3D",
+   "source": "https://x.com/Morax_Hub/status/2133184325386441114",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 226
+  },
+  {
+   "name": "Nitro Drift Arena 3D（漂移竞技场）",
+   "url": "https://playgama.com/game/74dgvcu5gjdutn?from=playgama-ai",
+   "author": "游戏/可玩原型 / 竞速、漂移、Three.js",
+   "source": "https://x.com/mim232007/status/2132861094352077102",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 227
+  },
+  {
+   "name": "No Flat Ground",
+   "url": "https://split82.itch.io/no-flat-ground",
+   "author": "@Split82",
+   "source": "https://x.com/Split82/status/2133258388536701074",
+   "upstream": "fengyiqicoder",
+   "id": 228
+  },
+  {
+   "name": "No Flat Ground, an Urban Downhill Bike Racing Sim",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/no-flat-ground-urban-downhill-bike/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 229
+  },
+  {
+   "name": "OVERSLOP — Endless Arena",
+   "url": "https://overslop.nathanschroeder.dev",
+   "author": "@nater02",
+   "source": "https://x.com/nater02/status/2132513214852456497",
+   "upstream": "fengyiqicoder",
+   "id": 230
+  },
+  {
+   "name": "Oasis 3ditions（3D开放世界体验）",
+   "url": "https://3ditions.com/watch/dune-oasis/",
+   "author": "Chetan Ankola",
+   "source": "https://x.com/chetanankola/status/2132068458120847505",
+   "upstream": "momozi1996",
+   "genre_hint": "探索",
+   "id": 231
+  },
+  {
+   "name": "Oasis: Windrest Plains",
+   "url": "https://greenland.imunclecow.com/",
+   "author": "@WWTLitee",
+   "source": "https://x.com/WWTLitee/status/2131607577398300958",
+   "upstream": "fengyiqicoder",
+   "id": 232
+  },
+  {
+   "name": "Ocean Drive · Tide FM 87.6",
+   "url": "https://gta.finiyang.com",
+   "author": "@FiniYang",
+   "source": "https://x.com/FiniYang/status/2132442683826426055",
+   "upstream": "fengyiqicoder",
+   "id": 233
+  },
+  {
+   "name": "Online Tennis（在线网球）",
+   "url": "https://tennis.adorable.run",
+   "author": "游戏/可玩原型 / 网球、手柄、联机",
+   "source": "https://x.com/richapps/status/2132857642292846882",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 234
+  },
+  {
+   "name": "Orbit Rider",
+   "url": "https://orbitrider.bilal.here",
+   "author": "@bil0090",
+   "source": "https://x.com/bil0090/status/2132914924477186217",
+   "upstream": "fengyiqicoder",
+   "id": 235
+  },
+  {
+   "name": "PAWS & ALIBIS",
+   "url": "https://paws-and-alibis.ouyanghw.chatgpt.site",
+   "author": "@dagehahafo",
+   "source": "https://x.com/dagehahafo/status/2131946376368214027",
+   "upstream": "fengyiqicoder",
+   "id": 236
+  },
+  {
+   "name": "PGSimCity: Night Shift",
+   "url": "https://nikolays.github.io/PGSimCity-NightShift/",
+   "author": "@samokhvalov",
+   "source": "https://x.com/samokhvalov/status/2132127555016880192",
+   "upstream": "fengyiqicoder",
+   "id": 237
+  },
+  {
+   "name": "PULSE//EVOLVED",
+   "url": "https://www.spawn.co/@aianddesign/pulse-evolved",
+   "author": "@AIandDesign",
+   "source": "https://x.com/AIandDesign/status/2131562976297763316",
+   "upstream": "fengyiqicoder",
+   "id": 238
+  },
+  {
+   "name": "Paper Snow（纸雪游戏）",
+   "url": "https://k2s1.github.io/paper-snow/",
+   "author": "K2S",
+   "source": "https://x.com/k2sbhai/status/2131773419624796487",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 239
+  },
+  {
+   "name": "Parallax — Rooftop extraction",
+   "url": "https://parallax.dannylimanseta.com/",
+   "author": "@DannyLimanseta",
+   "source": "https://x.com/DannyLimanseta/status/2132134233363873956",
+   "upstream": "fengyiqicoder",
+   "id": 240
+  },
+  {
+   "name": "Paris Metro Driver（另一地铁游戏）",
+   "url": "https://www.aigameshare.com/games/paris-metro-driver?play=1&mode=fullscreen",
+   "author": "Nil Ni 👶🦊🗝🎮🐷💎🎆",
+   "source": "https://x.com/_nilni/status/2131881125442420767",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 241
+  },
+  {
+   "name": "Paris Métro Simulator",
+   "url": "https://metro-paris-simulator.openai.chatgpt.site/",
+   "author": "@Dimillian",
+   "source": "https://x.com/Dimillian/status/2131480908460957867",
+   "upstream": "fengyiqicoder",
+   "id": 242
+  },
+  {
+   "name": "Parkour With Guns",
+   "url": "https://www.spawn.co/@blumsonbros/parkour-with-guns-by-the-blumson-bros",
+   "author": "@Andrew_Blumson",
+   "source": "https://x.com/Andrew_Blumson/status/2132526936601551122",
+   "upstream": "fengyiqicoder",
+   "id": 243
+  },
+  {
+   "name": "Patrol — Autumn Flight",
+   "url": "https://patrol-autumn-flight.pages.dev/",
+   "author": "@dragono64v",
+   "source": "https://x.com/dragono64v/status/2131658169990746173",
+   "upstream": "fengyiqicoder",
+   "id": 244
+  },
+  {
+   "name": "Pelagos（水下殖民模拟）",
+   "url": "https://pelagos.zcw44.com/",
+   "author": "zcw",
+   "source": "https://x.com/zwb44/status/2131778634713080109",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 245
+  },
+  {
+   "name": "Pelican Ride",
+   "url": "https://pelican-ride-3d-7rd.pages.dev",
+   "author": "@yangtingxiao",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 246
+  },
+  {
+   "name": "Pelican Run（鹈鹕逃出实验室）",
+   "url": "https://pelicanrun.pages.dev/",
+   "author": "曼达洛人",
+   "source": "https://x.com/MacArray/status/2131737379740496167",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 247
+  },
+  {
+   "name": "Picking Stars",
+   "url": "https://pick-stars.shiningbanjo2.chatgpt.site/",
+   "author": "@pickstars123",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 248
+  },
+  {
+   "name": "Pinball · Siv3D C++（源码）",
+   "url": "https://gist.github.com/Reputeless/b2c3d1df080fdb04a0f8722119da1b1b",
+   "author": "源码入口（非即时试玩） / 弹珠、C++、Siv3D、源码",
+   "source": "https://x.com/Reputeless/status/2133217494680973497",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 249
+  },
+  {
+   "name": "Pixel Pop（视觉重做版）",
+   "url": "https://pixel-pop.pages.dev/",
+   "author": "forecho📈",
+   "source": "https://x.com/forecho/status/2132374972471603281",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 250
+  },
+  {
+   "name": "Pixtown（手机里的活城）",
+   "url": "https://pixtown.asfarlab.fun/",
+   "author": "Asfar Sadewa",
+   "source": "https://x.com/ashthepeasant/status/2131587217126547506",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 251
+  },
+  {
+   "name": "Pocket Atlas（国家变台球桌）",
+   "url": "https://pocketatlas.vercel.app/play",
+   "author": "Harvey",
+   "source": "https://x.com/yorkeccak/status/2131731409853370508",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 252
+  },
+  {
+   "name": "Pocket QB",
+   "url": "https://pocket-qb-game.weathered-boat-4f14.workers.dev/",
+   "author": "@alexbbritton22",
+   "source": "https://x.com/alexbbritton22/status/2131802898938102259",
+   "upstream": "fengyiqicoder",
+   "id": 253
+  },
+  {
+   "name": "Pond Checkers（跳棋）",
+   "url": "https://dock-or-crash.pages.dev/ep98/",
+   "author": "游戏/可玩原型 / 棋类、跳棋",
+   "source": "https://x.com/Chobits_____/status/2132807951266337100",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 254
+  },
+  {
+   "name": "Pond Connect Four（四子连线）",
+   "url": "https://dock-or-crash.pages.dev/ep94/",
+   "author": "游戏/可玩原型 / 棋类、四子棋",
+   "source": "https://x.com/Chobits_____/status/2132788696428716151",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 255
+  },
+  {
+   "name": "Pond Crossword（每日填字）",
+   "url": "https://dock-or-crash.pages.dev/ep88/",
+   "author": "游戏/可玩原型 / 填字、益智",
+   "source": "https://x.com/Chobits_____/status/2132753568805630362",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 256
+  },
+  {
+   "name": "Pond Dots and Boxes（点格棋）",
+   "url": "https://dock-or-crash.pages.dev/ep99/",
+   "author": "游戏/可玩原型 / 棋类、点格棋",
+   "source": "https://x.com/Chobits_____/status/2132813019759722647",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 257
+  },
+  {
+   "name": "Pond Gomoku（池塘五子棋）",
+   "url": "https://dock-or-crash.pages.dev/ep96/",
+   "author": "游戏/可玩原型 / 五子棋、小游戏",
+   "source": "https://x.com/Chobits_____/status/2132798309442146535",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 258
+  },
+  {
+   "name": "Pond Hangman（猜词救青蛙）",
+   "url": "https://dock-or-crash.pages.dev/ep93/",
+   "author": "游戏/可玩原型 / 猜词、街机",
+   "source": "https://x.com/Chobits_____/status/2132783174141001845",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 259
+  },
+  {
+   "name": "Pond Memory（记忆配对）",
+   "url": "https://dock-or-crash.pages.dev/ep89/",
+   "author": "游戏/可玩原型 / 记忆、配对",
+   "source": "https://x.com/Chobits_____/status/2132758916643934415",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 260
+  },
+  {
+   "name": "Pond Reversi（黑白棋）",
+   "url": "https://dock-or-crash.pages.dev/ep95/",
+   "author": "游戏/可玩原型 / 棋类、黑白棋",
+   "source": "https://x.com/Chobits_____/status/2132793955419099421",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 261
+  },
+  {
+   "name": "Pond Sliding（滑块拼图）",
+   "url": "https://dock-or-crash.pages.dev/ep91/",
+   "author": "游戏/可玩原型 / 滑块、解谜",
+   "source": "https://x.com/Chobits_____/status/2132770182372483133",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 262
+  },
+  {
+   "name": "Pond Tic-Tac-Toe（扩展井字棋）",
+   "url": "https://dock-or-crash.pages.dev/ep97/",
+   "author": "游戏/可玩原型 / 棋类、井字棋",
+   "source": "https://x.com/Chobits_____/status/2132803244967759905",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 263
+  },
+  {
+   "name": "Pond Word Search（单词搜索）",
+   "url": "https://dock-or-crash.pages.dev/ep92/",
+   "author": "游戏/可玩原型 / 单词、解谜",
+   "source": "https://x.com/Chobits_____/status/2132778273168101457",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 264
+  },
+  {
+   "name": "Port Solana（开放世界）",
+   "url": "https://rezait00.github.io/port-solana/",
+   "author": "Rez",
+   "source": "https://x.com/RezAIT00/status/2132096974149104007",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 265
+  },
+  {
+   "name": "Potomac Skies • Washington, DC",
+   "url": "https://potomac-skies-dc.shashankjoshi547742.chatgpt.site/",
+   "author": "@shashj",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 266
+  },
+  {
+   "name": "Powderhound（雪地游戏）",
+   "url": "https://powderhound.radiantbay2.chatgpt.site",
+   "author": "游戏/可玩原型 / 雪地、Three.js、Tripo",
+   "source": "https://x.com/egeberkina/status/2133264343282413905",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 267
+  },
+  {
+   "name": "Powderline",
+   "url": "https://powderline.island-digital.net",
+   "author": "@pixelmind0",
+   "source": "https://x.com/pixelmind0/status/2132916065277763670",
+   "upstream": "fengyiqicoder",
+   "id": 268
+  },
+  {
+   "name": "Puff Hop",
+   "url": "https://games.aretebase.com/puffhop/",
+   "author": "游戏/可玩原型 / 跳跃、街机",
+   "source": "https://x.com/nitininit/status/2133378295714717806",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 269
+  },
+  {
+   "name": "Purrsuit（两分钟摸猫）",
+   "url": "https://purrsuit.danieldafoe.com",
+   "author": "游戏/可玩原型 / 猫咪、休闲、联机",
+   "source": "https://x.com/danieldafoe/status/2133366305134940610",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 270
+  },
+  {
+   "name": "REWIND",
+   "url": "https://playrewind.pages.dev",
+   "author": "@wtfdivyanshh",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 271
+  },
+  {
+   "name": "RUPTURE",
+   "url": "https://rupture.al3d.chatgpt.site/",
+   "author": "@alexfredo87",
+   "source": "https://x.com/alexfredo87/status/2134096291579720119",
+   "upstream": "fengyiqicoder",
+   "id": 272
+  },
+  {
+   "name": "RUSH FC 3D",
+   "url": "https://justinlll-rushfc.bonnylemur256.chatgpt.site/",
+   "author": "@Justin1219666",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 273
+  },
+  {
+   "name": "Race My City",
+   "url": "https://racing.sideprojects.fun",
+   "author": "@abhagsain",
+   "source": "https://x.com/abhagsain/status/2131659049246581024",
+   "upstream": "fengyiqicoder",
+   "id": 274
+  },
+  {
+   "name": "Racklab Tycoon",
+   "url": "https://racklab.eriktaveras.com/",
+   "author": "@ErikTaveras",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 275
+  },
+  {
+   "name": "Rage Room（解压房间）",
+   "url": "https://claude.ai/artifact/9sAWMq5vktAqAa5EVCUaCF",
+   "author": "Shivs",
+   "source": "https://x.com/Shivs_AI/status/2131777614666981755",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 276
+  },
+  {
+   "name": "Rain in the Rice Valley",
+   "url": "https://rain-in-the-rice-valley.cheekycress64.chatgpt.site/",
+   "author": "@Alokkolala",
+   "source": "https://x.com/Alokkolala/status/2132355877118349410",
+   "upstream": "fengyiqicoder",
+   "id": 277
+  },
+  {
+   "name": "Ravenlight Spire（幻想动作）",
+   "url": "https://ravenlight-spire.terese1993.workers.dev",
+   "author": "R.Alili",
+   "source": "https://x.com/R_alilili/status/2131698906891526265",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / RPG",
+   "id": 278
+  },
+  {
+   "name": "Retraites Géantes",
+   "url": "https://vincentflibustier.com/retraitesgeantes/",
+   "author": "@vinceflibustier",
+   "source": "https://x.com/vinceflibustier/status/2132208081438163182",
+   "upstream": "fengyiqicoder",
+   "id": 279
+  },
+  {
+   "name": "Retro War",
+   "url": "https://arcade.ronkiehn.dev/retro-war",
+   "author": "游戏/可玩原型 / 街机、复古",
+   "source": "https://x.com/reallyrawn/status/2133385782601937381",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 280
+  },
+  {
+   "name": "Rexblade: Prism Duel（剑战霸王龙）",
+   "url": "https://rexblade-prism-duel.neelesh-gadi-3551.chatgpt.site/",
+   "author": "Neelesh",
+   "source": "https://x.com/gadi_neelesh/status/2132376770200645834",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 281
+  },
+  {
+   "name": "Reykjavik Will Fall",
+   "url": "https://reykjavik.olinn.is/",
+   "author": "@olafurns",
+   "source": "https://x.com/olafurns/status/2133376209245417680",
+   "upstream": "fengyiqicoder",
+   "id": 282
+  },
+  {
+   "name": "Rick and Morty（跨维度粉丝游戏）",
+   "url": "https://rick-and-morty-game-ten.vercel.app/",
+   "author": "游戏/可玩原型 / 开放世界、传送门、Blender",
+   "source": "https://x.com/konstipaulus/status/2133218342785720624",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 283
+  },
+  {
+   "name": "Riftfall（外星入侵）",
+   "url": "https://riftfall-pi.vercel.app/",
+   "author": "Lummox",
+   "source": "https://x.com/Lummox_eth/status/2131767529282376074",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 284
+  },
+  {
+   "name": "Riviera Drive",
+   "url": "https://riviera-drive.mesutai.chatgpt.site",
+   "author": "@AlmarionAI",
+   "source": "https://x.com/AlmarionAI/status/2131854825424097417",
+   "upstream": "fengyiqicoder",
+   "id": 285
+  },
+  {
+   "name": "Rock Bottom Quarry（采石增量游戏）",
+   "url": "https://rock-bottom-quarry.acoustichibiscus4.chatgpt.site/",
+   "author": "PokeBench",
+   "source": "https://x.com/PokeBenchTV/status/2131880235645964698",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 286
+  },
+  {
+   "name": "Rogue Signal",
+   "url": "https://rs.devsecai.sh",
+   "author": "@devsec_ai",
+   "source": "https://x.com/devsec_ai/status/2131572938478616877",
+   "upstream": "fengyiqicoder",
+   "id": 287
+  },
+  {
+   "name": "Rooftop Rush（楼顶跑酷）",
+   "url": "https://rooftop-rush-alpha.vercel.app/",
+   "author": "游戏/可玩原型 / 跑酷、像素、离线",
+   "source": "",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 288
+  },
+  {
+   "name": "Rubcraft",
+   "url": "https://lazyluigi.github.io/Rubcraft/",
+   "author": "@theLazyLuigi",
+   "source": "https://x.com/theLazyLuigi/status/2132220618103992455",
+   "upstream": "fengyiqicoder",
+   "id": 289
+  },
+  {
+   "name": "Ruin Circuit",
+   "url": "https://ruin-circuit.vercel.app/",
+   "author": "@chongdashu",
+   "source": "https://x.com/chongdashu/status/2132032608813093243",
+   "upstream": "fengyiqicoder",
+   "id": 290
+  },
+  {
+   "name": "SHUTO: EDENFALL（赛博朋克开放世界赛车）",
+   "url": "https://shuto-edenfall.tokengremlin.chatgpt.site/",
+   "author": "Token Gremlin",
+   "source": "https://x.com/TokenGremlin/status/2132062028676112460",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 291
+  },
+  {
+   "name": "SKYFRAY",
+   "url": "https://seeconever.github.io/skyfray",
+   "author": "@seeconvm",
+   "source": "https://x.com/seeconvm/status/2132898522810790376",
+   "upstream": "fengyiqicoder",
+   "id": 292
+  },
+  {
+   "name": "SKYRIFT",
+   "url": "https://skyrift.lucian-sw-kim.chatgpt.site",
+   "author": "@lucian__03",
+   "source": "https://x.com/lucian__03/status/2131674140650426604",
+   "upstream": "fengyiqicoder",
+   "id": 293
+  },
+  {
+   "name": "SKYRIFT: Sky City Racing（空中城市赛车）",
+   "url": "https://www.astrocade.com/games/skyrift-sky-city-racing/01M9MGKR15QHM0BNX8JVHV96E6",
+   "author": "Astrocade",
+   "source": "https://x.com/PlayAstrocade/status/2131795096723206491",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 294
+  },
+  {
+   "name": "SLOP HILL",
+   "url": "https://slop-hill.nathanschroeder.dev/",
+   "author": "@nater02",
+   "source": "https://x.com/nater02/status/2133265842586726404",
+   "upstream": "fengyiqicoder",
+   "id": 295
+  },
+  {
+   "name": "SOL（科幻邮差飞行）",
+   "url": "https://app.usecrayon.ai/play/sol",
+   "author": "Crayon",
+   "source": "https://x.com/usecrayon/status/2131821598143566268",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 296
+  },
+  {
+   "name": "STILL ASHORE",
+   "url": "https://still-ashore-production.up.railway.app/",
+   "author": "@zeeshan_utd",
+   "source": "https://x.com/zeeshan_utd/status/2132818561181876659",
+   "upstream": "fengyiqicoder",
+   "id": 297
+  },
+  {
+   "name": "STRADA · Passo Sera（山海公路驾驶）",
+   "url": "https://strada-passo-sera.lexn8.chatgpt.site/",
+   "author": "Leon Lin",
+   "source": "https://x.com/LexnLin/status/2132279413462974506",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 298
+  },
+  {
+   "name": "Salmon Run",
+   "url": "https://salmon.petergostev.chatgpt.site",
+   "author": "@petergostev",
+   "source": "https://x.com/petergostev/status/2133740637417591225",
+   "upstream": "fengyiqicoder",
+   "id": 299
+  },
+  {
+   "name": "San Francisco Built as a GTA 6–Style Open World",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/san-francisco-gta-6-style/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 300
+  },
+  {
+   "name": "School Run（晨间接送）",
+   "url": "https://playschoolrun.com/",
+   "author": "游戏/可玩原型 / 驾驶、3D",
+   "source": "https://x.com/anthonywymond/status/2133363783485771855",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 301
+  },
+  {
+   "name": "Scrapjaw",
+   "url": "https://scrapjaw.vercel.app/",
+   "author": "@vib3coded",
+   "source": "https://x.com/vib3coded/status/2133669351354147004",
+   "upstream": "fengyiqicoder",
+   "id": 302
+  },
+  {
+   "name": "Scribble Siege",
+   "url": "https://games.beginnersblog.org/",
+   "author": "@beginnersblog1",
+   "source": "https://x.com/beginnersblog1/status/2133469959506551018",
+   "upstream": "fengyiqicoder",
+   "id": 303
+  },
+  {
+   "name": "Second Sun",
+   "url": "https://second-sun-play.jimalos.chatgpt.site/",
+   "author": "Awa K. Penn",
+   "source": "https://x.com/TawohAwa/status/2131726071565365317",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 304
+  },
+  {
+   "name": "Serra do Sol: Uno Mille 1996",
+   "url": "https://viktorkav.com.br/apoio/uno-com-escada/fable-6-3/",
+   "author": "@ViktorKav",
+   "source": "https://x.com/ViktorKav/status/2131534226776285560",
+   "upstream": "fengyiqicoder",
+   "id": 305
+  },
+  {
+   "name": "Set Game",
+   "url": "https://set-game-bay.vercel.app/",
+   "author": "@andrewqu",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 306
+  },
+  {
+   "name": "Shadow Tide · Cala Verde",
+   "url": "https://max7.dev/tide",
+   "author": "@max7dev",
+   "source": "https://x.com/max7dev/status/2132962847315669048",
+   "upstream": "fengyiqicoder",
+   "id": 307
+  },
+  {
+   "name": "Shibuya AFTERGLOW",
+   "url": "https://sites.uravation.com/shibuya-afterglow/",
+   "author": "@SuguruKun_ai",
+   "source": "https://x.com/SuguruKun_ai/status/2131953259095204072",
+   "upstream": "fengyiqicoder",
+   "id": 308
+  },
+  {
+   "name": "Shotmaker（街头篮球）",
+   "url": "https://three-point-club-shotmaker.vercel.app/",
+   "author": "Derya Unutmaz, MD",
+   "source": "https://x.com/DeryaTR_/status/2132218410947756193",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 309
+  },
+  {
+   "name": "Siege of the Citadel",
+   "url": "https://boat.dev/game",
+   "author": "@AniC_dev",
+   "source": "https://x.com/AniC_dev/status/2133264645834305919",
+   "upstream": "fengyiqicoder",
+   "id": 310
+  },
+  {
+   "name": "Sierra Water（实时河流模拟）",
+   "url": "https://patch.gg/rehan/sierra-water",
+   "author": "相关演示/工具（非完整游戏） / 水体、物理、浏览器",
+   "source": "https://x.com/rehan_shei/status/2132964165874782597",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 311
+  },
+  {
+   "name": "Six Shot Sheriff（六枪警长）",
+   "url": "https://sixshotsheriff.com/",
+   "author": "Chong-U",
+   "source": "https://x.com/chongdashu/status/2131715650477584773",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 射击",
+   "id": 312
+  },
+  {
+   "name": "Sky Fall",
+   "url": "https://patch.gg/play/bennykok/skyfall",
+   "author": "@BennyKokMusic",
+   "source": "https://x.com/BennyKokMusic/status/2133925096914035043",
+   "upstream": "fengyiqicoder",
+   "id": 313
+  },
+  {
+   "name": "Skybound（自由创意游戏）",
+   "url": "https://skybound.apps.grok.bot/",
+   "author": "agim𓍯",
+   "source": "https://x.com/aGim_asf/status/2131704449731018900",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 314
+  },
+  {
+   "name": "Skybreak",
+   "url": "https://millzach.github.io/skybreak/",
+   "author": "@ZryMiller",
+   "source": "https://x.com/ZryMiller/status/2131918853018144772",
+   "upstream": "fengyiqicoder",
+   "id": 315
+  },
+  {
+   "name": "Skytide Abyss（人类与修格斯战斗）",
+   "url": "https://skytide-abyss-731.tangguo.chatgpt.site/",
+   "author": "Arron",
+   "source": "https://x.com/1122Tang/status/2132138111086023075",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 316
+  },
+  {
+   "name": "Slay the Singularity",
+   "url": "https://github.com/HLgangban/slay-the-singularity",
+   "author": "@798145343h",
+   "source": "https://x.com/798145343h/status/2131681016695931359",
+   "upstream": "fengyiqicoder",
+   "id": 317
+  },
+  {
+   "name": "Slipstream",
+   "url": "https://typegpu-kit-slipstream.vercel.app/",
+   "author": "@reczko_konrad",
+   "source": "https://x.com/reczko_konrad/status/2131610510432842090",
+   "upstream": "fengyiqicoder",
+   "id": 318
+  },
+  {
+   "name": "Slopwater：能在浏览器里玩的水下探索游戏",
+   "url": "https://games.tslop.org/slopwater/",
+   "author": "@theo",
+   "source": "https://x.com/theo/status/2131472985521607127",
+   "upstream": "flowith-ai",
+   "id": 319
+  },
+  {
+   "name": "Slow Lane（驾驶原型）",
+   "url": "https://slowlane-omega.vercel.app/",
+   "author": "Prasad Pilla",
+   "source": "https://x.com/prasad_pilla/status/2131765295484424657",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 320
+  },
+  {
+   "name": "Smoove Hollow",
+   "url": "https://slop.cc/smoov",
+   "author": "@boneGPT",
+   "source": "https://x.com/boneGPT/status/2132173400059564392",
+   "upstream": "fengyiqicoder",
+   "id": 321
+  },
+  {
+   "name": "Snow Castle（冰雪城堡）",
+   "url": "https://eliz-ice-kingdom-northstar.sparklingnashi64.chatgpt.site/",
+   "author": "游戏/可玩原型 / 儿童、探索",
+   "source": "https://x.com/KittaKitka/status/2133246837834281128",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 322
+  },
+  {
+   "name": "Soft Landing（韩文互动原型）",
+   "url": "https://soft-landing.xxlog.chatgpt.site/",
+   "author": "nuruk",
+   "source": "https://x.com/nuruk_log/status/2132020197720523168",
+   "upstream": "momozi1996",
+   "genre_hint": "独立游戏",
+   "id": 323
+  },
+  {
+   "name": "Solstice Lantern Drift（灯笼漂流）",
+   "url": "https://solstice-lantern-drift.multiballer.chatgpt.site/",
+   "author": "Alex Gopoian",
+   "source": "https://x.com/HumblyAlex/status/2132134906192863515",
+   "upstream": "momozi1996",
+   "genre_hint": "独立游戏",
+   "id": 324
+  },
+  {
+   "name": "Somewhere in the Clouds",
+   "url": "https://georgevibing.github.io/somewhere-in-the-clouds/",
+   "author": "@georgevibing",
+   "source": "https://x.com/georgevibing/status/2132538490071994711",
+   "upstream": "fengyiqicoder",
+   "id": 325
+  },
+  {
+   "name": "Sora · Dream Flight",
+   "url": "https://sora.fayazahmed.com/",
+   "author": "@fayazara",
+   "source": "https://x.com/fayazara/status/2131825089796825113",
+   "upstream": "fengyiqicoder",
+   "id": 326
+  },
+  {
+   "name": "Soranagi Post（飞机向船投递）",
+   "url": "https://soranagi-post-7ef3.pi-douga.workers.dev/",
+   "author": "游戏/可玩原型 / 飞行、投递、日文",
+   "source": "https://x.com/edit0404/status/2132858109215576526",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 327
+  },
+  {
+   "name": "Spanworks（桥梁建造）",
+   "url": "https://spanworks.vercel.app/",
+   "author": "Klaus",
+   "source": "https://x.com/askKlaus/status/2132389998959681544",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 解谜",
+   "id": 328
+  },
+  {
+   "name": "Starcream（暗能量与中子星探索）",
+   "url": "https://starcream.space/",
+   "author": "deyvium",
+   "source": "https://x.com/deyvium/status/2132133088125931774",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 329
+  },
+  {
+   "name": "Starglade",
+   "url": "https://kevintngo.github.io/starglade-fable/",
+   "author": "@kevin_t_ngo",
+   "source": "https://x.com/kevin_t_ngo/status/2132577679430037902",
+   "upstream": "fengyiqicoder",
+   "id": 330
+  },
+  {
+   "name": "Startup Kid: Maple Lane",
+   "url": "https://startupkid.space.fast/",
+   "author": "@itsdavemartin",
+   "source": "https://x.com/itsdavemartin/status/2131731302869336080",
+   "upstream": "fengyiqicoder",
+   "id": 331
+  },
+  {
+   "name": "Stay Tuned",
+   "url": "https://kevintngo.github.io/stay-tuned/",
+   "author": "@kevin_t_ngo",
+   "source": "https://x.com/kevin_t_ngo/status/2131618841864343621",
+   "upstream": "fengyiqicoder",
+   "id": 332
+  },
+  {
+   "name": "Stellar Prompt（抽卡演出）",
+   "url": "https://gigabitgamelab.com/arcade/play/stellar-prompt/",
+   "author": "ギガビット@ゲームつくるひと",
+   "source": "https://x.com/gigabit_million/status/2131601732006486331",
+   "upstream": "momozi1996",
+   "genre_hint": "独立游戏",
+   "id": 333
+  },
+  {
+   "name": "Storm Passage",
+   "url": "https://storm-passage.pages.dev",
+   "author": "@0xGoldTooth",
+   "source": "https://x.com/0xGoldTooth/status/2132183321002029304",
+   "upstream": "fengyiqicoder",
+   "id": 334
+  },
+  {
+   "name": "Storm Run",
+   "url": "https://starknightt.github.io/storm-run",
+   "author": "@prasenx",
+   "source": "https://x.com/prasenx/status/2131815679796052441",
+   "upstream": "fengyiqicoder",
+   "id": 335
+  },
+  {
+   "name": "Summit Valley: Ski Resort Tycoon",
+   "url": "https://summit-valley.vercel.app/",
+   "author": "@nateliason",
+   "source": "https://x.com/nateliason/status/2131740942574973122",
+   "upstream": "fengyiqicoder",
+   "id": 336
+  },
+  {
+   "name": "Sunbreak",
+   "url": "https://max7.dev/sunbreak/",
+   "author": "@max7dev",
+   "source": "https://x.com/max7dev/status/2133999191147905481",
+   "upstream": "fengyiqicoder",
+   "id": 337
+  },
+  {
+   "name": "Sunbreak（快艇竞速）",
+   "url": "https://sunbreak.reinvent-labs.com/",
+   "author": "游戏/可玩原型 / 快艇、竞速、物理",
+   "source": "https://x.com/0xAIlabs/status/2133151904012091895",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 338
+  },
+  {
+   "name": "Sunset Aces",
+   "url": "https://maxq5xs.pages.dev",
+   "author": "@Maxq5xs",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 339
+  },
+  {
+   "name": "Sunwind（山谷骑行）",
+   "url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
+   "author": "Token Gremlin",
+   "source": "https://x.com/TokenGremlin/status/2131553197080576035",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 骑行",
+   "id": 340
+  },
+  {
+   "name": "Supercell（龙卷风模拟）",
+   "url": "https://patch.gg/blendi/supercell",
+   "author": "相关演示/工具（非完整游戏） / 环境、气象、物理",
+   "source": "https://x.com/BlendiByl/status/2133409253071171844",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 341
+  },
+  {
+   "name": "Swing City / 2.5D（蛛丝摆荡）",
+   "url": "https://swing.earthtojake.com/",
+   "author": "Jake Fitzgerald",
+   "source": "https://x.com/earthtojake/status/2131870709098107222",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 动作",
+   "id": 342
+  },
+  {
+   "name": "THIN ICE",
+   "url": "https://thin-ice-snowclub.love.chatgpt.site/",
+   "author": "@ChrisGPT",
+   "source": "https://x.com/ChrisGPT/status/2132012562812109037",
+   "upstream": "fengyiqicoder",
+   "id": 343
+  },
+  {
+   "name": "Tailfin — an open-source flight sim for the browser",
+   "url": "https://github.com/felixpy/tailfin",
+   "author": "@gofelixpy",
+   "source": "https://x.com/gofelixpy/status/2132500262023799267",
+   "upstream": "fengyiqicoder",
+   "id": 344
+  },
+  {
+   "name": "Tailwake: Motorbike Highway（App Store）",
+   "url": "https://apps.apple.com/us/app/tailwake-motorbike-highway/id6847005663",
+   "author": "商店入口（非即时试玩） / 摩托、竞速、iOS",
+   "source": "https://x.com/Tim_LB/status/2133235358364057827",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 345
+  },
+  {
+   "name": "The First Emperor Goes Boom",
+   "url": "https://shihuang.sleekpilot64.chatgpt.site",
+   "author": "@0xTanlang",
+   "source": "https://x.com/0xTanlang/status/2133138876000796873",
+   "upstream": "fengyiqicoder",
+   "id": 346
+  },
+  {
+   "name": "The Lake and the Fish（湖中演化）",
+   "url": "https://lake-evolution-kit26.sparklingnashi64.chatgpt.site/",
+   "author": "游戏/可玩原型 / 模拟、鱼类、生存",
+   "source": "https://x.com/KittaKitka/status/2133246837834281128",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 347
+  },
+  {
+   "name": "The Long Ride",
+   "url": "https://playertwo.plus/game/the-long-ride",
+   "author": "@TheDudee",
+   "source": "https://x.com/TheDudee/status/2132482349636227229",
+   "upstream": "fengyiqicoder",
+   "id": 348
+  },
+  {
+   "name": "The Magical Shadow Lamp",
+   "url": "https://shadow-lamp.hideki-builder.chatgpt.site",
+   "author": "@Hideki_Builder",
+   "source": "https://x.com/Hideki_Builder/status/2132474431754944872",
+   "upstream": "fengyiqicoder",
+   "id": 349
+  },
+  {
+   "name": "The Night Ferry",
+   "url": "https://yinyang-du.vercel.app/",
+   "author": "@0xTanlang",
+   "source": "https://x.com/0xTanlang/status/2132030757862527211",
+   "upstream": "fengyiqicoder",
+   "id": 350
+  },
+  {
+   "name": "The Starry Flight",
+   "url": "https://the-starry-flight.simonxxoo.chatgpt.site/",
+   "author": "@simonxxoo",
+   "source": "https://x.com/simonxxoo/status/2131821471932751977",
+   "upstream": "fengyiqicoder",
+   "id": 351
+  },
+  {
+   "name": "Tidal Post",
+   "url": "https://tidal-post-voyage.yiq74773.chatgpt.site",
+   "author": "@Litx4i",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 352
+  },
+  {
+   "name": "Tide Engine（无尽跑酷）",
+   "url": "https://tideengine.vearah.com",
+   "author": "游戏/可玩原型 / 跑酷、Three.js",
+   "source": "https://x.com/AstriumDesign/status/2133379491368247591",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 353
+  },
+  {
+   "name": "Tidefall 5v5",
+   "url": "https://jiegex.com/tidefall/",
+   "author": "@jev_chat",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 354
+  },
+  {
+   "name": "Toyland: Star Hunt",
+   "url": "https://animated-puppy-637df4.netlify.app",
+   "author": "@M_MasoodArain",
+   "source": "https://x.com/M_MasoodArain/status/2131762455236018307",
+   "upstream": "fengyiqicoder",
+   "id": 355
+  },
+  {
+   "name": "Trader Life Studio（交易员生活）",
+   "url": "https://trader-life-studio.scalygem256.chatgpt.site/",
+   "author": "Bybit 马丁｜股票交易上 Bybit",
+   "source": "https://x.com/BybitMartin/status/2132387306220777654",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 356
+  },
+  {
+   "name": "Training（足球训练）",
+   "url": "https://training-by-jav.vercel.app/",
+   "author": "Jav",
+   "source": "https://x.com/javpixel_art/status/2132270443876778172",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 357
+  },
+  {
+   "name": "Tree Lab（树木生长模拟）",
+   "url": "https://patch.gg/blendi/tree-lab",
+   "author": "相关演示/工具（非完整游戏） / 环境、植被、物理",
+   "source": "https://x.com/BlendiByl/status/2133296032381595867",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 358
+  },
+  {
+   "name": "Tree Toppers（树冠平台跳跃）",
+   "url": "https://tree-toppers.vercel.app/",
+   "author": "Josh Daws",
+   "source": "https://x.com/JoshDaws/status/2131888120065069135",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 359
+  },
+  {
+   "name": "Truco Pampa Arcade（阿根廷复古纸牌）",
+   "url": "https://truco-argentino-pampa-arcade.firt.chatgpt.site/",
+   "author": "Maximiliano Firtman",
+   "source": "https://x.com/maxifirtman/status/2131502071002063281",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 360
+  },
+  {
+   "name": "Under the Starry Night 3D",
+   "url": "https://utns3d.pages.dev/",
+   "author": "@mito_dev",
+   "source": "https://x.com/mito_dev/status/2131622937224749249",
+   "upstream": "fengyiqicoder",
+   "id": 361
+  },
+  {
+   "name": "Undertow",
+   "url": "https://undertow.anshu.dev",
+   "author": "@anshuc",
+   "source": "https://x.com/anshuc/status/2133648897528799468",
+   "upstream": "fengyiqicoder",
+   "id": 362
+  },
+  {
+   "name": "Underwater Infiltration Mission on Its Own Engine",
+   "url": "https://agentplugins.pro/ai-games/gpt-6-3-fable/underwater-infiltration-mission/",
+   "author": "",
+   "source": "",
+   "upstream": "JackChen-me",
+   "upstream_site": "agentplugins.pro",
+   "id": 363
+  },
+  {
+   "name": "Unlucky 25",
+   "url": "https://unlucky-25.marlonnik.chatgpt.site",
+   "author": "游戏/可玩原型 / 3D、WebGPU",
+   "source": "https://x.com/mrlnonai/status/2132972677640122774",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 364
+  },
+  {
+   "name": "VELOCE IV · Alpine Rain Race",
+   "url": "https://veloce-iv.chuanhongli800.chatgpt.site",
+   "author": "@Jackson77li",
+   "source": "https://x.com/Jackson77li/status/2132322185171886496",
+   "upstream": "fengyiqicoder",
+   "id": 365
+  },
+  {
+   "name": "Vertical Tower（随机层塔楼游戏）",
+   "url": "https://vertical-tower-rpn.rpn24.chatgpt.site/",
+   "author": "Roberto Nickson",
+   "source": "https://x.com/rpnickson/status/2131504090370970072",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 366
+  },
+  {
+   "name": "Vesper 3D（概念图世界）",
+   "url": "https://vesper-3d.vercel.app/",
+   "author": "tandavas",
+   "source": "https://x.com/tandavas/status/2131685855060512934",
+   "upstream": "momozi1996",
+   "genre_hint": "RPG",
+   "id": 367
+  },
+  {
+   "name": "Vesper: Mechanical Beast Rider",
+   "url": "https://vesper-sunfall.lazypers.chatgpt.site/",
+   "author": "@pradeepXkapoor",
+   "source": "https://x.com/pradeepXkapoor/status/2133526140291821755",
+   "upstream": "fengyiqicoder",
+   "id": 368
+  },
+  {
+   "name": "Vespers of the Drowned（哥特幻想RPG）",
+   "url": "https://vespers-requiem.tokengremlin.chatgpt.site/",
+   "author": "Token Gremlin",
+   "source": "https://x.com/TokenGremlin/status/2131539183445446770",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / RPG",
+   "id": 369
+  },
+  {
+   "name": "Veyra（骑龙飞越浮岛）",
+   "url": "https://games.algobear.ai/veyra",
+   "author": "Rahil Bhansali",
+   "source": "https://x.com/rahilbhansali/status/2132383217286013312",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 370
+  },
+  {
+   "name": "Voidbloom（81座浮岛）",
+   "url": "https://alwayspriyesh.github.io/voidbloom/",
+   "author": "Priy",
+   "source": "https://x.com/alwayspriyesh/status/2131764510654640587",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 371
+  },
+  {
+   "name": "Volcano Run",
+   "url": "https://starknightt.github.io/volcano-run",
+   "author": "@prasenx",
+   "source": "https://x.com/prasenx/status/2132503976205852929",
+   "upstream": "fengyiqicoder",
+   "id": 372
+  },
+  {
+   "name": "Volt Rush（竞速）",
+   "url": "https://volt-rush-9xc.pages.dev/",
+   "author": "Lethabo Lee Ntshudisane",
+   "source": "https://x.com/DistinctLee/status/2131724303699730654",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 373
+  },
+  {
+   "name": "WARVERSE",
+   "url": "https://riftfall.x402card.chatgpt.site",
+   "author": "@sciencedegens",
+   "source": "https://x.com/sciencedegens/status/2131693030810001428",
+   "upstream": "fengyiqicoder",
+   "id": 374
+  },
+  {
+   "name": "WFG · Enter the Dream",
+   "url": "https://wfg-fable.tobenot.workers.dev/",
+   "author": "游戏/可玩原型 / 探索、模型对照",
+   "source": "https://x.com/LuobeiLetters/status/2132826158131745157",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 375
+  },
+  {
+   "name": "Wake Up（一滴水穿越时空）",
+   "url": "https://www.spawn.co/@robot/wake-up",
+   "author": "robot 3.0",
+   "source": "https://x.com/alightinastorm/status/2131667152197583020",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 376
+  },
+  {
+   "name": "WebGPU Bike（山地自行车）",
+   "url": "https://bike.daracloud.uk/",
+   "author": "Dara A.",
+   "source": "https://x.com/daradoescode/status/2131632836381962518",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 377
+  },
+  {
+   "name": "Whisker Bay（橘猫港湾模拟）",
+   "url": "https://play.blcnyy.dev/whisker-bay",
+   "author": "BLCNYY",
+   "source": "https://x.com/BLCNYY/status/2131511491702518091",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 模拟",
+   "id": 378
+  },
+  {
+   "name": "Whisperwood Travelers",
+   "url": "https://whisperwood-travelers.nano-live2d-studio.workers.dev/",
+   "author": "@Re7_AI",
+   "source": "https://x.com/Re7_AI/status/2133880088823497137",
+   "upstream": "fengyiqicoder",
+   "id": 379
+  },
+  {
+   "name": "Windup Bay（赛车角色养成）",
+   "url": "https://windupbay.vercel.app/",
+   "author": "Derya Unutmaz, MD",
+   "source": "https://x.com/DeryaTR_/status/2131878174145528269",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 竞速",
+   "id": 380
+  },
+  {
+   "name": "Windwing（飞行与魔法战斗）",
+   "url": "https://satyaxbt.github.io/play-windwing/",
+   "author": "游戏/可玩原型 / 飞行、魔法、3D",
+   "source": "https://x.com/satyaXBT/status/2133072128232538283",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 381
+  },
+  {
+   "name": "Yanliu — a xianxia game where you summon a dragon",
+   "url": "http://yanliu.life-benchmark.com",
+   "author": "@elidlicom",
+   "source": "https://x.com/elidlicom/status/2132486090645000647",
+   "upstream": "fengyiqicoder",
+   "id": 382
+  },
+  {
+   "name": "Youpo Noodle Cat（猫咪油泼面）",
+   "url": "https://youpo-noodle-cat-396.jadepuppy6.chatgpt.site/",
+   "author": "食味梦",
+   "source": "https://x.com/ShiMengKitchen/status/2131971131989196984",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 383
+  },
+  {
+   "name": "Yuguang Islands — 3D island fishing",
+   "url": "https://yuguang-islands.pages.dev",
+   "author": "@Jason23818126",
+   "source": "https://x.com/Jason23818126/status/2131924566218006818",
+   "upstream": "fengyiqicoder",
+   "id": 384
+  },
+  {
+   "name": "Zombie Fire Lane（双臂首领）",
+   "url": "https://zombiefirelane.com",
+   "author": "游戏/可玩原型 / 丧尸、射击、首领",
+   "source": "https://x.com/dyn_cole/status/2133206241702805927",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 385
+  },
+  {
+   "name": "İskele",
+   "url": "https://iskele.brawnyrhea8193.chatgpt.site/",
+   "author": "@qyphor",
+   "source": "",
+   "upstream": "fengyiqicoder",
+   "id": 386
+  },
+  {
+   "name": "سباق فيفاء — Fayfa Rush",
+   "url": "https://fayfa-rush.n200n.chatgpt.site",
+   "author": "@NawafAi_",
+   "source": "https://x.com/NawafAi_/status/2132919590774816879",
+   "upstream": "fengyiqicoder",
+   "id": 387
+  },
+  {
+   "name": "ねこもりアイス（猫咪冰淇淋堆叠）",
+   "url": "https://nekomori-ice.pages.dev/",
+   "author": "おくがわ🐟個人開発の魚",
+   "source": "https://x.com/OnwUh12/status/2131655096811622860",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 388
+  },
+  {
+   "name": "一句话做出的拆楼游戏",
+   "url": "https://www.spawn.co/@mattshumer/aftershock",
+   "author": "@mattshumer_",
+   "source": "https://x.com/mattshumer_/status/2131474253505573013",
+   "upstream": "flowith-ai",
+   "id": 389
+  },
+  {
+   "name": "一条提示词做出的 Warframe 风格游戏",
+   "url": "https://vesperborn.vercel.app/",
+   "author": "@Av1dlive",
+   "source": "https://x.com/Av1dlive/status/2132106300284878972",
+   "upstream": "flowith-ai",
+   "id": 390
+  },
+  {
+   "name": "一次生成的僵尸竞技场游戏",
+   "url": "https://www.spawn.co/@25th/back-door/play",
+   "author": "@25THPRMR",
+   "source": "https://x.com/25THPRMR/status/2131526072986460421",
+   "upstream": "flowith-ai",
+   "id": 391
+  },
+  {
+   "name": "三体·水滴与大爆炸",
+   "url": "https://droplet-cosmos-7k6.magic-stoat-9222.chatgpt.site/",
+   "author": "Kin",
+   "source": "https://x.com/KinGao476942/status/2132136770573849081",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 392
+  },
+  {
+   "name": "云冠谷（骑坐骑找钟声）",
+   "url": "https://ygg.lanshuagent.com",
+   "author": "岚叔",
+   "source": "https://x.com/lanshu/status/2131520819851592024",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 3D",
+   "id": 393
+  },
+  {
+   "name": "云海四境",
+   "url": "https://lambent-frangollo-b5122a.netlify.app/",
+   "author": "LanFeng",
+   "source": "https://x.com/YFeng2022/status/2131673569138479267",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 394
+  },
+  {
+   "name": "以作者家乡为背景的类 GTA 游戏与预告片",
+   "url": "https://agoeldi.com/alpenrush",
+   "author": "@agoeldi",
+   "source": "https://x.com/agoeldi/status/2131809366533865654",
+   "upstream": "flowith-ai",
+   "id": 395
+  },
+  {
+   "name": "以布宜诺斯艾利斯为背景的写实 FPS",
+   "url": "https://sudestada.firt.chatgpt.site/",
+   "author": "@maxifirtman",
+   "source": "https://x.com/maxifirtman/status/2131550554119655506",
+   "upstream": "flowith-ai",
+   "id": 396
+  },
+  {
+   "name": "余迹07 · 南岸旧城区",
+   "url": "https://zingy-medley-nwg6.here.now/",
+   "author": "游戏/可玩原型 / 探索、机器人、中文",
+   "source": "https://x.com/MaddieSmitxfs1/status/2132875105172939214",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 397
+  },
+  {
+   "name": "关于 1956 年匈牙利革命的游戏",
+   "url": "https://1956.litbase.hu",
+   "author": "@bella_artur",
+   "source": "https://x.com/bella_artur/status/2131719671632306414",
+   "upstream": "flowith-ai",
+   "id": 398
+  },
+  {
+   "name": "出过的牌会成为下一个悬赏对象的卡牌游戏",
+   "url": "https://next-bounty.crewota.com/",
+   "author": "@creative_wotaku",
+   "source": "https://x.com/creative_wotaku/status/2131620677014913392",
+   "upstream": "flowith-ai",
+   "id": 399
+  },
+  {
+   "name": "受《哈尔的移动城堡》启发的游戏",
+   "url": "https://patch.gg/blendi/the-wandering-house",
+   "author": "@BlendiByl",
+   "source": "https://x.com/BlendiByl/status/2131625330167402954",
+   "upstream": "flowith-ai",
+   "id": 400
+  },
+  {
+   "name": "四望岛 · 四岸观景与海面",
+   "url": "https://gicp.fun/s/zpw1jz/",
+   "author": "可探索场景 / 岛屿、探索、3D",
+   "source": "https://x.com/jojo76156103/status/2132845039063810552",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 401
+  },
+  {
+   "name": "夜里在 Blender 里搭出的游戏基础",
+   "url": "https://fable63-3d-worlds.midori-tatsuta.workers.dev/",
+   "author": "@midori_tatsuta",
+   "source": "https://x.com/midori_tatsuta/status/2131616322828288062",
+   "upstream": "flowith-ai",
+   "id": 402
+  },
+  {
+   "name": "小小侦探社",
+   "url": "https://kids.zseven.cn/detective/",
+   "author": "xkayshen",
+   "source": "https://x.com/kayshen_xu/status/2131632030350008814",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 解谜",
+   "id": 403
+  },
+  {
+   "name": "带 Tripo 赛车的砾石拉力游戏",
+   "url": "https://studio.tripo3d.ai/?invite_code=ZROJ51&utm_source=impact&utm_medium=affiliate&irpid=8399052&im_ref=&sharedid=&irgwc=1&afsrc=1",
+   "author": "@N1njaCodex",
+   "source": "https://x.com/N1njaCodex/status/2130261947807588796",
+   "upstream": "flowith-ai",
+   "id": 404
+  },
+  {
+   "name": "怪兽合唱团",
+   "url": "https://kids.zseven.cn/choir/",
+   "author": "xkayshen",
+   "source": "https://x.com/kayshen_xu/status/2131942690866745535",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 405
+  },
+  {
+   "name": "把 OG Snipes 改编成两款新游戏",
+   "url": "https://opengame.io/@fate/og-warfare",
+   "author": "@0xRishi",
+   "source": "https://x.com/0xRishi/status/2131805386512507293",
+   "upstream": "flowith-ai",
+   "id": 406
+  },
+  {
+   "name": "把《星际穿越》对接场景做成 3D 游戏",
+   "url": "https://sepehr071.github.io/interstellar-tars/",
+   "author": "@looper_in_time",
+   "source": "https://x.com/looper_in_time/status/2132028190524621077",
+   "upstream": "flowith-ai",
+   "id": 407
+  },
+  {
+   "name": "持续运行六小时做成的机甲飞行游戏",
+   "url": "https://changfeng-guizang.op7418.chatgpt.site",
+   "author": "@op7418",
+   "source": "https://x.com/op7418/status/2132077646934888751",
+   "upstream": "flowith-ai",
+   "id": 408
+  },
+  {
+   "name": "探索游戏马拉松作品的彩绘山丘之后",
+   "url": "https://cosmintrica.itch.io/still",
+   "author": "@cosmintrica",
+   "source": "https://x.com/cosmintrica/status/2131552730711728204",
+   "upstream": "flowith-ai",
+   "id": 409
+  },
+  {
+   "name": "暴れまわる3D动作游戏",
+   "url": "https://web-app-100-site.pages.dev/apps/902/",
+   "author": "アプリし者",
+   "source": "https://x.com/apurishimono/status/2132045379659264412",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 3D",
+   "id": 410
+  },
+  {
+   "name": "暴力摩托风格游戏（下载文件）",
+   "url": "https://drive.google.com/file/d/1ZmhVh75Mx_oW9NSODG0d6Bj5HzKjlBca/view?usp=drivesdk",
+   "author": "像素哥",
+   "source": "https://x.com/PixelBro_Z/status/2132375104063430673",
+   "upstream": "momozi1996",
+   "genre_hint": "独立游戏",
+   "id": 411
+  },
+  {
+   "name": "朧町／Play v121（原创世界探索）",
+   "url": "https://play-v121.workspace-999917.chatgpt.site/",
+   "author": "フライングマン",
+   "source": "https://x.com/EMPTYgamefoo/status/2131601376056934424",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 探索",
+   "id": 412
+  },
+  {
+   "name": "模型劝出来的黑客松小游戏",
+   "url": "https://superteam.fun/earn/hackathon/long-tail",
+   "author": "@primenic_eth",
+   "source": "https://x.com/primenic_eth/status/2131792558191755478",
+   "upstream": "flowith-ai",
+   "id": 413
+  },
+  {
+   "name": "模型自己设计的 Blender 游戏场景与角色",
+   "url": "https://www.bubbbly.com/games/konbini.html",
+   "author": "@ann_nnng",
+   "source": "https://x.com/ann_nnng/status/2131697001763148184",
+   "upstream": "flowith-ai",
+   "id": 414
+  },
+  {
+   "name": "海隙 · Tidefall（下载目录）",
+   "url": "https://github.com/win4r/Tidefall",
+   "author": "下载目录（非即时试玩） / Godot、科幻冒险、下载",
+   "source": "https://x.com/AISuperDomain/status/2133179750399320086",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 415
+  },
+  {
+   "name": "用 80 个 Blender 模型做的网页游戏",
+   "url": "https://blackrain-last-district-7gz.tokengremlin.chatgpt.site",
+   "author": "@TokenGremlin",
+   "source": "https://x.com/TokenGremlin/status/2131546330287784256",
+   "upstream": "flowith-ai",
+   "id": 416
+  },
+  {
+   "name": "由 81 张卡牌图做的卡牌游戏",
+   "url": "https://card-fi.com/cardverse/",
+   "author": "@lengs4189",
+   "source": "https://x.com/lengs4189/status/2131647663456358447",
+   "upstream": "flowith-ai",
+   "id": 417
+  },
+  {
+   "name": "看过别人的作品后做的游戏",
+   "url": "https://arena.gtsfun.com",
+   "author": "@gtsplayground",
+   "source": "https://x.com/gtsplayground/status/2131813319468302489",
+   "upstream": "flowith-ai",
+   "id": 418
+  },
+  {
+   "name": "约一小时做出的游戏",
+   "url": "https://heisei-game-castle.pages.dev",
+   "author": "@jigyodebug",
+   "source": "https://x.com/jigyodebug/status/2131909098488975433",
+   "upstream": "flowith-ai",
+   "id": 419
+  },
+  {
+   "name": "终电游戏 · 新宿版v3",
+   "url": "https://demo.csadvan.com/ai_game3/v3.html",
+   "author": "游戏/可玩原型 / 探索、日文、新宿",
+   "source": "https://x.com/stimulus48/status/2132902498562437278",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 420
+  },
+  {
+   "name": "车模用 Blender 重做过的赛车游戏",
+   "url": "https://sunbreak-gt.vercel.app/",
+   "author": "@0xTanlang",
+   "source": "https://x.com/0xTanlang/status/2131751172973400122",
+   "upstream": "flowith-ai",
+   "id": 421
+  },
+  {
+   "name": "通过 fal MCP 建模、绑定、动画的角色",
+   "url": "https://fableboy-sky-circuit.vercel.app/",
+   "author": "@fal",
+   "source": "https://x.com/fal/status/2131547952401309803",
+   "upstream": "flowith-ai",
+   "id": 422
+  },
+  {
+   "name": "长夜回声 / Aftertide（太空探索）",
+   "url": "https://aftertide.chuanhongli800.chatgpt.site",
+   "author": "游戏/可玩原型 / 太空、第一人称、叙事",
+   "source": "https://x.com/Jackson77li/status/2133094635354640620",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 423
+  },
+  {
+   "name": "電卓忍者 外伝：双影一閃",
+   "url": "https://tttu732.github.io/dennin/Souei3D.html",
+   "author": "たくろー",
+   "source": "https://x.com/swipaholic2026/status/2132376531901317314",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 424
+  },
+  {
+   "name": "飞檐 Feiyan — Jiangnan parkour",
+   "url": "https://feiyan.chuanhongli800.chatgpt.site/",
+   "author": "@Jackson77li",
+   "source": "https://x.com/Jackson77li/status/2132736593031311857",
+   "upstream": "fengyiqicoder",
+   "id": 425
+  },
+  {
+   "name": "駅前ビラ配り！（车站传单）",
+   "url": "https://ekimae-bira.kangaeruinu.workers.dev/play",
+   "author": "游戏/可玩原型 / 街机、排名、日文",
+   "source": "https://x.com/fuchinoue_k/status/2132779378304303487",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 426
+  },
+  {
+   "name": "鹈鹕骑自行车",
+   "url": "https://tihu.4564hkg7jt.workers.dev",
+   "author": "Kristina娜娜酱",
+   "source": "https://x.com/nanajiang8888/status/2131520787329020036",
+   "upstream": "momozi1996",
+   "genre_hint": "可玩原型 / 独立游戏",
+   "id": 427
+  },
+  {
+   "name": "鹏城浮仙录（手机操作版）",
+   "url": "https://shenzhen-shanhai.juicyfox8.chatgpt.site",
+   "author": "游戏/可玩原型 / 修仙、天气、中文",
+   "source": "https://x.com/KernelAILab/status/2133398898861339094",
+   "upstream": "momozi1996",
+   "genre_hint": "",
+   "id": 428
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astral Engine Editor</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/src/editor/ui/editor.css" />
+    <link rel="stylesheet" href="/src/editor/panels/diagnostics/diagnostics-panel.css" />
+    <link rel="stylesheet" href="/src/editor/panels/scene-hierarchy-panel.css" />
+    <link rel="stylesheet" href="/src/editor/panels/physics-layer-settings-panel.css" />
+    <link rel="stylesheet" href="/src/editor/panels/physics-collider-cooker-panel.css" />
+    <link rel="stylesheet" href="/src/editor/panels/inspector/inspector-panel.css" />
+    <link rel="stylesheet" href="/src/editor/panels/asset-browser/asset-browser-panel.css" />
+    <link rel="stylesheet" href="/src/editor/sprite-animation/sprite-animation-editor.css" />
+    <link rel="stylesheet" href="/src/editor/documents/project-image-picker.css" />
+  </head>
+  <body>
+    <main id="editor-shell">
+      <header class="editor-toolbar">
+        <div class="editor-project-menus" aria-label="Project actions">
+          <details class="editor-menu">
+            <summary>New</summary>
+            <div class="editor-menu-items" role="menu">
+              <button id="editor-create-scene" type="button" role="menuitem">Scene</button>
+              <button id="editor-create-sprite-animation" type="button" role="menuitem">Sprite Animation</button>
+            </div>
+          </details>
+          <details id="editor-file-menu" class="editor-menu">
+            <summary>File</summary>
+            <div class="editor-menu-items" role="menu">
+              <button id="editor-save-scene" type="button" role="menuitem" disabled>Save</button>
+              <button id="editor-save-scene-as" type="button" role="menuitem" disabled>Save As…</button>
+            </div>
+          </details>
+        </div>
+        <div class="editor-play-controls" role="toolbar" aria-label="Play mode">
+          <button type="button" data-play-action="play" aria-label="Play" title="Play" aria-pressed="false" disabled>▶</button>
+          <button type="button" data-play-action="pause" aria-label="Pause" title="Pause" aria-pressed="false" disabled>⏸</button>
+          <button type="button" data-play-action="restart" aria-label="Restart" title="Restart" disabled>↻</button>
+        </div>
+        <div class="editor-document-controls" aria-label="Editor document">
+          <output data-role="editor-document-status" aria-live="polite">
+            Editor document · Loading
+          </output>
+          <output data-role="manifest-reload-status" aria-live="polite"></output>
+          <span class="editor-version">Editor · Version 1</span>
+          <strong class="editor-brand">Astral Engine</strong>
+        </div>
+      </header>
+      <div class="editor-workspace">
+        <aside
+          class="editor-dock editor-dock-left"
+          data-editor-dock="left"
+          aria-label="Left editor panels"
+        ></aside>
+        <div
+          class="editor-resize-handle"
+          data-editor-splitter="left"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize hierarchy panel"
+          tabindex="0"
+        ></div>
+        <section
+          id="editor-document-view"
+          class="editor-viewport"
+          aria-label="Editor document"
+        >
+          <nav
+            id="editor-document-tabs"
+            class="editor-document-tabs"
+            role="tablist"
+            aria-label="Open documents"
+          ></nav>
+          <div id="editor-scene-document-view" class="editor-scene-document-view">
+            <canvas id="game-canvas" aria-label="Game view" tabindex="0"></canvas>
+            <div class="editor-viewport-toolbar editor-scene-tool-controls" role="toolbar" aria-label="Transform tools">
+              <button type="button" data-role="scene-tool-move" aria-pressed="true" title="Move tool (W)">Move</button>
+              <button type="button" data-role="scene-tool-rotate" aria-pressed="false" title="Rotate tool (E)">Rotate</button>
+              <button type="button" data-role="scene-tool-scale" aria-pressed="false" title="Scale tool (R)">Scale</button>
+            </div>
+            <div class="editor-viewport-toolbar editor-scene-grid-controls" role="toolbar" aria-label="Scene grid and snap">
+              <button type="button" data-role="scene-grid-toggle" aria-pressed="true" title="Show or hide the scene grid">Grid</button>
+              <button type="button" data-role="scene-snap-toggle" aria-pressed="false" title="Snap moves to the grid, rotations to degree steps, and scale to scale steps. Hold Ctrl to invert.">Snap</button>
+              <select data-role="scene-grid-size" aria-label="Grid size" title="Grid cell size in world units">
+                <option value="0.1">0.1</option>
+                <option value="0.25">0.25</option>
+                <option value="0.5">0.5</option>
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="5">5</option>
+                <option value="10">10</option>
+              </select>
+              <select data-role="scene-rotation-step" aria-label="Rotation snap step" title="Rotation snap step in degrees">
+                <option value="5">5°</option>
+                <option value="10">10°</option>
+                <option value="15" selected>15°</option>
+                <option value="30">30°</option>
+                <option value="45">45°</option>
+                <option value="90">90°</option>
+              </select>
+              <select data-role="scene-scale-step" aria-label="Scale snap step" title="Scale snap step">
+                <option value="0.01">0.01</option>
+                <option value="0.05">0.05</option>
+                <option value="0.1" selected>0.1</option>
+                <option value="0.25">0.25</option>
+                <option value="0.5">0.5</option>
+                <option value="1">1</option>
+              </select>
+            </div>
+            <div class="editor-empty-scene" data-role="empty-scene" hidden>
+              No scene is open. Double-click a scene in Asset Browser or import a scene.
+            </div>
+            <output id="engine-status" aria-live="polite">Starting...</output>
+          </div>
+          <div id="editor-sprite-animation-workspace" hidden></div>
+        </section>
+      </div>
+      <div
+        class="editor-resize-handle"
+        data-editor-splitter="right"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize Inspector panel"
+        tabindex="0"
+      ></div>
+      <aside
+        class="editor-dock editor-dock-right"
+        data-editor-dock="right"
+        aria-label="Right editor panels"
+      >
+        <nav
+          class="editor-dock-tabs"
+          data-editor-dock-tabs="right"
+          role="tablist"
+          aria-label="Right editor panels"
+        ></nav>
+      </aside>
+      <div
+        class="editor-bottom-resize-handle"
+        data-editor-splitter="bottom"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label="Resize bottom diagnostics panel"
+        tabindex="0"
+      ></div>
+      <section class="editor-bottom-dock" aria-label="Editor tools">
+        <nav
+          class="editor-dock-tabs"
+          data-editor-dock-tabs="bottom"
+          role="tablist"
+          aria-label="Editor tool panels"
+        ></nav>
+        <div
+          class="editor-bottom-panel-host"
+          data-editor-dock="bottom"
+        ></div>
+      </section>
+    </main>
+    <dialog
+      id="editor-unsaved-close-dialog"
+      class="editor-unsaved-close-dialog"
+      aria-labelledby="editor-unsaved-close-title"
+      aria-describedby="editor-unsaved-close-message"
+    >
+      <h2 id="editor-unsaved-close-title">Unsaved scene changes</h2>
+      <p id="editor-unsaved-close-message"></p>
+      <div class="editor-unsaved-close-actions">
+        <button type="button" data-unsaved-action="save">Save</button>
+        <button type="button" data-unsaved-action="export">Export Copy</button>
+        <button type="button" data-unsaved-action="discard">Discard</button>
+        <button type="button" data-unsaved-action="cancel">Cancel</button>
+      </div>
+    </dialog>
+    <dialog
+      id="editor-animation-unsaved-close-dialog"
+      class="editor-unsaved-close-dialog"
+      aria-labelledby="editor-animation-unsaved-close-title"
+      aria-describedby="editor-animation-unsaved-close-message"
+    >
+      <h2 id="editor-animation-unsaved-close-title">Unsaved animation changes</h2>
+      <p id="editor-animation-unsaved-close-message" data-role="animation-unsaved-message"></p>
+      <form method="dialog" class="editor-unsaved-close-actions">
+        <button value="save">Save</button>
+        <button value="discard">Discard</button>
+        <button value="cancel">Cancel</button>
+      </form>
+    </dialog>
+    <dialog id="editor-save-scene-as-dialog" class="editor-project-dialog" aria-labelledby="editor-save-scene-as-title">
+      <h2 id="editor-save-scene-as-title">Save Scene As</h2>
+      <label class="editor-project-field">
+        Project path
+        <input data-role="scene-save-path" type="text" autocomplete="off" spellcheck="false" />
+      </label>
+      <p data-role="scene-save-message" aria-live="polite"></p>
+      <div class="editor-project-dialog-actions">
+        <button type="button" data-scene-save-action="cancel">Cancel</button>
+        <button type="button" data-scene-save-action="save">Save</button>
+      </div>
+    </dialog>
+    <dialog id="editor-create-animation-dialog" class="editor-project-dialog" aria-labelledby="editor-create-animation-title">
+      <h2 id="editor-create-animation-title">Create Sprite Animation</h2>
+      <label class="editor-project-field">
+        Asset name
+        <input data-role="animation-create-name" type="text" autocomplete="off" spellcheck="false" placeholder="hero" />
+      </label>
+      <div class="editor-project-field">
+        <span>Sprite sheet image</span>
+        <button type="button" data-animation-create-action="choose-image">Choose Image…</button>
+        <output data-role="animation-create-image">No image selected</output>
+      </div>
+      <fieldset class="editor-grid-fields">
+        <legend>Frame grid</legend>
+        <label>Frame width <input data-role="animation-grid-width" type="number" min="1" step="1" value="64" /></label>
+        <label>Frame height <input data-role="animation-grid-height" type="number" min="1" step="1" value="64" /></label>
+        <label>Columns <input data-role="animation-grid-columns" type="number" min="1" step="1" value="1" /></label>
+      </fieldset>
+      <p data-role="animation-create-message" aria-live="polite"></p>
+      <div class="editor-project-dialog-actions">
+        <button type="button" data-animation-create-action="cancel">Cancel</button>
+        <button type="button" data-animation-create-action="create">Create Draft</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/editor/main.js"></script>
+  </body>
+</html>

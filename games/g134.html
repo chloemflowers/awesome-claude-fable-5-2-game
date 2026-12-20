@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- APPLE APP -->
+
+    <link rel="apple-touch-icon" sizes="700x700" href="images/astra.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <!-- TITLE -->
+
+    <meta name="apple-mobile-web-app-title" content="FFurther">
+    <link rel="icon" href="images/fFurther.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="fFurther.ico" type="image/x-icon">
+    <title>FFurther</title>
+
+    <!-- EMBED -->
+
+    <meta property="og:title" content="FFurther">
+    <meta property="og:description" content="futher.lol - A place where you can find tons of scripts.">
+    <meta property="og:image" content="/images/fFurther.png">
+    <meta property="og:url" content="https://fFurther.lol">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #161616;
+            color: white;
+            font-family: sans-serif;
+            overflow-x: hidden;
+        }
+    
+        .title {
+            margin-top: 2px;
+            margin-left: 4px;
+            color: white;
+            font-family: sans-serif;
+            font-size: 30px;
+        }
+
+        footer {
+            background-color: transparent;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            width: 100%;
+            font-family: sans-serif;
+            margin-top: auto;
+        }
+    
+        .search {
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+    
+        .container {
+            max-width: 90%;
+            margin: 0 auto;
+            text-align: center;
+        }
+    
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            position: relative;
+            left: 30px;
+        }
+    
+        .card {
+            background-color: transparent;
+            max-width: 310px;
+            height: 170px;
+            border-radius: 10px;
+            padding: 25px 10px;
+            text-align: left;
+            position: relative;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background-color: rgba(255, 255, 255, 0.1); /* Change the color on hover */
+        }
+    
+        .card img {
+            width: 330px;
+            height: 170px;
+            border-radius: 10px;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+    
+        .card h3 {
+            color: white;
+            font-family: sans-serif;
+            margin-top: 5px;
+            position: relative;
+            bottom: -140px;
+            left: 0px;
+        }
+
+        .card p {
+            color: white;
+            font-family: sans-serif;
+            margin-top: 5px;
+            position: relative;
+            bottom: -125px;
+            left: 0px;
+        }
+    
+        .card a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .copyright {
+    position: absolute;
+    top: auto 2020px;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem;
+    color: #fff;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+        @media screen and (max-width: 500px) {
+            .title {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Further</h1>
+
+
+    <div class="container">
+        <input class="search" type="text" id="searchInput" placeholder="Search script by game.">
+        <div id="cardContainer" class="card-grid"></div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const cards = [
+                {
+                    title: "Pet Simulator 99",
+                    image: "images/card-image/ps99.png",
+                    description: "scripts: 1",
+                    link: "scripts/pet-simulator-99",
+                },
+                {
+                    title: "Blade Ball",
+                    description: "scripts: 1",
+                    image: "images/card-image/blade-ball.png",
+                    link: "scripts-page/blade-ball.html",
+                },
+                {
+                    title: "Misc",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Foot Ball Fusion",
+                    description: "scripts: 0",
+                    image: "images/card-image/football.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Bloxfruits",
+                    description: "scripts: 1",
+                    image: "images/card-image/bloxfruits.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Sol's RNG",
+                    description: "scripts: 1",
+                    image: "images/card-image/sols.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "JailBreak",
+                    description: "scripts: 1",
+                    image: "images/card-image/jailbreak.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Dahood",
+                    description: "scripts: 7",
+                    image: "images/card-image/dahood.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Funky Friday",
+                    description: "scripts: 1",
+                    image: "images/card-image/funky.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Bedwars",
+                    description: "scripts: 3",
+                    image: "images/card-image/bedwars.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Doors",
+                    description: "scripts: 0",
+                    image: "images/card-image/doors.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Evade",
+                    description: "scripts: 0",
+                    image: "images/card-image/evade.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Build A Boat For Treasure",
+                    description: "scripts: 0",
+                    image: "images/card-image/build-a-boat.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Slap Battles",
+                    description: "scripts: 0",
+                    image: "images/card-image/slap.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Gunfight Arena",
+                    description: "scripts: 0",
+                    image: "images/card-image/gunfight.png",
+                    link: "scripts/gunfight-arena.html",
+                },
+                {
+                    title: "Aresenal",
+                    description: "scripts: 0",
+                    image: "images/card-image/arsenal.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://jailbreak.com/ps99",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://example.com",
+                },
+                {
+                    title: "Game Name",
+                    description: "scripts: 0",
+                    image: "images/card-image/Further.png",
+                    link: "https://example.com",
+                },
+            ];
+        const searchInput = document.getElementById("searchInput");
+        const cardContainer = document.getElementById("cardContainer");
+        function renderCards(query) {
+            cardContainer.innerHTML = "";
+            const filteredCards = cards.filter(card => card.title.toLowerCase().includes(query.toLowerCase()));
+            filteredCards.forEach(card => {
+                const cardElement = document.createElement("div");
+                cardElement.classList.add("card");
+                cardElement.addEventListener("click", function() {
+                    window.location.href = card.link;
+                });
+                if (card.image) {
+                    const imgElement = document.createElement("img");
+                    imgElement.src = card.image;
+                    cardElement.appendChild(imgElement);
+                }
+                const titleElement = document.createElement("h3");
+                titleElement.textContent = card.title;
+                cardElement.appendChild(titleElement);
+
+                const descriptionElement = document.createElement("p");
+                descriptionElement.textContent = card.description;
+                cardElement.appendChild(descriptionElement);
+                
+                cardContainer.appendChild(cardElement);
+            });
+        }
+        searchInput.addEventListener("input", function () {
+            renderCards(searchInput.value);
+        });
+        renderCards("");
+    });
+</script>
+
+</body>
+</html>

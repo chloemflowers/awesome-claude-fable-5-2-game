@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Physics Query Benchmark</title>
+        <style>
+            body {
+                background: #15191f;
+                color: #e8edf2;
+                font: 14px/1.5 system-ui, sans-serif;
+                margin: 2rem;
+            }
+            pre {
+                background: #202630;
+                overflow: auto;
+                padding: 1rem;
+                white-space: pre-wrap;
+            }
+            a {
+                color: #8ab4f8;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Physics Query Benchmark</h1>
+        <p>
+            CPU timing for raycasts, overlaps, and shape casts. Collision
+            detection uses sweep-and-prune in both runs. The query index changes
+            between sweep-and-prune and the dynamic AABB tree. Each run uses
+            16, 64, or 256 dynamic bodies in stack, sparse, and clustered layouts.
+            The benchmark also loads the 200-body performance scene. It reports
+            the mixed physics stress scene too. Query samples include hits and
+            misses with varied shapes and paths. The report includes snapshot
+            and index-sync p95, proxy creation and reuse, and result parity.
+            No renderer is used.
+        </p>
+        <p>
+            <a href="./collision-broadphase.html">Open the 3D collision benchmark</a>
+            · <a href="../2d/query-broadphase-2d.html">Open the 2D query benchmark</a>
+        </p>
+        <pre id="results">Preparing query benchmark…</pre>
+        <p id="save-status" role="status">
+            Result will save automatically when the run completes.
+        </p>
+        <button id="retry-save" type="button" hidden>Retry Save</button>
+        <script type="module">
+            import { SavePhysicsBenchmarkResult } from "../benchmark-result-client.js";
+
+            const resultsElement = document.querySelector("#results");
+            const saveStatusElement = document.querySelector("#save-status");
+            const retrySaveButton = document.querySelector("#retry-save");
+            let completedReport = null;
+            resultsElement.textContent = "Loading benchmark modules…";
+
+            try {
+                const [
+                    { Profiler },
+                    baseline,
+                    { RunAlternatingPhysicsBenchmarkCaptures },
+                ] = await Promise.all([
+                    import("../../../diagnostics/profiling/profiler.js"),
+                    import("./physics-benchmark.js"),
+                    import("../physics-benchmark-capture-runner.js"),
+                ]);
+                const {
+                    CreatePhysicsQueryBenchmarkHarness,
+                    CreatePhysicsQueryBenchmarkWorkload,
+                    CreatePhysicsQueryBenchmarkHarnessFromDocument,
+                    CreatePhysicsQueryBenchmarkWorkloadFromScene,
+                    PhysicsBaselineBodyCounts,
+                    PhysicsBaselineLayouts,
+                    PhysicsBaselineWarmupFrames,
+                    PhysicsBroadphaseBenchmarkCaptures,
+                    PhysicsBroadphaseBenchmarkStrategies,
+                    PhysicsQueryBenchmarkSampleFrames,
+                    PhysicsQueryBenchmarkTypes,
+                    SummarizePhysicsBaseline,
+                    SummarizePhysicsQueryCaptures,
+                } = baseline;
+
+                async function SaveCompletedReport(benchmarkId) {
+                    if (!completedReport) {
+                        return;
+                    }
+
+                    retrySaveButton.hidden = true;
+                    retrySaveButton.disabled = true;
+                    saveStatusElement.textContent = "Saving benchmark result…";
+
+                    try {
+                        const result = await SavePhysicsBenchmarkResult(
+                            benchmarkId,
+                            completedReport,
+                        );
+                        saveStatusElement.textContent =
+                            `Saved result to ${result.path}.`;
+                    } catch (error) {
+                        saveStatusElement.textContent =
+                            `Could not save result: ${error.message}`;
+                        retrySaveButton.hidden = false;
+                        retrySaveButton.disabled = false;
+                    }
+                }
+
+                retrySaveButton.addEventListener("click", () => {
+                    void SaveCompletedReport("query-broadphase");
+                });
+
+                const benchmarkSceneDocuments = new Map();
+                for (const [layout, fileName] of [
+                    ["performance-test", "performance-test.scene.json"],
+                    ["physics-stress-test", "physics-stress-test.scene.json"],
+                ]) {
+                    const response = await fetch(
+                        new URL(`../../../../assets/scenes/${fileName}`, import.meta.url),
+                    );
+                    if (!response.ok) {
+                        throw new Error(
+                            `Could not load ${fileName}: ${response.status}`,
+                        );
+                    }
+                    benchmarkSceneDocuments.set(layout, await response.json());
+                }
+                const queryMethods = {
+                    raycast: "Raycast",
+                    overlap: "Overlap",
+                    shapeCast: "ShapeCast",
+                };
+
+                function RoundMilliseconds(value) {
+                    return Number(value.toFixed(3));
+                }
+
+                function SummarizeSamples(samples) {
+                    const sorted = [...samples].sort((left, right) => left - right);
+                    const percentile = (value) =>
+                        sorted[Math.max(0, Math.ceil(sorted.length * value) - 1)] ?? 0;
+                    return {
+                        p50: RoundMilliseconds(percentile(0.5)),
+                        p95: RoundMilliseconds(percentile(0.95)),
+                        max: RoundMilliseconds(sorted.at(-1) ?? 0),
+                    };
+                }
+
+                function NormalizeHit(hit, entityManager) {
+                    const normalizeNumber = (value) =>
+                        Number(value.toFixed(6));
+                    return [
+                        entityManager.GetEntityName(hit.entityId),
+                        hit.colliderIndex,
+                        normalizeNumber(hit.distance),
+                        hit.point.ToArray().map(normalizeNumber),
+                        hit.normal.ToArray().map(normalizeNumber),
+                        hit.isTrigger,
+                    ];
+                }
+
+                function CreateResultSignature(queryType, result, entityManager) {
+                    if (queryType === "overlap") {
+                        return JSON.stringify(
+                            result
+                                .map((hit) => NormalizeHit(hit, entityManager))
+                                .sort((left, right) =>
+                                    JSON.stringify(left).localeCompare(
+                                        JSON.stringify(right),
+                                    ),
+                                ),
+                        );
+                    }
+                    return result === null
+                        ? "null"
+                        : JSON.stringify(NormalizeHit(result, entityManager));
+                }
+
+                async function YieldToBrowser() {
+                    await new Promise((resolve) => requestAnimationFrame(resolve));
+                }
+
+                async function RunQueryCapture(
+                    bodyCount,
+                    layout,
+                    queryStrategy,
+                    sceneDocument = null,
+                ) {
+                    const { scene, physicsAPI } = sceneDocument
+                        ? CreatePhysicsQueryBenchmarkHarnessFromDocument(
+                              sceneDocument,
+                              { queryStrategy },
+                          )
+                        : CreatePhysicsQueryBenchmarkHarness(
+                              bodyCount,
+                              { layout, queryStrategy },
+                          );
+                    const frameCount =
+                        PhysicsBaselineWarmupFrames +
+                        PhysicsQueryBenchmarkSampleFrames;
+                    const profiler = new Profiler({ maxFrames: frameCount });
+
+                    try {
+                        for (let frameIndex = 0; frameIndex < frameCount; frameIndex += 1) {
+                            profiler.BeginFrame(frameIndex);
+                            scene.FixedUpdate(
+                                1 / 60,
+                                (frameIndex + 1) / 60,
+                                { profiler },
+                            );
+                            profiler.EndFrame();
+                            if (frameIndex % 8 === 7) {
+                                await YieldToBrowser();
+                            }
+                        }
+
+                        const physicsSummary = SummarizePhysicsBaseline(
+                            profiler.GetFrames(),
+                        );
+                        const workloadData = sceneDocument
+                            ? CreatePhysicsQueryBenchmarkWorkloadFromScene(scene)
+                            : {
+                                  bodyCount,
+                                  queries: CreatePhysicsQueryBenchmarkWorkload(
+                                      layout,
+                                      bodyCount,
+                                  ),
+                              };
+                        const workload = workloadData.queries;
+                        const queryTimingsMs = {};
+                        const queryHitResultCounts = {};
+                        const resultSignatures = {};
+
+                        for (const queryType of PhysicsQueryBenchmarkTypes) {
+                            const method = physicsAPI[queryMethods[queryType]];
+                            for (let index = 0; index < 16; index += 1) {
+                                method(workload[index][queryType]);
+                            }
+
+                            const samples = [];
+                            const signatures = [];
+                            let hitResultCount = 0;
+                            for (let index = 0; index < workload.length; index += 1) {
+                                const startTime = performance.now();
+                                const result = method(workload[index][queryType]);
+                                samples.push(performance.now() - startTime);
+                                signatures.push(
+                                    CreateResultSignature(
+                                        queryType,
+                                        result,
+                                        scene.EntityManager,
+                                    ),
+                                );
+                                hitResultCount +=
+                                    queryType === "overlap"
+                                        ? result.length
+                                        : result === null
+                                          ? 0
+                                          : 1;
+                                if (index % 32 === 31) {
+                                    await YieldToBrowser();
+                                }
+                            }
+                            queryTimingsMs[queryType] = SummarizeSamples(samples);
+                            queryHitResultCounts[queryType] = hitResultCount;
+                            resultSignatures[queryType] = signatures;
+                        }
+
+                        return {
+                            bodyCount: workloadData.bodyCount,
+                            queryTimingsMs,
+                            queryHitResultCounts,
+                            querySnapshotP95Ms:
+                                physicsSummary.physicsStageMs[
+                                    "physics.query-snapshot"
+                                ].p95,
+                            queryIndexSyncP95Ms:
+                                physicsSummary.physicsStageMs[
+                                    "physics.query-index-sync"
+                                ].p95,
+                            queryProxyRecordsPerStepP95: {
+                                created:
+                                    physicsSummary.physicsCountersPerStep[
+                                        "physics.query-proxies.created"
+                                    ].p95,
+                                reused:
+                                    physicsSummary.physicsCountersPerStep[
+                                        "physics.query-proxies.reused"
+                                    ].p95,
+                            },
+                            resultSignatures,
+                        };
+                    } finally {
+                        scene.Dispose();
+                    }
+                }
+
+                const report = {
+                    browser: navigator.userAgent,
+                    logicalProcessors: navigator.hardwareConcurrency ?? null,
+                    fixedStepSeconds: 1 / 60,
+                    collisionStrategy: "sweep-and-prune",
+                    fixedStepsPerCapture:
+                        PhysicsBaselineWarmupFrames +
+                        PhysicsQueryBenchmarkSampleFrames,
+                    queryCountPerType: 256,
+                    queryTypes: PhysicsQueryBenchmarkTypes,
+                    queryScenarios: [],
+                    queryResultParity: [],
+                    measuredScenes: [
+                        "assets/scenes/performance-test.scene.json",
+                        "assets/scenes/physics-stress-test.scene.json",
+                    ],
+                };
+                resultsElement.textContent = JSON.stringify(report, null, 2);
+
+                const workloadScenarios = [
+                    ...PhysicsBaselineLayouts.flatMap((layout) =>
+                        PhysicsBaselineBodyCounts.map((bodyCount) => ({
+                            layout,
+                            bodyCount,
+                        })),
+                    ),
+                    ...[...benchmarkSceneDocuments.entries()].map(
+                        ([layout, sceneDocument]) => ({
+                            layout,
+                            bodyCount: 200,
+                            sceneDocument,
+                        }),
+                    ),
+                ];
+                const scenarioCaptures =
+                    await RunAlternatingPhysicsBenchmarkCaptures({
+                        scenarios: workloadScenarios,
+                        strategies: PhysicsBroadphaseBenchmarkStrategies,
+                        captureCount: PhysicsBroadphaseBenchmarkCaptures,
+                        runCapture: (
+                            { bodyCount, layout, sceneDocument },
+                            queryStrategy,
+                        ) =>
+                            RunQueryCapture(
+                                bodyCount,
+                                layout,
+                                queryStrategy,
+                                sceneDocument,
+                            ),
+                        onProgress: async ({
+                            completedCaptures,
+                            totalCaptures,
+                            scenario: { bodyCount, layout },
+                            strategy,
+                            captureIndex,
+                        }) => {
+                            resultsElement.textContent =
+                                `Query capture ${completedCaptures + 1}/${totalCaptures}: ` +
+                                `${layout}, ${bodyCount} dynamic bodies, ` +
+                                `${strategy}, run ${captureIndex + 1}/` +
+                                `${PhysicsBroadphaseBenchmarkCaptures}\n\n` +
+                                JSON.stringify(report, null, 2);
+                            await YieldToBrowser();
+                        },
+                        onCaptureGroup: ({
+                            scenario: { bodyCount, layout },
+                            captureIndex,
+                            capturesByStrategy,
+                        }) => {
+                            const [firstStrategy, secondStrategy] =
+                                PhysicsBroadphaseBenchmarkStrategies;
+                            const first = capturesByStrategy.get(firstStrategy);
+                            const second = capturesByStrategy.get(secondStrategy);
+                            const matchingQueryTypes = PhysicsQueryBenchmarkTypes.filter(
+                                (queryType) =>
+                                    JSON.stringify(first.resultSignatures[queryType]) ===
+                                    JSON.stringify(second.resultSignatures[queryType]),
+                            );
+                            report.queryResultParity.push({
+                                layout,
+                                bodyCount,
+                                capture: captureIndex + 1,
+                                matchingQueryTypes,
+                                allMatch:
+                                    matchingQueryTypes.length ===
+                                    PhysicsQueryBenchmarkTypes.length,
+                            });
+                        },
+                    });
+                report.queryScenarios = scenarioCaptures.flatMap(
+                    ({ scenario: { bodyCount, layout }, capturesByStrategy }) =>
+                        PhysicsBroadphaseBenchmarkStrategies.map(
+                            (queryStrategy) =>
+                                SummarizePhysicsQueryCaptures({
+                                    layout,
+                                    bodyCount,
+                                    queryStrategy,
+                                    captures: capturesByStrategy
+                                        .get(queryStrategy)
+                                        .map(
+                                            ({ resultSignatures, ...summary }) =>
+                                                summary,
+                                        ),
+                                }),
+                        ),
+                );
+                report.queryResultsMatch = report.queryResultParity.every(
+                    (comparison) => comparison.allMatch,
+                );
+                resultsElement.textContent = JSON.stringify(report, null, 2);
+                completedReport = report;
+                await SaveCompletedReport("query-broadphase");
+            } catch (error) {
+                resultsElement.textContent = error.stack ?? error.message;
+                saveStatusElement.textContent =
+                    "The run did not complete, so no result was saved.";
+            }
+        </script>
+    </body>
+</html>

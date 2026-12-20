@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7ef">
+  <meta name="description" content="A little village. A little possibility. Build, grow, and find your own pace in Willowbrook, a cozy village game.">
+  <title>Willowbrook — a little village, a little possibility</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+  <script defer src="engine.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="games.js"></script>
+  <script defer src="multiplayer.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#village">Skip to your village</a>
+  <header class="app-header">
+    <a class="brand" href="#" aria-label="Willowbrook home" id="brand-home"><span class="brand-symbol" data-icon="leaf"></span><span>willowbrook<span class="brand-dot">.</span><small>A LITTLE LIFE, WELL GROWN</small></span></a>
+    <div class="resource-bar" aria-label="Your resources">
+      <button class="resource-pill coin-pill" data-resource="coins" data-action="inventory" title="Open your storage"><span data-icon="coins"></span><strong id="coins-count">320</strong><span class="resource-label">coins</span></button>
+      <button class="resource-pill" data-resource="wood" data-action="inventory" title="Timber in storage"><span data-icon="wood"></span><strong id="wood-count">75</strong><span class="resource-label">timber</span></button>
+      <button class="resource-pill" data-resource="stone" data-action="inventory" title="Stone in storage"><span data-icon="stone"></span><strong id="stone-count">40</strong><span class="resource-label">stone</span></button>
+      <button class="resource-pill harvest-pill" data-action="inventory" title="Crops and goods in storage"><span data-icon="basket"></span><strong id="goods-count">0</strong><span class="resource-label">goods</span></button>
+    </div>
+    <div class="header-actions">
+      <button class="level-pill" data-action="journal" aria-label="Village level and progress"><span class="level-flower" data-icon="star"></span><span><small>VILLAGE LEVEL</small><strong id="level-number">01</strong></span><svg class="level-ring" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"></circle><circle id="level-ring-fill" cx="16" cy="16" r="12"></circle></svg></button>
+      <button class="icon-button" id="sound-button" title="Turn sound on" aria-label="Turn sound on" aria-pressed="false" data-icon="soundOff"></button>
+      <button class="icon-button" data-action="settings" aria-label="Settings and saved game" title="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <nav class="side-nav" aria-label="Game menu">
+      <div class="nav-main">
+        <button class="nav-button active" data-action="village" aria-label="Your village" title="Your village"><span data-icon="home"></span><small>Village</small></button>
+        <button class="nav-button" data-action="build" aria-label="Build something" title="Build something (B)"><span data-icon="build"></span><small>Build</small></button>
+        <button class="nav-button" data-action="journal" aria-label="Story and goals" title="Story and goals (J)"><span data-icon="book"></span><small>Journal</small><i id="quest-nav-dot" hidden></i></button>
+        <button class="nav-button" data-action="arcade" aria-label="Village arcade" title="Village arcade (P)"><span data-icon="gamepad"></span><small>Play</small></button>
+        <button class="nav-button" data-action="inventory" aria-label="Open storage" title="Storage (I)"><span data-icon="basket"></span><small>Storage</small></button>
+        <button class="nav-button" data-action="friends" aria-label="Play with friends" title="Co-op village"><span data-icon="friends"></span><small>Friends</small><i id="friends-nav-dot" hidden></i></button>
+      </div>
+      <button class="nav-button help-nav" data-action="help" aria-label="How to play" title="How to play"><span data-icon="help"></span><small>A little help</small></button>
+    </nav>
+    <main id="village" class="main-layout">
+      <section class="town-area" aria-label="Your village">
+        <div class="page-heading"><div><p class="eyebrow">SLOW DAYS. SMALL JOYS. BIG POSSIBILITIES.</p><h1>A good day to <em>grow.</em></h1></div><div class="saved-label" id="saved-label"><span class="saved-dot"></span><span id="save-status">Saved on this device</span></div></div>
+        <section class="world-panel" aria-label="Interactive village map">
+          <div class="world-topbar">
+            <div class="weather-chip"><span id="weather-icon" data-icon="sun"></span><span><strong id="season-label">Spring, day 1</strong><small id="weather-label">A little sunshine goes a long way</small></span></div>
+            <div class="time-controls"><button id="pause-button" class="small-icon" title="Pause (Space)" aria-label="Pause game" data-icon="pause"></button><button id="speed-button" title="Change game speed" aria-label="Game speed: 1 times">1×</button></div>
+          </div>
+          <button class="event-chip" id="event-chip" data-action="event"></button>
+          <div class="map-viewport" id="map-viewport"><svg id="world" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" aria-label="Village map. Use arrow keys to explore and Enter to select a plot." role="group"></svg></div>
+          <div class="map-decoration"><span class="village-label" id="village-name">Willowbrook</span><span class="map-coordinates">EST. TODAY · GROWING TOGETHER</span></div>
+          <button class="collect-all" id="collect-all"><span data-icon="basket"></span><span>Collect ready goods</span><b id="ready-count">1</b></button>
+          <div class="map-bottom"><div class="map-hint" id="map-hint"><span data-icon="pointer"></span><span>Tap a building to make a little magic.</span></div><div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button><button id="zoom-reset" aria-label="Fit entire village" title="Fit village" data-icon="fit"></button><button id="zoom-in" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button></div></div>
+          <section id="inspector" class="inspector" aria-label="Selected building" hidden></section>
+          <div class="pause-overlay" id="pause-overlay" hidden><span data-icon="pause"></span><strong>A moment of quiet.</strong><button id="resume-button" class="button primary">Keep growing <span data-icon="play"></span></button></div>
+        </section>
+        <section class="build-shelf" aria-labelledby="build-title"><div class="section-heading"><div><p class="eyebrow">A LITTLE ROOM FOR YOUR NEXT IDEA</p><h2 id="build-title">Make yourself at home.</h2></div><button class="text-button" data-action="build">All buildings <span data-icon="arrowRight"></span></button></div><div class="quick-build-grid" id="quick-build"></div></section>
+        <section class="arcade-shelf" aria-label="Village mini-games"><div class="section-heading"><div><p class="eyebrow">TAKE A LITTLE BREAK</p><h2>A little play goes a long way.</h2></div><button class="text-button" data-action="arcade">Village arcade <span data-icon="arrowRight"></span></button></div><div class="mini-game-grid" id="mini-game-grid"></div></section>
+        <footer class="town-footer"><button class="radio-pill" id="music-button" data-action="toggle-music"><span data-icon="music"></span><span><strong>Willow radio</strong><small id="music-label">A soft soundtrack for your little life</small></span><i class="equalizer"><b></b><b></b><b></b></i></button><span>No rush. Your village grows at your pace.</span><button class="text-button" data-action="help">How to play <span data-icon="arrowRight"></span></button></footer>
+      </section>
+      <aside class="village-sidebar" aria-label="Village requests and goals">
+        <div class="sidebar-heading"><span class="eyebrow">GOOD THINGS HAPPEN TOGETHER</span><h2>The village board<span class="hand-star">✳</span></h2></div>
+        <div class="welcome-note" id="welcome-note"><span class="welcome-portrait" id="welcome-portrait"></span><div><strong>Welcome home, neighbor.</strong><p>Your golden wheat is ready! Collect it and let’s make this place our own.</p></div><button id="dismiss-welcome" aria-label="Dismiss welcome note" data-icon="close"></button></div>
+        <section class="orders-section"><div class="minor-heading"><h3>A neighbor needs a hand</h3><span class="small-tag">REQUESTS</span></div><div class="order-list" id="order-list"></div></section>
+        <section class="chapter-card" id="chapter-card" aria-label="Current story chapter"></section>
+        <section class="village-stats" aria-label="Village wellbeing"><div class="stat"><span class="stat-icon people-icon" data-icon="people"></span><span><strong id="population-label">4 <small>/ 12</small></strong><small>happy neighbors</small></span></div><div class="stat"><span class="stat-icon heart-icon" data-icon="heart"></span><span><strong id="happiness-label">63<small>%</small></strong><small>village happiness</small></span></div><div class="happiness-track"><span id="happiness-fill"></span></div><p id="happiness-note">A happier village grows a little faster.</p></section>
+        <section class="community-card" id="community-card"></section>
+      </aside>
+    </main>
+  </div>
+  <div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"></section></div>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <noscript><div class="noscript-message">Willowbrook needs JavaScript to grow. Please enable it in your browser and reload this page.</div></noscript>
+</body>
+</html>

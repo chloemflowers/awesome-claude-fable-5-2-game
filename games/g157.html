@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183a30" />
+    <link rel="icon" href="/flag.svg" />
+    <meta name="description" content="Play AstraLinks in your browser. Take on Tideline Links and Coastal Nine, practice any hole or design your own course." />
+    <meta property="og:title" content="AstraLinks · Coastal Golf" />
+    <meta property="og:description" content="Can you birdie Stormbreak Cove? Play two coastal courses in your browser and challenge a friend to beat your score." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/art/astralinks.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/art/astralinks.jpg" />
+    <meta name="twitter:image:alt" content="AstraLinks at Stormbreak Cove on the Maine coast" />
+    <title>AstraLinks · Coastal Golf</title>
+    <link rel="stylesheet" href="/src/golf/golf.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="arc"><b>✳</b> ASTRALINKS</a
+      ><span class="cab">COASTAL <i>/</i> GOLF</span>
+      <button id="daily" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6 2h3v27H6zm4 0 19 6-19 7zM2 27h13v3H2z"/></svg>
+        <span>Daily Hole</span><strong id="dailyName"></strong>
+      </button>
+    </header>
+    <main>
+      <section id="lobby" aria-label="Golf clubhouse">
+        <div id="vista" aria-hidden="true"></div>
+        <svg class="seabirds" viewBox="0 0 200 90" aria-hidden="true">
+          <defs><path id="gull" d="M0 0 Q18 -2 28 10 Q37 -2 55 -3 Q37 2 28 18 Q17 4 0 0"/></defs>
+          <use href="#gull" transform="translate(32 45) rotate(-12)"/>
+          <use href="#gull" transform="translate(99 10) rotate(9) scale(.67)"/>
+          <use href="#gull" transform="translate(145 44) rotate(13) scale(.45)"/>
+        </svg>
+        <div class="title-side">
+          <h1 class="logotype" aria-label="AstraLinks">
+            <span aria-hidden="true" data-ink="Astra">Astra</span>
+            <span aria-hidden="true" data-ink="Links">Links</span>
+            <svg viewBox="0 0 210 130" aria-hidden="true">
+              <defs>
+                <radialGradient id="pearl" cx=".34" cy=".26" r=".75">
+                  <stop stop-color="white"/><stop offset=".64" stop-color="#fff9db"/><stop offset="1" stop-color="#8fbdb5"/>
+                </radialGradient>
+                <pattern id="dimples" patternUnits="userSpaceOnUse" width="17" height="20">
+                  <g fill="#154556" opacity=".24"><circle cx="4.5" cy="5" r="3.1"/><circle cx="13" cy="15" r="3.1"/></g>
+                </pattern>
+              </defs>
+              <path fill="#073237" d="M4 116 134 14l41 69-53 26Z"/>
+              <path fill="#ff7840" d="M5 115 124 42l20 45Z"/>
+              <path fill="#ffd057" d="M21 94 130 24l8 34Z"/>
+              <path fill="#fff4c9" d="M56 85 122 49l17 19Z"/>
+              <circle cx="144" cy="53" r="47" fill="url(#pearl)" stroke="#073237" stroke-width="8"/>
+              <circle cx="144" cy="53" r="42" fill="url(#dimples)"/>
+              <path fill="white" d="M178 0q0 22 22 23-22 0-22 23-1-23-22-23 21-1 22-23"/>
+            </svg>
+          </h1>
+          <nav class="arcade-list" aria-label="Golf main menu">
+            <button id="solo">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="8"/><path d="M9 20h14l-5 4-2 7-2-7z"/></svg>
+              <span id="soloLabel">Quick play</span>
+            </button>
+            <button id="playRanked" aria-haspopup="dialog">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z"/></svg>
+              Play ranked
+            </button>
+            <!-- local:lan --><button id="lan">
+              <svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="6"/><circle cx="23" cy="12" r="5"/><path d="M1 27q0-9 10-9t10 9zm20-7q9-2 10 7h-8z"/></svg>
+              Play a friend
+            </button><!-- endlocal -->
+            <button id="courses" aria-haspopup="dialog">
+              <svg viewBox="0 0 32 32"><path d="M9 2h3v21H9Zm4 1 16 5-16 5zM7 19v5h7v-6c17-3 23 11 3 11S-2 21 7 19"/></svg>
+              Courses
+            </button>
+            <button id="practice" aria-haspopup="dialog">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 0v8m0 16v8M0 16h8m16 0h8"/></svg>
+              Practice
+            </button>
+            <button id="rankings" aria-haspopup="dialog">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 4h16v7q0 10-8 10T8 11ZM8 7H3q0 9 6 9m15-9h5q0 9-6 9M16 21v6m-7 1h14"/></svg>
+              Leaderboard
+            </button>
+            <button id="topShots">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v26l23-13Z"/></svg>
+              Top Shots
+            </button>
+            <!-- local:builder --><button id="builder">
+              <svg viewBox="0 0 32 32"><path d="m2 30 2-9 15-15 7 7-15 15zm19-26 3-3q2-1 6 4t-2 6zM5 26l2 1 2-1-4-4Z" fill-rule="evenodd"/></svg>
+              Course builder
+            </button><!-- endlocal -->
+          </nav>
+          <p id="message" role="status"></p>
+        </div>
+        <aside id="selection" aria-live="polite">
+          <small id="selectionMode"></small>
+          <h2 id="selectionName"></h2>
+          <p id="details"></p>
+          <button id="resume" hidden></button>
+          <button id="resumeRanked" hidden></button>
+          <button id="routing"><svg viewBox="0 0 24 20"><path d="M1 1h22v18H1zM1 7h22M1 13h22M9 7v12m7-12v12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Scorecard</button>
+        </aside>
+        <div class="key-strip"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Select</span></div>
+        <dialog id="board" aria-labelledby="boardTitle">
+          <div class="board-top">
+            <small id="boardDate">AstraLinks &nbsp; / &nbsp; All time</small>
+            <h2 id="boardTitle">Leaderboard</h2>
+            <button id="boardClose" aria-label="Close">×</button>
+          </div>
+          <div id="boardCourses" aria-label="Ranked courses"></div>
+          <section class="board-paper">
+            <select id="boardHole" aria-label="Course or hole standings" hidden></select>
+            <div id="boardInfo"></div>
+            <div id="standings"></div>
+          </section>
+          <form id="rankEntry">
+            <div id="claim">
+              <label for="handle">Pick a nickname</label>
+              <p id="nicknameInfo">Your nickname, hole and round scores, and Top Shots replays are public.</p>
+              <input id="handle" aria-describedby="nicknameInfo nicknameRules" placeholder="e.g. BirdieBee" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+              <p id="nicknameRules">3–16 letters, numbers or underscores</p>
+            </div>
+            <div id="myRank" hidden></div>
+            <div class="rank-actions">
+              <button id="rankStart">Play ranked</button>
+              <button id="rankDiscard" type="button" hidden>Start new round</button>
+            </div>
+          </form>
+          <div id="playerTools" hidden>
+            <button id="backup" type="button">Get recovery code</button>
+            <button id="recover" type="button">Have a recovery code?</button>
+            <button id="dailyPractice" type="button">Practice today’s hole</button>
+          </div>
+          <form id="recovery" hidden>
+            <label for="recoveryCode" id="recoveryLabel">One-time recovery code</label>
+            <input id="recoveryCode" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32">
+            <button id="useCode">Restore</button>
+            <button type="button" id="cancelCode">Close</button>
+          </form>
+          <p id="boardStatus" role="status"></p>
+        </dialog>
+        <dialog id="chooser" aria-labelledby="chooseTitle">
+          <div class="choose-heading">
+            <h2 id="chooseTitle"></h2>
+            <button id="openLab" hidden>Putting lab</button>
+            <select id="courseMode" aria-label="Play mode">
+              <option value="solo">Quick play</option>
+            </select>
+            <button id="closeChoices" aria-label="Close menu">×</button>
+          </div>
+          <div id="practiceCourse">
+            <button id="prevCourse" aria-label="Previous course">‹</button>
+            <strong id="practiceName"></strong>
+            <button id="nextCourse" aria-label="Next course">›</button>
+          </div>
+          <div id="practiceRoutes" class="route-options" role="group" aria-label="Practice holes"></div>
+          <div id="carousel" aria-label="Course carousel">
+            <button id="previous" aria-label="Previous course">‹</button>
+            <div id="poster" role="group" tabindex="-1" aria-labelledby="courseTitle" aria-describedby="courseStats">
+              <span id="coursePosition"></span>
+              <strong id="courseTitle" aria-live="polite"></strong>
+              <span id="courseStats"></span>
+              <div id="courseRoutes" class="route-options" role="group" aria-label="Select round"></div>
+            </div>
+            <button id="next" aria-label="Next course">›</button>
+            <div id="courseDots"></div>
+          </div>
+          <div id="choices"></div>
+        </dialog>
+      </section>
+      <section id="game" hidden>
+        <canvas id="world" aria-label="Three-dimensional golf course"></canvas>
+        <div id="broadcast" hidden>
+          <div class="replay-actions">
+            <button id="pauseClip">Pause</button>
+            <button id="nextClip">Next</button>
+            <button id="endClip">Clubhouse</button>
+          </div>
+          <div class="replay-title">
+            <small id="clipSource"></small>
+            <strong id="clipResult"></strong>
+            <span id="clipDetail"></span>
+            <i id="clipProgress"></i>
+          </div>
+        </div>
+        <div class="holehud">
+          <small id="courseLabel"></small>
+          <h2 id="holeLabel"></h2>
+          <span id="holeStats"></span>
+          <div class="wind" title="Wind direction relative to your aim">
+            <i id="windArrow" aria-hidden="true">↑</i> WIND <span id="wind"></span>
+          </div>
+          <button id="flyover" type="button" aria-keyshortcuts="V" title="Toggle flyover (V)"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 3q6 0 10 6Q15 2 23 1q-8 3-12 12Q7 6 1 3Z" fill="currentColor"/></svg><span>Fly over hole</span><kbd>V</kbd></button>
+        </div>
+        <div class="gameTop">
+          <button id="fullscreen" title="Full screen (F)" aria-label="Full screen" aria-keyshortcuts="F" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+              <path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
+            </svg>
+          </button>
+          <button id="help" title="How to play" aria-label="How to play">?</button>
+          <button id="exitGame">Clubhouse</button>
+        </div>
+        <div id="mapPanel">
+          <canvas id="radar" width="380" height="492" aria-label="Overhead hole map"></canvas>
+          <button id="puttingOptions" type="button" hidden aria-expanded="false" aria-controls="labPanel">HUD options</button>
+        </div>
+        <div class="controls">
+          <div class="shot-info">
+            <small id="ownership"></small><strong id="shotStats"></strong>
+            <span id="elevation"></span><span id="lastShot" role="status"></span>
+            <div class="backspin" role="group" aria-label="Backspin for next shot">
+              <button id="stop" aria-pressed="false" title="Check the ball after its first hop">
+                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2q8 3 11 14m0 0h9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="15" r="3.4"/></svg>Stop
+              </button>
+              <button id="spin" aria-pressed="false" title="Pull the ball back after its first hop">
+                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4 4q14-7 16 4t-14 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 10-8 4 6 6z"/><circle cx="11" cy="8" r="3"/></svg>Spin
+              </button>
+            </div>
+          </div>
+          <div class="swingbar">
+            <div class="bag">
+              <button id="club" title="Change club (↑ ↓)" aria-keyshortcuts="ArrowUp ArrowDown" aria-expanded="false" aria-controls="clubList">
+                <svg class="club-art" viewBox="0 0 52 52" aria-hidden="true">
+                  <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" opacity=".55"/>
+                  <path d="M10 16l5-5m-6 9 11-11m14 32 9-9m-6 10 5-5" stroke="currentColor" opacity=".55"/>
+                  <g id="iron">
+                    <path d="M39 6 29 27c-4 1-8-3-14-3-4 0-6 3-6 8q0 7 6 7h12c4 0 6-3 6-7l9-23z"/>
+                    <path d="M12 29l12 2m-12 1 12 1m-12 2h12" stroke="#153932" fill="none"/>
+                  </g>
+                  <g id="wood">
+                    <path d="M39 6 29 25Q9 18 9 32q1 10 17 8 8-1 7-10L42 9Z"/>
+                    <path d="m12 32q6 6 16 3m-15 1q6 4 13 2" stroke="#153932" fill="none"/>
+                  </g>
+                  <path id="putter" d="M38 6 28 30H10v8h23v-8h-1L41 8Z"/>
+                </svg>
+                <span><small>Club <span id="clubRange"></span></small><span id="clubName"></span></span>
+                <svg class="chevron" viewBox="0 0 16 10" aria-hidden="true"><path d="m1 9 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <div id="clubList" role="group" aria-label="Choose club" hidden></div>
+            </div>
+            <div class="aimbuttons">
+              <button id="left" aria-label="Aim left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 2-14 10 14 10-4-10z"/></svg></button>
+              <span><small>Aim</small><output id="angle"></output></span>
+              <button id="right" aria-label="Aim right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 2 14 10L6 22l4-10z"/></svg></button>
+            </div>
+            <div class="swing-meter" id="swingMeter" data-phase="idle">
+              <div class="meter-label"><strong id="swingPhase">Swing timing</strong><output id="powerVal"></output></div>
+              <div class="meter-track" aria-hidden="true">
+                <i id="powerTarget"></i><i class="strike-zone"></i><i id="swingNeedle"></i>
+              </div>
+              <span id="swingHint">Tap / Space · Gold then green</span>
+            </div>
+            <button id="swing">
+              <svg viewBox="0 0 36 42" aria-hidden="true">
+                <circle cx="18" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.3"/>
+                <path d="M9 26q9 4 18 0l-6 5-2 9h-2l-2-9zM2 7l4 3-5-1zm29 3 4-3 1 2zM2 19l5-2-4 4zm28-2 5 2-1 2z"/>
+                <path d="M12 16h.1m1.9 3h.1m1.9-2h.1m1.9 4h.1m1.9-3h.1m1.9 2h.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Start swing</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- local:builder --><section id="editor" hidden>
+        <div class="edit-head">
+          <div>
+            <small>COURSE BUILDER</small>
+            <h2>Design studio</h2>
+          </div>
+          <button id="back">Clubhouse ↗</button>
+        </div>
+        <div class="edit-grid">
+          <div class="mapboard">
+            <canvas
+              id="plan"
+              width="550"
+              height="760"
+              aria-label="Interactive overhead course plan"
+            ></canvas>
+          </div>
+          <div class="edit-panel">
+            <label>Course name<input id="cname" maxlength="50" /></label>
+            <div class="row">
+              <button id="newCourse">New course</button
+              ><button id="importCourse">Import</button
+              ><button id="exportCourse">Export</button
+              ><input id="file" type="file" accept=".json" hidden />
+            </div>
+            <hr />
+            <label>Hole<select id="holes"></select></label>
+            <div class="row">
+              <button id="addHole">Add hole</button
+              ><button id="removeHole">Remove hole</button>
+            </div>
+            <div class="row">
+              <label>Hole name<input id="hname" maxlength="50" /></label
+              ><label
+                >Par<select id="par">
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                </select></label
+              >
+            </div>
+            <hr />
+            <label>Map tools</label>
+            <div id="tools"></div>
+            <p id="toolHint" class="hint"></p>
+            <div id="terrainBrush" class="terrain-brush" hidden>
+              <label><span id="terrainHeightLabel">Height (yd)</span><input id="terrainHeight" type="number" value="24" step="1" /></label>
+              <label>Width (yd)<input id="terrainWidth" type="number" value="96" step="2" /></label>
+              <label>Length (yd)<input id="terrainLength" type="number" value="120" step="2" /></label>
+            </div>
+            <div class="row">
+              <button id="undo">Undo map edit</button>
+              <button id="previewHole">Preview hole in 3D</button>
+            </div>
+            <hr />
+            <button id="save" class="primary">Save course <b>↗</b></button>
+            <p id="editMsg" role="status"></p>
+          </div>
+        </div>
+      </section><!-- endlocal -->
+    </main>
+    <!-- local:builder --><dialog id="holePreview" aria-labelledby="previewTitle">
+      <h2 id="previewTitle">Hole preview</h2>
+      <canvas id="previewWorld" aria-label="3D flyover of the edited hole"></canvas>
+      <form method="dialog">
+        <button id="replayPreview" type="button">Replay flyover</button>
+        <button>Back to editor</button>
+      </form>
+    </dialog><!-- endlocal -->
+    <dialog id="routeCard" aria-labelledby="routeTitle">
+      <small>ASTRALINKS GOLF CLUB &nbsp; / &nbsp; MAINE</small>
+      <h2 id="routeTitle">Tideline Links</h2>
+      <table>
+        <thead><tr><th>Hole</th><th>Par</th><th>Yd</th><th>The shot</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <form method="dialog"><button class="primary">Back to clubhouse</button></form>
+    </dialog>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div id="modalHead">
+        <small id="modalKicker"></small>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <div id="modalBody"></div>
+      <div id="modalActions"></div>
+    </dialog>
+    <script type="module" src="/src/golf/main.js"></script>
+  </body>
+</html>
