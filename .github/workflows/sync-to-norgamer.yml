@@ -1,0 +1,41 @@
+name: Sync new games to NorGamer
+
+on:
+  schedule:
+    # 30 min after the repo's daily auto-collect (UTC 16:00)
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync new games to NorGamer
+        env:
+          NORGAMER_MCP_TOKEN: ${{ secrets.NORGAMER_MCP_TOKEN }}
+          MAX_NEW: "20"
+        run: python3 scripts/sync_to_norgamer.py
+
+      - name: Commit import state
+        continue-on-error: true
+        run: |
+          if [ -n "$(git status --porcelain norgamer-imported.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add norgamer-imported.json
+            git commit -m "auto: sync new games to NorGamer"
+            git pull --rebase origin ${{ github.ref_name }} || true
+            git push
+          else
+            echo "No new games"
+          fi
