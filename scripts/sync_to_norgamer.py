@@ -125,6 +125,10 @@ def norm_url(u):
         return ""
 
 
+def norm_name(n):
+    return re.sub(r'[^\w]', '', unicodedata.normalize("NFKC", str(n)).lower())
+
+
 def main():
     if not TOKEN:
         print("ERROR: NORGAMER_MCP_TOKEN not set"); sys.exit(1)
@@ -137,7 +141,7 @@ def main():
     print(f"directory.json has {len(entries)} games", flush=True)
 
     imp_path = os.path.join(REPO_ROOT, "norgamer-imported.json")
-    try: imported = set(json.load(open(imp_path)))
+    try: imported = {norm_name(x) for x in json.load(open(imp_path))}
     except Exception: imported = set()
 
     # URL-level dedup seed (prevents -2 duplicate game pages when titles collide)
@@ -162,10 +166,11 @@ def main():
                ("github.com", "x.com", "twitter.com", "claude.ai", "chatgpt.com",
                 "docs.google.com", "youtube.com", "t.co", "notion.so")):
             continue
-        if name in imported: continue
+        nn = norm_name(name)
+        if nn in imported: continue
         nu = norm_url(url)
         if nu and nu in play_urls:
-            imported.add(name)
+            imported.add(nn)
             continue
         base = slugify(name)
         slug = base; n = 2
@@ -213,7 +218,7 @@ def main():
             }, timeout=60)
             if r.get("path") or r.get("revision") or r.get("id"):
                 added += 1
-                imported.add(name)
+                imported.add(nn)
                 existing_slugs.add(slug)
                 if nu: play_urls.add(nu)
                 print(f"  + {name} -> /game/{slug}", flush=True)
