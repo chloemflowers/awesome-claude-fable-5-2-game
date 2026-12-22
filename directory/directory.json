@@ -1,8 +1,9 @@
 {
- "updated": "2026-12-22 12:27",
+ "updated": "2026-12-22 12:37",
  "total": 177,
  "sources": {
   "fengyiqicoder/awesome-fable-5.2": 152,
+  "xianyu110/awesome-fable-5.2": 138,
   "vibegamer.io": 103
  },
  "entries": [
@@ -34,22 +35,13 @@
    "id": 3
   },
   {
-   "name": "DRIFT: A Harma Story",
-   "url": "https://drift.harma.cc/en",
-   "author": "Rencrypta",
-   "source": "https://vibegamer.io/game/drift-a-harma-story",
-   "upstream": "vibegamer.io",
-   "genre_hint": "3D、Adventure、Puzzle、Story、Space",
-   "id": 4
-  },
-  {
    "name": "Danfo Run",
    "url": "https://danforun.com",
    "author": "Eureka",
    "source": "https://vibegamer.io/game/danfo-run",
    "upstream": "vibegamer.io",
    "genre_hint": "Driving、Runner、Arcade",
-   "id": 5
+   "id": 4
   },
   {
    "name": "EBB",
@@ -58,7 +50,7 @@
    "source": "https://vibegamer.io/game/ebb",
    "upstream": "vibegamer.io",
    "genre_hint": "3D、Platformer、Puzzle",
-   "id": 6
+   "id": 5
   },
   {
    "name": "Evensong",
@@ -67,7 +59,7 @@
    "source": "https://vibegamer.io/game/evensong",
    "upstream": "vibegamer.io",
    "genre_hint": "3D、Combat",
-   "id": 7
+   "id": 6
   },
   {
    "name": "GO AGAIN",
@@ -76,7 +68,7 @@
    "source": "https://vibegamer.io/game/go-again",
    "upstream": "vibegamer.io",
    "genre_hint": "Shooter、Action、3D",
-   "id": 8
+   "id": 7
   },
   {
    "name": "Getsumen Express",
@@ -85,7 +77,7 @@
    "source": "https://vibegamer.io/game/getsumen-express",
    "upstream": "vibegamer.io",
    "genre_hint": "3D、Exploration、Shooter",
-   "id": 9
+   "id": 8
   },
   {
    "name": "Gilt & Gutter",
@@ -94,7 +86,7 @@
    "source": "https://vibegamer.io/game/gilt-and-gutter",
    "upstream": "vibegamer.io",
    "genre_hint": "FPS、Shooter、3D",
-   "id": 10
+   "id": 9
   },
   {
    "name": "Great Wave",
@@ -103,7 +95,7 @@
    "source": "https://vibegamer.io/game/great-wave",
    "upstream": "vibegamer.io",
    "genre_hint": "Arcade、Sports",
-   "id": 11
+   "id": 10
   },
   {
    "name": "Handful: Island God Game",
@@ -112,7 +104,7 @@
    "source": "https://vibegamer.io/game/handful-island-god-game",
    "upstream": "vibegamer.io",
    "genre_hint": "Sandbox、Puzzle、3D、Cosy",
-   "id": 12
+   "id": 11
   },
   {
    "name": "Lumenvale",
@@ -121,7 +113,7 @@
    "source": "https://vibegamer.io/game/lumenvale",
    "upstream": "vibegamer.io",
    "genre_hint": "Open world、Adventure、Cosy",
-   "id": 13
+   "id": 12
   },
   {
    "name": "Memory of Teresa: The Storm Spire",
@@ -130,7 +122,7 @@
    "source": "https://vibegamer.io/game/memory-of-teresa-the-storm-spire",
    "upstream": "vibegamer.io",
    "genre_hint": "Dark fantasy、Action、3D",
-   "id": 14
+   "id": 13
   },
   {
    "name": "Neon Canyon Run (Claude Fable 5.2)",
@@ -139,7 +131,7 @@
    "source": "https://vibegamer.io/game/neon-canyon-run-claude-fable-5-2",
    "upstream": "vibegamer.io",
    "genre_hint": "3D、Runner、Arcade",
-   "id": 15
+   "id": 14
   },
   {
    "name": "Neon Canyon Run (Claude Fable 5.2, with shell)",
@@ -148,7 +140,7 @@
    "source": "https://vibegamer.io/game/neon-canyon-run-claude-fable-5-2-shell",
    "upstream": "vibegamer.io",
    "genre_hint": "3D、Runner、Arcade",
-   "id": 16
+   "id": 15
   },
   {
    "name": "Painted Valley",
@@ -157,7 +149,7 @@
    "source": "https://vibegamer.io/game/painted-valley",
    "upstream": "vibegamer.io",
    "genre_hint": "Cosy、3D",
-   "id": 17
+   "id": 16
   },
   {
    "name": "Rifts",
@@ -166,7 +158,7 @@
    "source": "https://vibegamer.io/game/rifts",
    "upstream": "vibegamer.io",
    "genre_hint": "Action、Multiplayer、3D",
-   "id": 18
+   "id": 17
   },
   {
    "name": "Saltfire",
@@ -175,7 +167,7 @@
    "source": "https://vibegamer.io/game/saltfire",
    "upstream": "vibegamer.io",
    "genre_hint": "Racing、Combat、3D",
-   "id": 19
+   "id": 18
   },
   {
    "name": "The Clockmaker's Heart",
@@ -184,7 +176,7 @@
    "source": "https://vibegamer.io/game/the-clockmakers-heart",
    "upstream": "vibegamer.io",
    "genre_hint": "Puzzle、3D",
-   "id": 20
+   "id": 19
   },
   {
    "name": "The Lost Storm",
@@ -193,7 +185,7 @@
    "source": "https://vibegamer.io/game/the-lost-storm",
    "upstream": "vibegamer.io",
    "genre_hint": "RPG、Action、Dark fantasy",
-   "id": 21
+   "id": 20
   },
   {
    "name": "Tidewright",
@@ -202,7 +194,7 @@
    "source": "https://vibegamer.io/game/tidewright",
    "upstream": "vibegamer.io",
    "genre_hint": "Adventure、3D",
-   "id": 22
+   "id": 21
   },
   {
    "name": "Valley Ride",
@@ -211,7 +203,7 @@
    "source": "https://vibegamer.io/game/valley-ride",
    "upstream": "vibegamer.io",
    "genre_hint": "Cosy、Adventure、3D",
-   "id": 23
+   "id": 22
   },
   {
    "name": "Valsera — side-scrolling RPG",
@@ -220,7 +212,7 @@
    "source": "https://vibegamer.io/game/valsera-side-scrolling-rpg",
    "upstream": "vibegamer.io",
    "genre_hint": "Adventure、2D",
-   "id": 24
+   "id": 23
   },
   {
    "name": "What the Water Keeps",
@@ -229,7 +221,7 @@
    "source": "https://vibegamer.io/game/what-the-water-keeps",
    "upstream": "vibegamer.io",
    "genre_hint": "Adventure、3D、Cosy",
-   "id": 25
+   "id": 24
   },
   {
    "name": "Yoyo Survival",
@@ -238,7 +230,7 @@
    "source": "https://vibegamer.io/game/yoyo-survival",
    "upstream": "vibegamer.io",
    "genre_hint": "Action、Roguelite、Arcade",
-   "id": 26
+   "id": 25
   },
   {
    "name": "8848 — a survival game on Everest",
@@ -246,7 +238,7 @@
    "author": "@AravSrinivas",
    "source": "https://x.com/AravSrinivas/status/2126731322123227495",
    "upstream": "fengyiqicoder",
-   "id": 27
+   "id": 26
   },
   {
    "name": "ASHEN VIGIL",
@@ -254,7 +246,7 @@
    "author": "@CapyCola",
    "source": "https://x.com/CapyCola/status/2123707546779451602",
    "upstream": "fengyiqicoder",
-   "id": 28
+   "id": 27
   },
   {
    "name": "Age of Epochs — a holiday-break game",
@@ -262,7 +254,7 @@
    "author": "@sokrypton",
    "source": "https://x.com/sokrypton/status/2126919540638691352",
    "upstream": "fengyiqicoder",
-   "id": 29
+   "id": 28
   },
   {
    "name": "Aphelion Station — a Quake 3-inspired arena shooter",
@@ -270,7 +262,7 @@
    "author": "@AravSrinivas",
    "source": "https://x.com/AravSrinivas/status/2127435993674641499",
    "upstream": "fengyiqicoder",
-   "id": 30
+   "id": 29
   },
   {
    "name": "Ashgate — a sci-fi turn-based RPG",
@@ -278,7 +270,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2130441103069634673",
    "upstream": "fengyiqicoder",
-   "id": 31
+   "id": 30
   },
   {
    "name": "Aussie Outback 4x4",
@@ -286,7 +278,7 @@
    "author": "@SamGCoder",
    "source": "https://x.com/SamGCoder/status/2121513178303811931",
    "upstream": "fengyiqicoder",
-   "id": 32
+   "id": 31
   },
   {
    "name": "BLIGHT — a soulslike boss fight demo",
@@ -294,7 +286,7 @@
    "author": "@xikhar",
    "source": "https://x.com/xikhar/status/2130128573747036616",
    "upstream": "fengyiqicoder",
-   "id": 33
+   "id": 32
   },
   {
    "name": "BRICK SIEGE — 3D brick-fortress destruction game",
@@ -302,15 +294,15 @@
    "author": "@junchengyan",
    "source": "https://x.com/junchengyan/status/2130607786925117822",
    "upstream": "fengyiqicoder",
-   "id": 34
+   "id": 33
   },
   {
-   "name": "BRIX '84",
+   "name": "BRIX '84 打砖块",
    "url": "https://remix.gg/g/brix-84",
    "author": "@0xChuckstock",
-   "source": "",
-   "upstream": "fengyiqicoder",
-   "id": 35
+   "source": "https://x.com/0xChuckstock/status/2120896397839126579",
+   "upstream": "xianyu110",
+   "id": 34
   },
   {
    "name": "Babushka — an MMO shooter in a frozen city",
@@ -318,7 +310,7 @@
    "author": "@BabushkaEnjoyer",
    "source": "",
    "upstream": "fengyiqicoder",
-   "id": 36
+   "id": 35
   },
   {
    "name": "Banana Mine Rush",
@@ -326,7 +318,7 @@
    "author": "@0xChuckstock",
    "source": "https://x.com/0xChuckstock/status/2120125184606658728",
    "upstream": "fengyiqicoder",
-   "id": 37
+   "id": 36
   },
   {
    "name": "Bistro School",
@@ -334,7 +326,7 @@
    "author": "@WilliamZhu3541",
    "source": "https://x.com/WilliamZhu3541/status/2123173309286158597",
    "upstream": "fengyiqicoder",
-   "id": 38
+   "id": 37
   },
   {
    "name": "Brushwild: a procedural open-world RPG",
@@ -342,7 +334,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2125321244686029289",
    "upstream": "fengyiqicoder",
-   "id": 39
+   "id": 38
   },
   {
    "name": "CRASHTERRA — an alien survival shooter from a single prompt",
@@ -350,7 +342,7 @@
    "author": "@iamchuck504",
    "source": "https://x.com/iamchuck504/status/2128353925380080013",
    "upstream": "fengyiqicoder",
-   "id": 40
+   "id": 39
   },
   {
    "name": "CRATEFALL — a brand-new MMO one-shot by Fable 5.2",
@@ -358,7 +350,7 @@
    "author": "@Raynos",
    "source": "https://x.com/Raynos/status/2126017168613466409",
    "upstream": "fengyiqicoder",
-   "id": 41
+   "id": 40
   },
   {
    "name": "CROSSTOWN — open-world New York (early preview)",
@@ -366,7 +358,7 @@
    "author": "@mattshumer_",
    "source": "https://x.com/mattshumer_/status/2120282133503820150",
    "upstream": "fengyiqicoder",
-   "id": 42
+   "id": 41
   },
   {
    "name": "Cayley flight simulator",
@@ -374,7 +366,7 @@
    "author": "@lionel_mora",
    "source": "https://x.com/lionel_mora/status/2120554787812860294",
    "upstream": "fengyiqicoder",
-   "id": 43
+   "id": 42
   },
   {
    "name": "Chairmageddon",
@@ -382,7 +374,7 @@
    "author": "@argofowl",
    "source": "https://x.com/argofowl/status/2120568779537273263",
    "upstream": "fengyiqicoder",
-   "id": 44
+   "id": 43
   },
   {
    "name": "Childhood Rug Racer",
@@ -390,7 +382,7 @@
    "author": "@noclipepe",
    "source": "https://x.com/noclipepe/status/2119728047754547326",
    "upstream": "fengyiqicoder",
-   "id": 45
+   "id": 44
   },
   {
    "name": "Cinderwatch: a tower defense in a single HTML file",
@@ -398,7 +390,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2125119969109418333",
    "upstream": "fengyiqicoder",
-   "id": 46
+   "id": 45
   },
   {
    "name": "Cloud Stunt 3D",
@@ -406,7 +398,7 @@
    "author": "@jev_chat",
    "source": "https://x.com/jev_chat/status/2120015641151426838",
    "upstream": "fengyiqicoder",
-   "id": 47
+   "id": 46
   },
   {
    "name": "Coloured Pencil",
@@ -414,7 +406,7 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2121130385723789637",
    "upstream": "fengyiqicoder",
-   "id": 48
+   "id": 47
   },
   {
    "name": "Cozy Bakery",
@@ -422,7 +414,7 @@
    "author": "@goncalo_canhoto",
    "source": "https://x.com/goncalo_canhoto/status/2120530199649432063",
    "upstream": "fengyiqicoder",
-   "id": 49
+   "id": 48
   },
   {
    "name": "Cozy Lisbon",
@@ -430,7 +422,7 @@
    "author": "@goncalo_canhoto",
    "source": "https://x.com/goncalo_canhoto/status/2119932946346094690",
    "upstream": "fengyiqicoder",
-   "id": 50
+   "id": 49
   },
   {
    "name": "DEAD SUMMER — an open-world zombie game",
@@ -438,6 +430,14 @@
    "author": "@Tetriss112",
    "source": "https://x.com/Tetriss112/status/2127141789907943831",
    "upstream": "fengyiqicoder",
+   "id": 50
+  },
+  {
+   "name": "DRIFT: Veresk-9 小行星带空间站解谜",
+   "url": "http://drift.harma.cc/en",
+   "author": "@Rencrypta",
+   "source": "https://x.com/Rencrypta/status/2123527249064321465",
+   "upstream": "xianyu110",
    "id": 51
   },
   {
@@ -585,11 +585,11 @@
    "id": 69
   },
   {
-   "name": "Go for Launch",
+   "name": "Go for Launch 从地球到月球驾驶舱",
    "url": "https://clockendbader.github.io/fable-builds/go-for-launch/",
    "author": "@clockendbader",
-   "source": "",
-   "upstream": "fengyiqicoder",
+   "source": "https://x.com/clockendbader/status/2121251400533631304",
+   "upstream": "xianyu110",
    "id": 70
   },
   {
@@ -665,11 +665,11 @@
    "id": 79
   },
   {
-   "name": "Hoppy Meadow",
+   "name": "Hoppy Meadow 跳跳草地",
    "url": "https://remix.gg/g/hoppy-meadow",
    "author": "@0xChuckstock",
-   "source": "",
-   "upstream": "fengyiqicoder",
+   "source": "https://x.com/0xChuckstock/status/2120620907865473448",
+   "upstream": "xianyu110",
    "id": 80
   },
   {
@@ -697,11 +697,11 @@
    "id": 83
   },
   {
-   "name": "IRONDUSK — Yard 7",
+   "name": "IRONDUSK — Yard 7 射击关卡",
    "url": "https://qiaomu.t5t6.com/irondusk-yard-7/",
    "author": "@vista8",
-   "source": "",
-   "upstream": "fengyiqicoder",
+   "source": "https://x.com/vista8/status/2120383046239285264",
+   "upstream": "xianyu110",
    "id": 84
   },
   {
@@ -865,11 +865,11 @@
    "id": 104
   },
   {
-   "name": "Monster Math",
+   "name": "Monster Math 怪兽数学",
    "url": "https://monstermath.ai-created.com",
    "author": "@AIandDesign",
-   "source": "",
-   "upstream": "fengyiqicoder",
+   "source": "https://x.com/AIandDesign/status/2122108555356778615",
+   "upstream": "xianyu110",
    "id": 105
   },
   {
@@ -1233,11 +1233,11 @@
    "id": 150
   },
   {
-   "name": "Tennis",
+   "name": "Tennis：让它放开做，结果是个 Pong",
    "url": "https://tennis.sixfingerpunch.com/",
    "author": "@photonstorm",
-   "source": "",
-   "upstream": "fengyiqicoder",
+   "source": "https://x.com/photonstorm/status/2120330010112434313",
+   "upstream": "xianyu110",
    "id": 151
   },
   {
@@ -1425,20 +1425,12 @@
    "id": 174
   },
   {
-   "name": "Xiyou X: a Journey to the West tower defense",
-   "url": "https://nisen0808-web.github.io/xiyou-td-play/",
-   "author": "@PhyrexNi",
-   "source": "",
-   "upstream": "fengyiqicoder",
-   "id": 175
-  },
-  {
    "name": "Zhiying · Red Dragon — a shadow-puppet action game",
    "url": "https://zhiying-60r.pages.dev",
    "author": "@gkxspace",
    "source": "https://x.com/gkxspace/status/2128090197900611635",
    "upstream": "fengyiqicoder",
-   "id": 176
+   "id": 175
   },
   {
    "name": "omw: a castle valley in oil brush strokes",
@@ -1446,6 +1438,14 @@
    "author": "@__morse",
    "source": "https://x.com/__morse/status/2122013410309153042",
    "upstream": "fengyiqicoder",
+   "id": 176
+  },
+  {
+   "name": "西游X 西游题材塔防",
+   "url": "https://nisen0808-web.github.io/xiyou-td-play/",
+   "author": "@PhyrexNi",
+   "source": "https://x.com/PhyrexNi/status/2122602578978709908",
+   "upstream": "xianyu110",
    "id": 177
   }
  ]
