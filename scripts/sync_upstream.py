@@ -14,7 +14,9 @@ Claude Fable 5.2 游戏 · 多上游仓库同步脚本
      —— 2026-12-22 增补：自有仓库，稳定可控，含 title_zh/url/author/post。
   3. ygx2378/awesome-fable-5-2-games : data/games.csv (433 款, 跨多模型, 310 款有试玩链接)
      —— 2026-12-22 增补：结构化 CSV，试玩链接与现有源重叠少，带来大量新增。
-  4. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
+  4. ummydev/awesome-claude-fable-games : data/games.json (145 款, 带核对信息)
+  5. jiachengliu12345/awesome-code-native-3d : data/rankings.json (works 中 category=Games，约 143 款作品)
+  6. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
      从正文提取 /game/ 详情页，逐条读详情页 VideoGame JSON-LD 取真实直链（约 111 款）。
 
 抓取失败保护：有效条目 < MIN_ENTRIES(80) 时抛异常退出（Action 变红告警），
@@ -64,6 +66,8 @@ UPSTREAMS = [
     ("fengyiqicoder", "awesome-fable-5.2", "all/games.md"),
     ("xianyu110", "awesome-fable-5.2", "data/works.json"),
     ("ygx2378", "awesome-fable-5-2-games", "data/games.csv"),
+    ("ummydev", "awesome-claude-fable-games", "data/games.json"),
+    ("jiachengliu12345", "awesome-code-native-3d", "data/rankings.json"),
 ]
 
 # 上游失效保护：抓到的有效条目低于该阈值即判定抓取失败，让 Action 报错退出（不再静默 success）
@@ -249,6 +253,61 @@ def parse_xianyu_works(text):
     return out
 
 
+def parse_ummydev(text):
+    """解析 ummydev/awesome-claude-fable-games 的 data/games.json（145 款）。"""
+    out = []
+    try:
+        data = json.loads(text)
+    except Exception:
+        return out
+    if not isinstance(data, list):
+        return out
+    for w in data:
+        if not isinstance(w, dict):
+            continue
+        url = str(w.get("play_url") or "").strip()
+        if not url.startswith("http"):
+            url = str(w.get("open_source_url") or "").strip()
+        if not url.startswith("http"):
+            continue
+        name = clean(str(w.get("name") or w.get("slug") or ""))
+        handle = str(w.get("maker_handle") or "").strip().lstrip("@")
+        author = "@" + handle if handle else clean(str(w.get("maker") or ""))
+        source = str(w.get("post_url") or "").strip()
+        model = clean(str(w.get("model") or ""))
+        out.append({"name": name, "url": url, "author": author,
+                    "source": source, "upstream": "ummydev",
+                    "genre_hint": clean(str(w.get("headline") or ""))[:60],
+                    "model": model})
+    return out
+
+
+def parse_jiachengliu(text):
+    """解析 jiachengliu12345/awesome-code-native-3d 的 data/rankings.json
+    （works 为 dict，category=Games 的是游戏）。"""
+    out = []
+    try:
+        data = json.loads(text)
+    except Exception:
+        return out
+    works = data.get("works", {}) if isinstance(data, dict) else {}
+    for v in works.values():
+        if not isinstance(v, dict):
+            continue
+        if v.get("category") != "Games":
+            continue
+        url = str(v.get("url") or "").strip()
+        if not url.startswith("http"):
+            continue
+        name = clean(str(v.get("name") or ""))
+        creator = clean(str(v.get("creator") or ""))
+        sources = v.get("sources") or []
+        src = sources[0] if sources else ""
+        out.append({"name": name, "url": url, "author": creator,
+                    "source": str(src), "upstream": "jiachengliu"})
+    return out
+
+
 def parse_ygx_csv(text):
     """解析 ygx2378/awesome-fable-5-2-games 的 data/games.csv（433 款，跨多模型）。"""
     out = []
@@ -379,6 +438,8 @@ PARSERS = {("flowith-ai", "data/projects.json"): parse_flowith,
            ("fengyiqicoder", "all/games.md"): parse_fengyi,
            ("xianyu110", "data/works.json"): parse_xianyu_works,
            ("ygx2378", "data/games.csv"): parse_ygx_csv,
+           ("ummydev", "data/games.json"): parse_ummydev,
+           ("jiachengliu12345", "data/rankings.json"): parse_jiachengliu,
            ("JackChen-me", "README.md"): parse_jackchen}
 
 
