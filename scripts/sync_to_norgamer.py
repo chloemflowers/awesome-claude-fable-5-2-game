@@ -113,6 +113,18 @@ def make_headline(e):
     return ". ".join(parts)[:200]
 
 
+def norm_url(u):
+    try:
+        p = urlparse(u.strip())
+        if not p.netloc: return ""
+        h = p.netloc.lower().replace("www.", "")
+        path = p.path.rstrip("/").lower()
+        q = p.query.lower()
+        return h + path + ("?" + q if q and len(q) < 60 else "")
+    except Exception:
+        return ""
+
+
 def main():
     if not TOKEN:
         print("ERROR: NORGAMER_MCP_TOKEN not set"); sys.exit(1)
@@ -127,6 +139,11 @@ def main():
     imp_path = os.path.join(REPO_ROOT, "norgamer-imported.json")
     try: imported = set(json.load(open(imp_path)))
     except Exception: imported = set()
+
+    # URL-level dedup seed (prevents -2 duplicate game pages when titles collide)
+    url_path = os.path.join(REPO_ROOT, "norgamer-play-urls.json")
+    try: play_urls = set(json.load(open(url_path)))
+    except Exception: play_urls = set()
 
     # Authoritative existing page list from engine (also includes draft pages)
     g = mcp("get_site", {"site": SITE}, timeout=60)
@@ -146,6 +163,10 @@ def main():
                 "docs.google.com", "youtube.com", "t.co", "notion.so")):
             continue
         if name in imported: continue
+        nu = norm_url(url)
+        if nu and nu in play_urls:
+            imported.add(name)
+            continue
         base = slugify(name)
         slug = base; n = 2
         while slug in existing_slugs:
@@ -194,8 +215,10 @@ def main():
                 added += 1
                 imported.add(name)
                 existing_slugs.add(slug)
+                if nu: play_urls.add(nu)
                 print(f"  + {name} -> /game/{slug}", flush=True)
                 json.dump(sorted(imported), open(imp_path, "w"), ensure_ascii=False, indent=1)
+                json.dump(sorted(play_urls), open(url_path, "w"), ensure_ascii=False, indent=0)
         except Exception as ex:
             print(f"  ! {name}: {str(ex)[:80]}", flush=True)
         time.sleep(0.3)
