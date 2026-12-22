@@ -44,11 +44,17 @@ def mcp(tool, args, timeout=60, retries=3):
     return {}
 
 
-def slugify(name):
+def slugify(name, url=""):
+    import hashlib
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii").lower()
     s = re.sub(r'[^a-z0-9\s-]', '', s)
     s = re.sub(r'[-\s]+', '-', s).strip('-')
-    return s[:55] or "game"
+    if not s and url:
+        # Non-Latin titles: derive a readable ASCII slug from the play URL path
+        seg = urlparse(url).path.rstrip("/").split("/")[-1]
+        s = re.sub(r'[^a-z0-9\s-]', '', unicodedata.normalize("NFKD", seg).encode("ascii", "ignore").decode().lower())
+        s = re.sub(r'[-\s]+', '-', s).strip('-')
+    return s[:55] or ("game-" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:8])
 
 
 def http_get(url, timeout=15):
@@ -172,7 +178,7 @@ def main():
         if nu and nu in play_urls:
             imported.add(nn)
             continue
-        base = slugify(name)
+        base = slugify(name, url)
         slug = base; n = 2
         while slug in existing_slugs:
             slug = f"{base}-{n}"; n += 1
