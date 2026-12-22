@@ -7,11 +7,14 @@ Claude Fable 5.2 游戏 · 多上游仓库同步脚本
 解析后按「可玩 URL」去重合并，生成 directory/directory.json + directory/index.html。
 
 上游数据源（均为公开仓库/站点的原始数据，只读）：
-  1. flowith-ai/awesome-claude-fable-5-2  : data/projects.json  (category=games, 372 条)
-  2. momozi1996/awesome-claude-fable-5-2-games : 01-...游戏链接.md (Markdown 表格)
-  3. fengyiqicoder/awesome-claude-fable-5-2 : all/games.md (HTML table, ~229)
-  4. JackChen-me/awesome-claude-fable-5-2-games : README.md (Changelog 里的 agentplugins 链接)
-  5. vibegamer.io : 先读 sitemap.xml 发现模型页，再读模型页结构化数据（100 款），逐条读详情页 JSON-LD 取真实直链
+  1. fengyiqicoder/awesome-fable-5.2 : all/games.md (HTML table, ~152 款)
+     —— 2026-12-22 更新：原 flowith-ai / momozi1996 / fengyiqicoder(旧名) / JackChen-me
+        四个上游仓库均已 404（删除/改名/转私有），暂以仍在活跃的本仓库替代。
+  2. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
+     从正文提取 /game/ 详情页，逐条读详情页 VideoGame JSON-LD 取真实直链（约 111 款）。
+
+抓取失败保护：有效条目 < MIN_ENTRIES(80) 时抛异常退出（Action 变红告警），
+不再静默跳过，避免上游失效却一直显示 success。
 
 去重：规范化 URL（小写 host、去 utm_/ref 参数、去尾斜杠）作为 key。
 字段：name / url / author / source(X原帖) / upstream / genre。
@@ -44,15 +47,19 @@ if TOKEN:
     UA["Authorization"] = "token " + TOKEN
 
 VIBEGAMER_SITEMAP = "https://vibegamer.io/sitemap.xml"
-VIBEGAMER_MODEL_FALLBACK = "https://vibegamer.io/model/gpt-fable-6-3-games"
+# 旧 model 页 /model/gpt-fable-6-3-games 已下线；改为从 sitemap 动态发现
+# 含 fable 5.2 游戏的 blog 页（如 /blog/claude-fable-5-2-games），见 discover_vibegamer_entry()
+VIBEGAMER_ENTRY_FALLBACK = "https://vibegamer.io/blog/claude-fable-5-2-games"
 
 # 上游定义：owner/repo -> 数据文件
+# 2026-12-22：原 4 个上游仓库均已删除/改名/转私有（API 返回 404），
+# 换为当前仍活跃、且格式兼容的仓库。解析器按 (owner, path) 匹配，见 PARSERS。
 UPSTREAMS = [
-    ("flowith-ai", "awesome-claude-fable-5-2", "data/projects.json"),
-    ("momozi1996", "awesome-claude-fable-5-2-games", "01-Fable 5.2-Fable 5.2-游戏链接.md"),
-    ("fengyiqicoder", "awesome-claude-fable-5-2", "all/games.md"),
-    ("JackChen-me", "awesome-claude-fable-5-2-games", "README.md"),
+    ("fengyiqicoder", "awesome-fable-5.2", "all/games.md"),
 ]
+
+# 上游失效保护：抓到的有效条目低于该阈值即判定抓取失败，让 Action 报错退出（不再静默 success）
+MIN_ENTRIES = 80
 
 
 def log(msg):
@@ -229,19 +236,43 @@ def parse_jackchen(text):
 
 
 def discover_vibegamer_model():
-    """从 sitemap.xml 发现 Claude Fable 5.2 模型页，避免硬编码路径。"""
+    """从 sitemap.xml 动态发现含 Claude Fable 5.2 游戏的入口页，避免硬编码死路径。
+
+    原逻辑找 /model/gpt-fable-6-3-games，该页已下线（404）。
+    现从各语言 sitemap 分片里筛 fable 5.2 的 blog 页；这类页面正文里
+    内嵌了大量 /game/ 详情页链接，可从 HTML 正则提取（见 main 中的 vibe 流程）。
+    """
     index = fetch_web(VIBEGAMER_SITEMAP, max_bytes=200000)
-    if not index:
-        return VIBEGAMER_MODEL_FALLBACK
-    children = re.findall(r"<loc>(https://vibegamer\.io/[^<]+\.xml)</loc>", index)
-    en = next((u for u in children if u.endswith("/sitemap-en.xml")), "")
-    sitemap_text = fetch_web(en, max_bytes=600000) if en else index
-    if sitemap_text:
-        m = re.search(r"<loc>(https://vibegamer\.io/model/gpt-fable-6-3-games)</loc>",
-                      sitemap_text)
-        if m:
-            return m.group(1)
-    return VIBEGAMER_MODEL_FALLBACK
+    candidates = []
+    if index:
+        children = re.findall(r"<loc>(https://vibegamer\.io/[^<]+\.xml)</loc>", index)
+        # 优先英文分片，再抓其余分片以获得完整候选
+        ordered = [u for u in children if u.endswith("sitemap-en.xml")]
+        ordered += [u for u in children if u not in ordered]
+        for sm in ordered:
+            text = fetch_web(sm, max_bytes=6000000)
+            if not text:
+                continue
+            pages = re.findall(r"<loc>(https://vibegamer\.io/(?:[a-z-]+/)?blog/[^<]*fable-5-2[^<]*)</loc>",
+                               text, re.I)
+            for p in pages:
+                if re.match(r"https://vibegamer\.io/blog/", p) and p not in candidates:
+                    candidates.append(p)
+    # 打分：聚合页优先，排除对比/介绍/发布类文章（这些页没有游戏列表）
+    def score(u):
+        s = 0
+        if re.search(r"fable-5-2-games$", u):
+            s += 100           # /blog/claude-fable-5-2-games，实测 111 款
+        if re.search(r"fable-5-2-games-play-online$", u):
+            s += 90
+        if "games" in u:
+            s += 20
+        if re.search(r"(vs-|what-is|release|mythos|-vs)", u):
+            s -= 60
+        return s
+    candidates.sort(key=lambda u: -score(u))
+    log(f"  候选 fable 5.2 入口页(top3): {candidates[:3] or '无'}")
+    return candidates if candidates else [VIBEGAMER_ENTRY_FALLBACK]
 
 
 def parse_vibegamer_index(text):
@@ -368,23 +399,38 @@ def main():
         all_items.extend(items)
         time.sleep(0.5)
 
-    log("读取上游 vibegamer.io/sitemap.xml ...")
+    log("读取上游 vibegamer.io（从 sitemap 动态发现入口）...")
     vibe_items = []
-    model_url = discover_vibegamer_model()
-    log(f"  模型页：{model_url}")
-    index_text = fetch_web(model_url, max_bytes=500000)
-    if index_text:
-        vibe_index = parse_vibegamer_index(index_text)
-        log(f"  解析模型页 {len(vibe_index)} 个详情页入口")
-        for i, it in enumerate(vibe_index, 1):
-            detail_text = fetch_web(it["detail_url"], max_bytes=250000)
-            parsed = (parse_vibegamer_detail(detail_text, it["detail_url"], it["name"])
-                      if detail_text else None)
-            if parsed:
-                vibe_items.append(parsed)
-            if i % 10 == 0:
-                log(f"  已读取 {i}/{len(vibe_index)} 个详情页")
-            time.sleep(0.2)
+    entry_urls = discover_vibegamer_model()
+    vibe_index = []
+    chosen_entry = ""
+    for entry_url in entry_urls[:6]:
+        log(f"  尝试入口页：{entry_url}")
+        index_text = fetch_web(entry_url, max_bytes=3000000)
+        if not index_text:
+            continue
+        # 优先用 CollectionPage 的 ItemList（旧 model 页），否则从正文正则抓 /game/ 链接（新 blog 页）
+        idx = parse_vibegamer_index(index_text)
+        if not idx:
+            game_urls = sorted(set(re.findall(
+                r"https://vibegamer\.io/game/[a-z0-9._-]+", index_text, re.I)))
+            idx = [{"name": "", "detail_url": u, "upstream": "vibegamer.io"}
+                   for u in game_urls]
+        if len(idx) >= 20:
+            vibe_index, chosen_entry = idx, entry_url
+            log(f"  选定入口 {entry_url}，提取 {len(idx)} 个详情页入口")
+            break
+        log(f"  该页仅 {len(idx)} 个游戏入口，跳过")
+    log(f"  最终入口：{chosen_entry or '无'}，共 {len(vibe_index)} 个详情页")
+    for i, it in enumerate(vibe_index, 1):
+        detail_text = fetch_web(it["detail_url"], max_bytes=250000)
+        parsed = (parse_vibegamer_detail(detail_text, it["detail_url"], it["name"])
+                  if detail_text else None)
+        if parsed:
+            vibe_items.append(parsed)
+        if i % 10 == 0:
+            log(f"  已读取 {i}/{len(vibe_index)} 个详情页")
+        time.sleep(0.2)
     src_stats["vibegamer.io"] = len(vibe_items)
     log(f"  解析 {len(vibe_items)} 条")
     all_items.extend(vibe_items)
@@ -409,9 +455,9 @@ def main():
     updated = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     log(f"=== 合并 {len(all_items)} 条，去重后 {len(entries)} 款 ===")
     log("上游统计: " + ", ".join(f"{k}={v}" for k, v in src_stats.items()))
-    if len(entries) < 100:
-        log("条目数异常偏少，疑似抓取失败，跳过写入")
-        return 0
+    if len(entries) < MIN_ENTRIES:
+        log(f"致命：条目数仅 {len(entries)}（< {MIN_ENTRIES}），疑似上游抓取失败，终止且不写入")
+        raise RuntimeError(f"upstream fetch failed: only {len(entries)} entries")
 
     old = None
     if os.path.exists(DATA):
