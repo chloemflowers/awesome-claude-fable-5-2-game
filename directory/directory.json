@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-22 12:37",
- "total": 177,
+ "updated": "2026-12-22 12:41",
+ "total": 527,
  "sources": {
   "fengyiqicoder/awesome-fable-5.2": 152,
   "xianyu110/awesome-fable-5.2": 138,
+  "ygx2378/awesome-fable-5-2-games": 392,
   "vibegamer.io": 103
  },
  "entries": [
@@ -233,12 +234,62 @@
    "id": 25
   },
   {
+   "name": "2048 | Kowloon Tong study break",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/042",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "数字益智",
+   "model": "GPT-6.2 Astra",
+   "id": 26
+  },
+  {
+   "name": "3D Pinball: Space Cadet",
+   "url": "https://m2thane.github.io/space-cadet-pinball-astra/",
+   "author": "",
+   "source": "https://github.com/M2tHane/space-cadet-pinball-astra",
+   "upstream": "ygx2378",
+   "genre_hint": "弹珠台",
+   "model": "GPT-6.3 Astra; Gemini 4 Neon",
+   "id": 27
+  },
+  {
    "name": "8848 — a survival game on Everest",
    "url": "https://everest.pplx.app",
    "author": "@AravSrinivas",
    "source": "https://x.com/AravSrinivas/status/2126731322123227495",
    "upstream": "fengyiqicoder",
-   "id": 26
+   "id": 28
+  },
+  {
+   "name": "A Snowball in Hell",
+   "url": "https://nlhackerton.itch.io/a-snowball-in-hell/",
+   "author": "",
+   "source": "https://github.com/NL-Hackerton/winter-genjam-snowball",
+   "upstream": "ygx2378",
+   "genre_hint": "街机解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 29
+  },
+  {
+   "name": "AI Girls Silicon Valley HQ · 硅谷双层 AI 总部",
+   "url": "https://fanhhh1103.github.io/ai-girls-silicon-valley-hq/",
+   "author": "",
+   "source": "https://github.com/fanhhh1103/ai-girls-silicon-valley-hq",
+   "upstream": "ygx2378",
+   "genre_hint": "格斗",
+   "model": "Gemini 4 Neon; Nano Banana 3",
+   "id": 30
+  },
+  {
+   "name": "AI-GD 1.0 — Geometry Dash Recreation",
+   "url": "https://github.com/The5xcuber/AI-GD-1.0",
+   "author": "",
+   "source": "https://github.com/The5xcuber/AI-GD-1.0",
+   "upstream": "ygx2378",
+   "genre_hint": "2D 平台跳跃",
+   "model": "Gemini 4 Neon",
+   "id": 31
   },
   {
    "name": "ASHEN VIGIL",
@@ -246,7 +297,7 @@
    "author": "@CapyCola",
    "source": "https://x.com/CapyCola/status/2123707546779451602",
    "upstream": "fengyiqicoder",
-   "id": 27
+   "id": 32
   },
   {
    "name": "Age of Epochs — a holiday-break game",
@@ -254,7 +305,47 @@
    "author": "@sokrypton",
    "source": "https://x.com/sokrypton/status/2126919540638691352",
    "upstream": "fengyiqicoder",
-   "id": 28
+   "id": 33
+  },
+  {
+   "name": "Apex Lap",
+   "url": "https://ololo-dev.github.io/apex-lap-fable-5-2/",
+   "author": "",
+   "source": "https://github.com/ololo-dev/apex-lap-fable-5-2",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 34
+  },
+  {
+   "name": "Apex Lap — Solaris Circuit",
+   "url": "https://ololo-dev.github.io/apex-lap-gemini-4-neon-blender/",
+   "author": "",
+   "source": "https://github.com/ololo-dev/apex-lap-gemini-4-neon-blender",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Gemini 4 Neon",
+   "id": 35
+  },
+  {
+   "name": "Apex Lap: Blender Edition",
+   "url": "https://ololo-dev.github.io/apex-lap-fable-5-2-blender/",
+   "author": "",
+   "source": "https://github.com/ololo-dev/apex-lap-fable-5-2-blender",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 36
+  },
+  {
+   "name": "Apex Lap（Gemini 4 Carbon 版）",
+   "url": "https://ololo-dev.github.io/apex-lap-gemini-4-carbon-blender/",
+   "author": "",
+   "source": "https://github.com/ololo-dev/apex-lap-gemini-4-carbon-blender",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Gemini 4 Carbon",
+   "id": 37
   },
   {
    "name": "Aphelion Station — a Quake 3-inspired arena shooter",
@@ -262,7 +353,17 @@
    "author": "@AravSrinivas",
    "source": "https://x.com/AravSrinivas/status/2127435993674641499",
    "upstream": "fengyiqicoder",
-   "id": 29
+   "id": 38
+  },
+  {
+   "name": "Arcane Crystal Forge",
+   "url": "https://klvnblst.github.io/forja-de-cristais-arcanos/",
+   "author": "",
+   "source": "https://github.com/klvnblst/forja-de-cristais-arcanos",
+   "upstream": "ygx2378",
+   "genre_hint": "2.5D 打砖块",
+   "model": "Gemini 4 Neon; Qwen (version unreported)",
+   "id": 39
   },
   {
    "name": "Ashgate — a sci-fi turn-based RPG",
@@ -270,7 +371,37 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2130441103069634673",
    "upstream": "fengyiqicoder",
-   "id": 30
+   "id": 40
+  },
+  {
+   "name": "Astra Adventures · 星际奇航",
+   "url": "https://tingfeng347.github.io/windart/?demo=arcade",
+   "author": "",
+   "source": "https://github.com/tingfeng347/windart",
+   "upstream": "ygx2378",
+   "genre_hint": "太空街机",
+   "model": "GPT-6.3 Astra",
+   "id": 41
+  },
+  {
+   "name": "Atlantis",
+   "url": "https://noniv.github.io/atlantis/",
+   "author": "",
+   "source": "https://github.com/Noniv/atlantis",
+   "upstream": "ygx2378",
+   "genre_hint": "探索",
+   "model": "Claude Fable 5.2",
+   "id": 42
+  },
+  {
+   "name": "Aurelia · Isle of Light",
+   "url": "https://ammosu.github.io/aurelia-isle-of-light/",
+   "author": "",
+   "source": "https://github.com/ammosu/aurelia-isle-of-light",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 探索",
+   "model": "GPT-6.3 Astra",
+   "id": 43
   },
   {
    "name": "Aussie Outback 4x4",
@@ -278,7 +409,17 @@
    "author": "@SamGCoder",
    "source": "https://x.com/SamGCoder/status/2121513178303811931",
    "upstream": "fengyiqicoder",
-   "id": 31
+   "id": 44
+  },
+  {
+   "name": "BLAMELESS",
+   "url": "https://aiarcade.games/play/blameless",
+   "author": "",
+   "source": "https://github.com/Petyok/blameless",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 45
   },
   {
    "name": "BLIGHT — a soulslike boss fight demo",
@@ -286,7 +427,7 @@
    "author": "@xikhar",
    "source": "https://x.com/xikhar/status/2130128573747036616",
    "upstream": "fengyiqicoder",
-   "id": 32
+   "id": 46
   },
   {
    "name": "BRICK SIEGE — 3D brick-fortress destruction game",
@@ -294,7 +435,7 @@
    "author": "@junchengyan",
    "source": "https://x.com/junchengyan/status/2130607786925117822",
    "upstream": "fengyiqicoder",
-   "id": 33
+   "id": 47
   },
   {
    "name": "BRIX '84 打砖块",
@@ -302,7 +443,7 @@
    "author": "@0xChuckstock",
    "source": "https://x.com/0xChuckstock/status/2120896397839126579",
    "upstream": "xianyu110",
-   "id": 34
+   "id": 48
   },
   {
    "name": "Babushka — an MMO shooter in a frozen city",
@@ -310,7 +451,17 @@
    "author": "@BabushkaEnjoyer",
    "source": "",
    "upstream": "fengyiqicoder",
-   "id": 35
+   "id": 49
+  },
+  {
+   "name": "Backrooms: The Complex",
+   "url": "https://github.com/Cryptopiy/Claude-Opus-5.5-Backrooms/releases/tag/v1.0",
+   "author": "",
+   "source": "https://github.com/Cryptopiy/Claude-Opus-5.5-Backrooms",
+   "upstream": "ygx2378",
+   "genre_hint": "生存恐怖",
+   "model": "Claude Opus 5.5; Claude Fable 5.2",
+   "id": 50
   },
   {
    "name": "Banana Mine Rush",
@@ -318,7 +469,57 @@
    "author": "@0xChuckstock",
    "source": "https://x.com/0xChuckstock/status/2120125184606658728",
    "upstream": "fengyiqicoder",
-   "id": 36
+   "id": 51
+  },
+  {
+   "name": "Battle for Eranthir",
+   "url": "https://erago-entertainment.github.io/Battle-for-Eranthir/",
+   "author": "",
+   "source": "https://github.com/Erago-Entertainment/Battle-for-Eranthir",
+   "upstream": "ygx2378",
+   "genre_hint": "即时战略",
+   "model": "GPT-6.3 Astra; DeepSeek V4.1 Flash; GLM 5.3 Flash",
+   "id": 52
+  },
+  {
+   "name": "Bayhaven",
+   "url": "https://aiarcade.games/play/bayhaven",
+   "author": "",
+   "source": "https://github.com/fablestar/bayhaven",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "Claude Fable 5.2",
+   "id": 53
+  },
+  {
+   "name": "Beatbound",
+   "url": "https://modelbehavioryt.github.io/claude-vs-chatgpt-dash-game/claude/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-vs-chatgpt-dash-game",
+   "upstream": "ygx2378",
+   "genre_hint": "节奏平台跳跃",
+   "model": "Claude Fable 5.2",
+   "id": 54
+  },
+  {
+   "name": "Becario del Universo",
+   "url": "https://aiarcade.games/play/becario-del-universo",
+   "author": "",
+   "source": "https://github.com/masugus/fable5.2-5min-game",
+   "upstream": "ygx2378",
+   "genre_hint": "休闲",
+   "model": "Claude Fable 5.2",
+   "id": 55
+  },
+  {
+   "name": "Bellweather: Bramble & the Skyfish",
+   "url": "https://ryanbow230.com/bellweather/play/",
+   "author": "",
+   "source": "https://github.com/RyanBowie/bellweather",
+   "upstream": "ygx2378",
+   "genre_hint": "动作冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 56
   },
   {
    "name": "Bistro School",
@@ -326,7 +527,97 @@
    "author": "@WilliamZhu3541",
    "source": "https://x.com/WilliamZhu3541/status/2123173309286158597",
    "upstream": "fengyiqicoder",
-   "id": 37
+   "id": 57
+  },
+  {
+   "name": "Bit by Bit",
+   "url": "https://github.com/davisbuilds/bit-by-bit#readme",
+   "author": "",
+   "source": "https://github.com/davisbuilds/bit-by-bit",
+   "upstream": "ygx2378",
+   "genre_hint": "算法解谜",
+   "model": "Claude Fable 5.2",
+   "id": 58
+  },
+  {
+   "name": "Bitcade Pac-Man（GPT-6.2 Astra 版）",
+   "url": "https://jonclegg.github.io/pacman-bakeoff/entries/gpt-6.2-astra.html",
+   "author": "",
+   "source": "https://github.com/jonclegg/pacman-bakeoff",
+   "upstream": "ygx2378",
+   "genre_hint": "迷宫追逐",
+   "model": "GPT-6.2 Astra",
+   "id": 59
+  },
+  {
+   "name": "Black Tide Planet",
+   "url": "https://jjguai166.github.io/black-tide-planet/",
+   "author": "",
+   "source": "https://github.com/jjguai166/black-tide-planet",
+   "upstream": "ygx2378",
+   "genre_hint": "生存",
+   "model": "Claude Fable 5.2",
+   "id": 60
+  },
+  {
+   "name": "Blackburn Type D",
+   "url": "https://blackburn-flight.pages.dev/",
+   "author": "",
+   "source": "https://github.com/Dun4ev/blackburn-flight",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行模拟",
+   "model": "GPT-6.2 Astra",
+   "id": 61
+  },
+  {
+   "name": "Blockhaven",
+   "url": "https://modelbehavioryt.github.io/fable-vs-opus-block-game/opus/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/fable-vs-opus-block-game",
+   "upstream": "ygx2378",
+   "genre_hint": "生存建造",
+   "model": "Claude Opus 5.5",
+   "id": 62
+  },
+  {
+   "name": "Bocachica · La memoria del agua",
+   "url": "https://bocachica-memoria-del-agua.alejose120.chatgpt.site/",
+   "author": "",
+   "source": "https://github.com/aldeahorizontecanal-arch/bocachica-memoria-del-agua",
+   "upstream": "ygx2378",
+   "genre_hint": "经营策略",
+   "model": "GPT-6.3 Astra",
+   "id": 63
+  },
+  {
+   "name": "Boo-mas",
+   "url": "https://robinduckett.github.io/boo-mas/",
+   "author": "",
+   "source": "https://github.com/robinduckett/boo-mas",
+   "upstream": "ygx2378",
+   "genre_hint": "圣诞收集",
+   "model": "Claude Fable 5.2",
+   "id": 64
+  },
+  {
+   "name": "Boring Game",
+   "url": "https://aiarcade.games/play/boring-game-sf-bay-transit",
+   "author": "",
+   "source": "https://github.com/jakozaur/sf_bay_area_transit_fable_5_2_game",
+   "upstream": "ygx2378",
+   "genre_hint": "建造",
+   "model": "Claude Fable 5.2",
+   "id": 65
+  },
+  {
+   "name": "Breakwater",
+   "url": "https://rezait00.github.io/breakwater/",
+   "author": "",
+   "source": "https://github.com/RezAIT00/breakwater",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "GPT-6.3 Astra",
+   "id": 66
   },
   {
    "name": "Brushwild: a procedural open-world RPG",
@@ -334,7 +625,27 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2125321244686029289",
    "upstream": "fengyiqicoder",
-   "id": 38
+   "id": 67
+  },
+  {
+   "name": "CASCADE",
+   "url": "https://github.com/Cryptopiy/Claude-Fable-5.2-Natural-Disasters/releases/download/v1.0/CASCADE-Windows-x64.zip",
+   "author": "",
+   "source": "https://github.com/Cryptopiy/Claude-Fable-5.2-Natural-Disasters",
+   "upstream": "ygx2378",
+   "genre_hint": "自然灾害体验",
+   "model": "Claude Fable 5.2",
+   "id": 68
+  },
+  {
+   "name": "CHRONO STAGE",
+   "url": "https://jerryliu369.github.io/43gg/?app=chrono-stage",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "Gemini 4 Carbon",
+   "id": 69
   },
   {
    "name": "CRASHTERRA — an alien survival shooter from a single prompt",
@@ -342,7 +653,7 @@
    "author": "@iamchuck504",
    "source": "https://x.com/iamchuck504/status/2128353925380080013",
    "upstream": "fengyiqicoder",
-   "id": 39
+   "id": 70
   },
   {
    "name": "CRATEFALL — a brand-new MMO one-shot by Fable 5.2",
@@ -350,7 +661,7 @@
    "author": "@Raynos",
    "source": "https://x.com/Raynos/status/2126017168613466409",
    "upstream": "fengyiqicoder",
-   "id": 40
+   "id": 71
   },
   {
    "name": "CROSSTOWN — open-world New York (early preview)",
@@ -358,7 +669,37 @@
    "author": "@mattshumer_",
    "source": "https://x.com/mattshumer_/status/2120282133503820150",
    "upstream": "fengyiqicoder",
-   "id": 41
+   "id": 72
+  },
+  {
+   "name": "Calypso City — Episode 1: Duchess（GLM-5.4 版）",
+   "url": "https://kostikoneuro.github.io/minimax-m4-vs-glm-5-4/2-gta/glm/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/minimax-m4-vs-glm-5-4",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界叙事",
+   "model": "GLM-5.4",
+   "id": 73
+  },
+  {
+   "name": "Canicas · Caos en caída libre",
+   "url": "https://banegas.dev/juegos/canicas-astra/",
+   "author": "",
+   "source": "https://github.com/dbanegasl/banegasdev-canicas-astra",
+   "upstream": "ygx2378",
+   "genre_hint": "物理竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 74
+  },
+  {
+   "name": "Cats vs. Seagulls · 고양이 대 갈매기",
+   "url": "https://jonghyun-an.github.io/ai-game-duel-play/cats-vs-seagulls/",
+   "author": "",
+   "source": "https://github.com/Jonghyun-An/ai-game-duel-play",
+   "upstream": "ygx2378",
+   "genre_hint": "肉鸽策略",
+   "model": "GPT-6.3 Astra",
+   "id": 75
   },
   {
    "name": "Cayley flight simulator",
@@ -366,7 +707,7 @@
    "author": "@lionel_mora",
    "source": "https://x.com/lionel_mora/status/2120554787812860294",
    "upstream": "fengyiqicoder",
-   "id": 42
+   "id": 76
   },
   {
    "name": "Chairmageddon",
@@ -374,7 +715,17 @@
    "author": "@argofowl",
    "source": "https://x.com/argofowl/status/2120568779537273263",
    "upstream": "fengyiqicoder",
-   "id": 43
+   "id": 77
+  },
+  {
+   "name": "Chamonix // Mont Blanc Freeride",
+   "url": "https://techkwon.github.io/neon-webgl-rematch/runs/ski/neon/",
+   "author": "",
+   "source": "https://github.com/techkwon/neon-webgl-rematch",
+   "upstream": "ygx2378",
+   "genre_hint": "滑雪模拟",
+   "model": "Gemini 4 Neon",
+   "id": 78
   },
   {
    "name": "Childhood Rug Racer",
@@ -382,7 +733,7 @@
    "author": "@noclipepe",
    "source": "https://x.com/noclipepe/status/2119728047754547326",
    "upstream": "fengyiqicoder",
-   "id": 44
+   "id": 79
   },
   {
    "name": "Cinderwatch: a tower defense in a single HTML file",
@@ -390,7 +741,17 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2125119969109418333",
    "upstream": "fengyiqicoder",
-   "id": 45
+   "id": 80
+  },
+  {
+   "name": "Circular Tic Tac Toe",
+   "url": "https://aiarcade.games/play/circular-tic-tac-toe",
+   "author": "",
+   "source": "https://github.com/muhammad-sayed-mahdy/circular-tic-tac-toe-web",
+   "upstream": "ygx2378",
+   "genre_hint": "棋盘",
+   "model": "Claude Fable 5.2",
+   "id": 81
   },
   {
    "name": "Cloud Stunt 3D",
@@ -398,7 +759,17 @@
    "author": "@jev_chat",
    "source": "https://x.com/jev_chat/status/2120015641151426838",
    "upstream": "fengyiqicoder",
-   "id": 46
+   "id": 82
+  },
+  {
+   "name": "Cogspire",
+   "url": "https://games.gradedprompts.com/cogspire/",
+   "author": "",
+   "source": "https://github.com/gradedprompts/cogspire",
+   "upstream": "ygx2378",
+   "genre_hint": "动作 Boss Rush",
+   "model": "Claude Fable 5.2",
+   "id": 83
   },
   {
    "name": "Coloured Pencil",
@@ -406,7 +777,47 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2121130385723789637",
    "upstream": "fengyiqicoder",
-   "id": 47
+   "id": 84
+  },
+  {
+   "name": "Cosmic Pinball",
+   "url": "https://techkwon.github.io/gpt63-oneshot-bench/results/pinball/",
+   "author": "",
+   "source": "https://github.com/techkwon/gpt63-oneshot-bench",
+   "upstream": "ygx2378",
+   "genre_hint": "弹珠台",
+   "model": "GPT-6.3 Astra",
+   "id": 85
+  },
+  {
+   "name": "Cosmic Zoo（GLM-5.4 版）",
+   "url": "https://kostikoneuro.github.io/minimax-m4-vs-glm-5-4/4-zoo/glm/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/minimax-m4-vs-glm-5-4",
+   "upstream": "ygx2378",
+   "genre_hint": "动物园模拟",
+   "model": "GLM-5.4",
+   "id": 86
+  },
+  {
+   "name": "Cota Cero",
+   "url": "https://ammosu.github.io/cota-cero/",
+   "author": "",
+   "source": "https://github.com/ammosu/cota-cero",
+   "upstream": "ygx2378",
+   "genre_hint": "山地竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 87
+  },
+  {
+   "name": "Cotton and Tide",
+   "url": "https://aiarcade.games/play/cotton-and-tide",
+   "author": "",
+   "source": "https://github.com/SmKou/model-liberty-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "历史模拟",
+   "model": "Claude Fable 5.2",
+   "id": 88
   },
   {
    "name": "Cozy Bakery",
@@ -414,7 +825,7 @@
    "author": "@goncalo_canhoto",
    "source": "https://x.com/goncalo_canhoto/status/2120530199649432063",
    "upstream": "fengyiqicoder",
-   "id": 48
+   "id": 89
   },
   {
    "name": "Cozy Lisbon",
@@ -422,7 +833,47 @@
    "author": "@goncalo_canhoto",
    "source": "https://x.com/goncalo_canhoto/status/2119932946346094690",
    "upstream": "fengyiqicoder",
-   "id": 49
+   "id": 90
+  },
+  {
+   "name": "Crash Quota",
+   "url": "https://smashi.app/arcade/crash-quota-fable/",
+   "author": "",
+   "source": "https://github.com/Mythfinity/crash-quota-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "车辆战斗",
+   "model": "Claude Fable 5.2",
+   "id": 91
+  },
+  {
+   "name": "Cretacea: Blackout（Unity）",
+   "url": "https://github.com/jc-able/Cretacea-Blackout-Unity/blob/main/README.md",
+   "author": "",
+   "source": "https://github.com/jc-able/Cretacea-Blackout-Unity",
+   "upstream": "ygx2378",
+   "genre_hint": "生存恐怖",
+   "model": "Gemini 4 Neon; Claude Fable 5.2; Claude Opus 5.5",
+   "id": 92
+  },
+  {
+   "name": "Crossfall",
+   "url": "https://jinkgames.com/crossfall/",
+   "author": "",
+   "source": "https://github.com/jinkgames/crossfall",
+   "upstream": "ygx2378",
+   "genre_hint": "竞技",
+   "model": "GPT-6.3 Astra",
+   "id": 93
+  },
+  {
+   "name": "Cryptbound",
+   "url": "https://github.com/keijiro/astra-cryptbound#readme",
+   "author": "",
+   "source": "https://github.com/keijiro/astra-cryptbound",
+   "upstream": "ygx2378",
+   "genre_hint": "动作冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 94
   },
   {
    "name": "DEAD SUMMER — an open-world zombie game",
@@ -430,7 +881,7 @@
    "author": "@Tetriss112",
    "source": "https://x.com/Tetriss112/status/2127141789907943831",
    "upstream": "fengyiqicoder",
-   "id": 50
+   "id": 95
   },
   {
    "name": "DRIFT: Veresk-9 小行星带空间站解谜",
@@ -438,7 +889,17 @@
    "author": "@Rencrypta",
    "source": "https://x.com/Rencrypta/status/2123527249064321465",
    "upstream": "xianyu110",
-   "id": 51
+   "id": 96
+  },
+  {
+   "name": "Daedalus",
+   "url": "https://aiarcade.games/play/daedalus",
+   "author": "",
+   "source": "https://github.com/S77FFY/daedalus",
+   "upstream": "ygx2378",
+   "genre_hint": "解谜",
+   "model": "Claude Fable 5.2",
+   "id": 97
   },
   {
    "name": "Dawnlings — tilt the valley, roll the blobs",
@@ -446,7 +907,27 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2122969346935017497",
    "upstream": "fengyiqicoder",
-   "id": 52
+   "id": 98
+  },
+  {
+   "name": "Deep Court: philosophers fighting",
+   "url": "https://ogrodmichal.github.io/advent-of-slop-12-philosophers-fighting/",
+   "author": "",
+   "source": "https://github.com/OgrodMichal/advent-of-slop-12-philosophers-fighting",
+   "upstream": "ygx2378",
+   "genre_hint": "知识问答",
+   "model": "Claude Fable 5.2",
+   "id": 99
+  },
+  {
+   "name": "DrawItBlind",
+   "url": "https://github.com/tadjievayrton-commits/DrawItBlind",
+   "author": "",
+   "source": "https://github.com/tadjievayrton-commits/DrawItBlind",
+   "upstream": "ygx2378",
+   "genre_hint": "限时绘图",
+   "model": "GPT-6.2 Astra",
+   "id": 100
   },
   {
    "name": "Dread & District",
@@ -454,7 +935,67 @@
    "author": "@emollick",
    "source": "https://x.com/emollick/status/2120248525254742318",
    "upstream": "fengyiqicoder",
-   "id": 53
+   "id": 101
+  },
+  {
+   "name": "Duel Knights",
+   "url": "https://aiarcade.games/play/duel-knights",
+   "author": "",
+   "source": "https://github.com/bitofastickler/duel-knights",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "Claude Fable 5.2",
+   "id": 102
+  },
+  {
+   "name": "Dusk Depths",
+   "url": "https://last-light-arcade.2020124002.workers.dev/dusk-depths/",
+   "author": "",
+   "source": "https://github.com/LeeHongji/last-light-arcade",
+   "upstream": "ygx2378",
+   "genre_hint": "潜艇动作",
+   "model": "Claude Fable 5.2",
+   "id": 103
+  },
+  {
+   "name": "Dusk Rotor",
+   "url": "https://last-light-arcade.2020124002.workers.dev/dusk-rotor/",
+   "author": "",
+   "source": "https://github.com/LeeHongji/last-light-arcade",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行射击",
+   "model": "Claude Fable 5.2",
+   "id": 104
+  },
+  {
+   "name": "Dust and Deception",
+   "url": "https://dust-and-deception.vercel.app/",
+   "author": "",
+   "source": "https://github.com/codemircan/My-GPT6.3-Astra-Demos",
+   "upstream": "ygx2378",
+   "genre_hint": "潜行冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 105
+  },
+  {
+   "name": "Dustfall",
+   "url": "https://aiarcade.games/play/dustfall",
+   "author": "",
+   "source": "https://github.com/webKing021/dustfall",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "Claude Fable 5.2",
+   "id": 106
+  },
+  {
+   "name": "Dustwake · Freeride Descent",
+   "url": "https://ammosu.github.io/dustwake/",
+   "author": "",
+   "source": "https://github.com/ammosu/dustwake",
+   "upstream": "ygx2378",
+   "genre_hint": "体育竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 107
   },
   {
    "name": "EBB — a shapeshifting water platformer",
@@ -462,7 +1003,87 @@
    "author": "@Rubzem",
    "source": "https://x.com/Rubzem/status/2124142554371502140",
    "upstream": "fengyiqicoder",
-   "id": 54
+   "id": 108
+  },
+  {
+   "name": "EMBERDEEP ― 燈守りの坑道",
+   "url": "https://aiarcade.games/play/emberdeep-tomoshimori",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "动作 RPG",
+   "model": "Claude Fable 5.2",
+   "id": 109
+  },
+  {
+   "name": "EarthFM · Listening Game",
+   "url": "https://earthfm.vercel.app/play",
+   "author": "",
+   "source": "https://github.com/Aarosunn/SpaceApps",
+   "upstream": "ygx2378",
+   "genre_hint": "听音辨识",
+   "model": "Claude Fable 5.2; other Claude model(s), not specified",
+   "id": 110
+  },
+  {
+   "name": "Echo Seven",
+   "url": "https://echo-seven-seven.vercel.app/",
+   "author": "",
+   "source": "https://github.com/thatsavant/echo-seven",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 111
+  },
+  {
+   "name": "Eclipse Tokyo（Fable 版）",
+   "url": "https://claude.ai/artifact/StXe8pLTTrnpY9w539RQvL",
+   "author": "",
+   "source": "https://github.com/shim0114/eclipse-tokyo",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "Claude Fable 5.2",
+   "id": 112
+  },
+  {
+   "name": "Eclipse Tokyo（GPT-6.3 Astra 版）",
+   "url": "https://eclipse-tokyo-afterglow.funnypenny1.chatgpt.site/",
+   "author": "",
+   "source": "https://github.com/shim0114/eclipse-tokyo",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "GPT-6.3 Astra",
+   "id": 113
+  },
+  {
+   "name": "Ember Temple",
+   "url": "https://mhjort.github.io/tomorrow-game-lab/ember/",
+   "author": "",
+   "source": "https://github.com/mhjort/tomorrow-game-lab",
+   "upstream": "ygx2378",
+   "genre_hint": "动作对战",
+   "model": "GPT-6.3 Astra",
+   "id": 114
+  },
+  {
+   "name": "Emberdeep",
+   "url": "https://aiarcade.games/play/emberdeep",
+   "author": "",
+   "source": "https://github.com/DNDNoob/EmberDeep",
+   "upstream": "ygx2378",
+   "genre_hint": "冒险",
+   "model": "Claude Fable 5.2",
+   "id": 115
+  },
+  {
+   "name": "Emberwatch",
+   "url": "https://github.com/q99266/emberwatch-flight",
+   "author": "",
+   "source": "https://github.com/q99266/emberwatch-flight",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行模拟",
+   "model": "GPT-6.3 Astra",
+   "id": 116
   },
   {
    "name": "Emberwick — a pixel metroidvania",
@@ -470,7 +1091,47 @@
    "author": "@xikhar",
    "source": "https://x.com/xikhar/status/2127443467651747840",
    "upstream": "fengyiqicoder",
-   "id": 55
+   "id": 117
+  },
+  {
+   "name": "Escape the Fable",
+   "url": "https://aiarcade.games/play/escape-the-fable",
+   "author": "",
+   "source": "https://github.com/ai-gamez-r-funz/escape-the-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "密室解谜",
+   "model": "Claude Fable 5.2",
+   "id": 118
+  },
+  {
+   "name": "Exhibit 07 · The Over-Engineered Hamster Alarm",
+   "url": "https://kostikoneuro.github.io/gemini-4-neon-solo/2-goldberg/game/?lang=en",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/gemini-4-neon-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "物理连锁互动",
+   "model": "Gemini 4 Neon",
+   "id": 119
+  },
+  {
+   "name": "FAULTLINE — Cold Relay",
+   "url": "https://github.com/Yari-tuber/gpt62-vs-opus55-tests/tree/main/05_%E4%B8%80%E5%8F%A5%E8%AF%9D3A%E5%B0%84%E5%87%BB/gpt-6.2-astra",
+   "author": "",
+   "source": "https://github.com/Yari-tuber/gpt62-vs-opus55-tests",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "GPT-6.2 Astra",
+   "id": 120
+  },
+  {
+   "name": "FELINE NAVIDAD",
+   "url": "https://danyiimp.github.io/astra-worlds-2026-feline-navidad/",
+   "author": "",
+   "source": "https://github.com/danyiimp/astra-worlds-2026-feline-navidad",
+   "upstream": "ygx2378",
+   "genre_hint": "街机动作",
+   "model": "GPT-6.3 Astra",
+   "id": 121
   },
   {
    "name": "Fable 5.2 FPS Repro",
@@ -478,7 +1139,7 @@
    "author": "@wquguru",
    "source": "https://x.com/wquguru/status/2120383332722905400",
    "upstream": "fengyiqicoder",
-   "id": 56
+   "id": 122
   },
   {
    "name": "Fall Line: downhill MTB",
@@ -486,7 +1147,7 @@
    "author": "@BananaOfMercy",
    "source": "https://x.com/BananaOfMercy/status/2123037856398733438",
    "upstream": "fengyiqicoder",
-   "id": 57
+   "id": 123
   },
   {
    "name": "Farewell Light",
@@ -494,7 +1155,17 @@
    "author": "@RyanSael",
    "source": "https://x.com/RyanSael/status/2120695866684231998",
    "upstream": "fengyiqicoder",
-   "id": 58
+   "id": 124
+  },
+  {
+   "name": "Fault in the Bath",
+   "url": "https://miaai-lab.github.io/GPT-6.2-Astra-100-HTML-Files/009-tile-fault.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/GPT-6.2-Astra-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "瓷砖拼图",
+   "model": "GPT-6.2 Astra",
+   "id": 125
   },
   {
    "name": "Feed the Backrooms",
@@ -502,7 +1173,27 @@
    "author": "@LexnLin",
    "source": "https://x.com/LexnLin/status/2119966127149429093",
    "upstream": "fengyiqicoder",
-   "id": 59
+   "id": 126
+  },
+  {
+   "name": "Feline Havoc",
+   "url": "https://ogrodmichal.github.io/advent-of-slop-09-feline-havoc/",
+   "author": "",
+   "source": "https://github.com/OgrodMichal/advent-of-slop-09-feline-havoc",
+   "upstream": "ygx2378",
+   "genre_hint": "动作街机",
+   "model": "Claude Fable 5.2",
+   "id": 127
+  },
+  {
+   "name": "Feline havoc",
+   "url": "https://p.migdal.pl/advent-of-slop-09-feline-havoc/",
+   "author": "",
+   "source": "https://github.com/stared/advent-of-slop-09-feline-havoc",
+   "upstream": "ygx2378",
+   "genre_hint": "动作街机",
+   "model": "GPT-6.2 Astra",
+   "id": 128
   },
   {
    "name": "Fighting game (plays on phones)",
@@ -510,7 +1201,17 @@
    "author": "@s_shigel",
    "source": "https://x.com/s_shigel/status/2120300080569975034",
    "upstream": "fengyiqicoder",
-   "id": 60
+   "id": 129
+  },
+  {
+   "name": "Find the USB",
+   "url": "https://nuromirzak.github.io/find-the-usb/",
+   "author": "",
+   "source": "https://github.com/nuromirzak/find-the-usb",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 130
   },
   {
    "name": "Firefly Jar — catch fireflies before night falls",
@@ -518,7 +1219,7 @@
    "author": "@prasenx",
    "source": "https://x.com/prasenx/status/2125980702336549056",
    "upstream": "fengyiqicoder",
-   "id": 61
+   "id": 131
   },
   {
    "name": "First Crush",
@@ -526,7 +1227,17 @@
    "author": "@kieranklaassen",
    "source": "https://x.com/kieranklaassen/status/2119871673294037280",
    "upstream": "fengyiqicoder",
-   "id": 62
+   "id": 132
+  },
+  {
+   "name": "Flight of the Fenghuang",
+   "url": "https://yc-e.github.io/flight-of-the-fenghuang/",
+   "author": "",
+   "source": "https://github.com/yc-e/flight-of-the-fenghuang",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 飞行探索",
+   "model": "Claude Fable 5.2",
+   "id": 133
   },
   {
    "name": "Fly-In Kit: a flying mini-game for a café",
@@ -534,7 +1245,17 @@
    "author": "@AmirMushich",
    "source": "https://x.com/AmirMushich/status/2122421769462284615",
    "upstream": "fengyiqicoder",
-   "id": 63
+   "id": 134
+  },
+  {
+   "name": "Forbidden City 3D",
+   "url": "https://keyelifeai.github.io/forbidden-city-3d/",
+   "author": "",
+   "source": "https://github.com/keyelifeai/forbidden-city-3d",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 135
   },
   {
    "name": "Four-character fighting game",
@@ -542,7 +1263,17 @@
    "author": "@promodenstudio",
    "source": "https://x.com/promodenstudio/status/2120085977079107788",
    "upstream": "fengyiqicoder",
-   "id": 64
+   "id": 136
+  },
+  {
+   "name": "Friday, Filed",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/079",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "经营模拟",
+   "model": "GPT-6.2 Astra",
+   "id": 137
   },
   {
    "name": "Frontline Warfare Deathmatch",
@@ -550,7 +1281,27 @@
    "author": "@alightinastorm",
    "source": "https://x.com/alightinastorm/status/2120020469487440210",
    "upstream": "fengyiqicoder",
-   "id": 65
+   "id": 138
+  },
+  {
+   "name": "Fruit Blade",
+   "url": "https://asv3nd3r.github.io/fruit-blade/?lang=en",
+   "author": "",
+   "source": "https://github.com/asv3nd3r/fruit-blade",
+   "upstream": "ygx2378",
+   "genre_hint": "动作街机",
+   "model": "GPT-6.3 Astra",
+   "id": 139
+  },
+  {
+   "name": "GHOSTWIRE // PROTOCOL",
+   "url": "https://blackfish-defended.com/play/ghostwire/",
+   "author": "",
+   "source": "https://github.com/darkfibr/ghostwire-protocol",
+   "upstream": "ygx2378",
+   "genre_hint": "潜行策略",
+   "model": "Gemini 4 Neon",
+   "id": 140
   },
   {
    "name": "GTA Shenzhen",
@@ -558,7 +1309,27 @@
    "author": "@KinGao476942",
    "source": "https://x.com/KinGao476942/status/2123967104601014521",
    "upstream": "fengyiqicoder",
-   "id": 66
+   "id": 141
+  },
+  {
+   "name": "Gabriel's Sweet Town",
+   "url": "https://chomachomachoma.github.io/candyland_pwa/",
+   "author": "",
+   "source": "https://github.com/chomachomachoma/candyland_pwa",
+   "upstream": "ygx2378",
+   "genre_hint": "亲子角色扮演沙盒",
+   "model": "Claude Fable 5.2",
+   "id": 142
+  },
+  {
+   "name": "Ge mig sill!",
+   "url": "https://gkapusta.github.io/advent-of-slop-08-learning-languages/",
+   "author": "",
+   "source": "https://github.com/gkapusta/advent-of-slop-08-learning-languages",
+   "upstream": "ygx2378",
+   "genre_hint": "问答游戏",
+   "model": "Claude Fable 5.2",
+   "id": 143
   },
   {
    "name": "GeoPin — a daily geography game",
@@ -566,7 +1337,7 @@
    "author": "@devteamdrew",
    "source": "https://x.com/devteamdrew/status/2128545012103418067",
    "upstream": "fengyiqicoder",
-   "id": 67
+   "id": 144
   },
   {
    "name": "Getting There — a storybook game about a kid, a dog and a long way home",
@@ -574,7 +1345,7 @@
    "author": "@Rubzem",
    "source": "https://x.com/Rubzem/status/2127489547328233732",
    "upstream": "fengyiqicoder",
-   "id": 68
+   "id": 145
   },
   {
    "name": "Giant Leap",
@@ -582,7 +1353,7 @@
    "author": "@handsher_NGU",
    "source": "https://x.com/handsher_NGU/status/2120287667141374212",
    "upstream": "fengyiqicoder",
-   "id": 69
+   "id": 146
   },
   {
    "name": "Go for Launch 从地球到月球驾驶舱",
@@ -590,7 +1361,17 @@
    "author": "@clockendbader",
    "source": "https://x.com/clockendbader/status/2121251400533631304",
    "upstream": "xianyu110",
-   "id": 70
+   "id": 147
+  },
+  {
+   "name": "Goblin Boss Battle",
+   "url": "https://github.com/gamedev-resources/goblin-boss-battle",
+   "author": "",
+   "source": "https://github.com/gamedev-resources/goblin-boss-battle",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "GPT-6.3 Astra; Nano Banana 3; HappyWan; Meshy",
+   "id": 148
   },
   {
    "name": "Goku: Four-Star Road",
@@ -598,7 +1379,37 @@
    "author": "@aniketjart",
    "source": "https://x.com/aniketjart/status/2121793239175119279",
    "upstream": "fengyiqicoder",
-   "id": 71
+   "id": 149
+  },
+  {
+   "name": "Grand Tel Aviv 6",
+   "url": "https://grand-tel-aviv-6.web.app",
+   "author": "",
+   "source": "https://github.com/LorelDev/grand-tel-aviv-6",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "Claude Fable 5.2",
+   "id": 150
+  },
+  {
+   "name": "Graveyard Shift",
+   "url": "https://aiarcade.games/play/graveyard-shift",
+   "author": "",
+   "source": "https://github.com/ethanplusai/zombies",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 151
+  },
+  {
+   "name": "Gravity Slingshot Puzzle",
+   "url": "https://miaai-lab.github.io/Gemini-4-Neon-100-HTML-Files/031-gravity-slingshot-puzzle.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/Gemini-4-Neon-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "物理解谜",
+   "model": "Gemini 4 Neon",
+   "id": 152
   },
   {
    "name": "Great Wave",
@@ -606,7 +1417,37 @@
    "author": "@_nilni",
    "source": "https://x.com/_nilni/status/2120797996610994355",
    "upstream": "fengyiqicoder",
-   "id": 72
+   "id": 153
+  },
+  {
+   "name": "GridRunner: Autonomous Precinct",
+   "url": "https://github.com/noodlestack/gridrunner-ai-game#readme",
+   "author": "",
+   "source": "https://github.com/noodlestack/gridrunner-ai-game",
+   "upstream": "ygx2378",
+   "genre_hint": "潜行",
+   "model": "Gemini 4 Neon",
+   "id": 154
+  },
+  {
+   "name": "Guess the Meme: anime Japanese",
+   "url": "https://ogrodmichal.github.io/advent-of-slop-08-learning-languages/",
+   "author": "",
+   "source": "https://github.com/OgrodMichal/advent-of-slop-08-learning-languages",
+   "upstream": "ygx2378",
+   "genre_hint": "问答游戏",
+   "model": "Claude Fable 5.2",
+   "id": 155
+  },
+  {
+   "name": "Gutterlight Relay",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/034",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "卡牌对战",
+   "model": "GPT-6.2 Astra",
+   "id": 156
   },
   {
    "name": "HADAL: a dive into the Mariana Trench",
@@ -614,7 +1455,17 @@
    "author": "@AravSrinivas",
    "source": "https://x.com/AravSrinivas/status/2122713692324384793",
    "upstream": "fengyiqicoder",
-   "id": 73
+   "id": 157
+  },
+  {
+   "name": "HIGHLINE — A Rooftop Run at Golden Hour",
+   "url": "https://clockendbader.github.io/model-arena/opus-5.5/parkour/",
+   "author": "",
+   "source": "https://github.com/clockendbader/model-arena",
+   "upstream": "ygx2378",
+   "genre_hint": "跑酷",
+   "model": "Claude Opus 5.5",
+   "id": 158
   },
   {
    "name": "HITOFUDE",
@@ -622,7 +1473,7 @@
    "author": "@positronx_",
    "source": "https://x.com/positronx_/status/2120374208043876422",
    "upstream": "fengyiqicoder",
-   "id": 74
+   "id": 159
   },
   {
    "name": "HOLLOWCORE — an anime bullet-hell shooter",
@@ -630,7 +1481,47 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2129620714445844975",
    "upstream": "fengyiqicoder",
-   "id": 75
+   "id": 160
+  },
+  {
+   "name": "HYPER PING PONG — 3D Pro Table Tennis",
+   "url": "https://danjitosaka.github.io/hyper-ping-pong/",
+   "author": "",
+   "source": "https://github.com/danjitosaka/hyper-ping-pong",
+   "upstream": "ygx2378",
+   "genre_hint": "体育",
+   "model": "Gemini 4 Neon",
+   "id": 161
+  },
+  {
+   "name": "Hamster Colony（仓鼠群落）",
+   "url": "https://kostikoneuro.github.io/astra-6-2-solo/5-hamsters/?lang=ru",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/astra-6-2-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "生存模拟",
+   "model": "GPT-6.2 Astra",
+   "id": 162
+  },
+  {
+   "name": "Hamster Hollow",
+   "url": "https://kostikoneuro.github.io/glm-5-4-solo/5-hamsters/game/?lang=en",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/glm-5-4-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "仓鼠族群模拟",
+   "model": "GLM-5.4",
+   "id": 163
+  },
+  {
+   "name": "Hamster Waker 3000",
+   "url": "https://kostikoneuro.github.io/fable-5-2-solo/2-goldberg/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/fable-5-2-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "物理连锁互动",
+   "model": "Claude Fable 5.2",
+   "id": 164
   },
   {
    "name": "Handful: Island God",
@@ -638,7 +1529,17 @@
    "author": "@_nilni",
    "source": "https://x.com/_nilni/status/2120639452146250153",
    "upstream": "fengyiqicoder",
-   "id": 76
+   "id": 165
+  },
+  {
+   "name": "Hanford Reach",
+   "url": "https://aiarcade.games/play/hanford-reach",
+   "author": "",
+   "source": "https://github.com/chzbloom123/settlement-bluff-fable5.2",
+   "upstream": "ygx2378",
+   "genre_hint": "建造",
+   "model": "Claude Fable 5.2",
+   "id": 166
   },
   {
    "name": "Harbor Lights Grand Prix",
@@ -646,7 +1547,37 @@
    "author": "@Tetriss112",
    "source": "https://x.com/Tetriss112/status/2120946576663134308",
    "upstream": "fengyiqicoder",
-   "id": 77
+   "id": 167
+  },
+  {
+   "name": "Haruko Waits",
+   "url": "https://github.com/deqwreew-oss/haruko-waits#readme",
+   "author": "",
+   "source": "https://github.com/deqwreew-oss/haruko-waits",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称恐怖探索",
+   "model": "Gemini 4 Neon",
+   "id": 168
+  },
+  {
+   "name": "Harvest Standoff",
+   "url": "https://aiarcade.games/play/harvest-standoff",
+   "author": "",
+   "source": "https://github.com/andreteow/farm-ca",
+   "upstream": "ygx2378",
+   "genre_hint": "竞技",
+   "model": "Claude Fable 5.2",
+   "id": 169
+  },
+  {
+   "name": "Heart Grove",
+   "url": "https://heartgrove.vercel.app/",
+   "author": "",
+   "source": "https://github.com/burconsult/Heart-Grove",
+   "upstream": "ygx2378",
+   "genre_hint": "探索解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 170
   },
   {
    "name": "Hello Jello — draggable jelly physics",
@@ -654,7 +1585,17 @@
    "author": "@photonstorm",
    "source": "https://x.com/photonstorm/status/2122879821986627587",
    "upstream": "fengyiqicoder",
-   "id": 78
+   "id": 171
+  },
+  {
+   "name": "Hex Connection",
+   "url": "https://miaai-lab.github.io/Gemini-4-Neon-100-HTML-Files/066-hex-connection-strategy.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/Gemini-4-Neon-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "策略棋盘",
+   "model": "Gemini 4 Neon",
+   "id": 172
   },
   {
    "name": "Hogwarts Royale",
@@ -662,7 +1603,7 @@
    "author": "@mattshumer_",
    "source": "https://x.com/mattshumer_/status/2119872098306810226",
    "upstream": "fengyiqicoder",
-   "id": 79
+   "id": 173
   },
   {
    "name": "Hoppy Meadow 跳跳草地",
@@ -670,7 +1611,47 @@
    "author": "@0xChuckstock",
    "source": "https://x.com/0xChuckstock/status/2120620907865473448",
    "upstream": "xianyu110",
-   "id": 80
+   "id": 174
+  },
+  {
+   "name": "Horizon Run（第一版）",
+   "url": "https://oorbitproductivity-oss.github.io/horizon-run/v1/",
+   "author": "",
+   "source": "https://github.com/oorbitproductivity-oss/horizon-run",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 驾驶",
+   "model": "GPT-5.6 Sol; GPT-6 Luna; Gemini 4 Neon; Grok 4.7; Claude Sonnet 5.5; GLM 5.2",
+   "id": 175
+  },
+  {
+   "name": "Horizon Run（第二版）",
+   "url": "https://oorbitproductivity-oss.github.io/horizon-run/",
+   "author": "",
+   "source": "https://github.com/oorbitproductivity-oss/horizon-run",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 驾驶",
+   "model": "Claude Fable 5.2; GPT-6.2 Astra",
+   "id": 176
+  },
+  {
+   "name": "Hotwire Bay",
+   "url": "https://rating.kostya.app/hotwire-bay/play/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/hotwire-bay",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "GPT-6.3 Astra; Claude Opus 5.5",
+   "id": 177
+  },
+  {
+   "name": "Housemouse",
+   "url": "https://andeplane.github.io/demos/housemouse/",
+   "author": "",
+   "source": "https://github.com/andeplane/housemouse",
+   "upstream": "ygx2378",
+   "genre_hint": "冒险探索",
+   "model": "GPT-6.3 Astra",
+   "id": 178
   },
   {
    "name": "I Would Have Gotten Away With It",
@@ -678,7 +1659,7 @@
    "author": "@emollick",
    "source": "https://x.com/emollick/status/2119876449494540554",
    "upstream": "fengyiqicoder",
-   "id": 81
+   "id": 179
   },
   {
    "name": "IGNITION fighting game",
@@ -686,7 +1667,7 @@
    "author": "@s_shigel",
    "source": "https://x.com/s_shigel/status/2120895161890914336",
    "upstream": "fengyiqicoder",
-   "id": 82
+   "id": 180
   },
   {
    "name": "INFALL — you are the black hole",
@@ -694,7 +1675,17 @@
    "author": "@AugustCastilIo",
    "source": "https://x.com/AugustCastilIo/status/2121350653037756557",
    "upstream": "fengyiqicoder",
-   "id": 83
+   "id": 181
+  },
+  {
+   "name": "IRON DUSK",
+   "url": "https://mamesiva64.github.io/iron-dusk/",
+   "author": "",
+   "source": "https://github.com/mamesiva64/iron-dusk",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 生存",
+   "model": "GPT-6.3 Astra",
+   "id": 182
   },
   {
    "name": "IRONDUSK — Yard 7 射击关卡",
@@ -702,7 +1693,7 @@
    "author": "@vista8",
    "source": "https://x.com/vista8/status/2120383046239285264",
    "upstream": "xianyu110",
-   "id": 84
+   "id": 183
   },
   {
    "name": "Ink Flight",
@@ -710,7 +1701,67 @@
    "author": "@prasenx",
    "source": "https://x.com/prasenx/status/2123467881170243808",
    "upstream": "fengyiqicoder",
-   "id": 85
+   "id": 184
+  },
+  {
+   "name": "Interstellar Tars",
+   "url": "https://sepehr071.github.io/interstellar-tars/",
+   "author": "",
+   "source": "https://github.com/sepehr071/interstellar-tars",
+   "upstream": "ygx2378",
+   "genre_hint": "太空飞行模拟",
+   "model": "GPT-6.3 Astra",
+   "id": 185
+  },
+  {
+   "name": "Ironvale",
+   "url": "https://aiarcade.games/play/ironvale",
+   "author": "",
+   "source": "https://github.com/SharpWizard/ironvale",
+   "upstream": "ygx2378",
+   "genre_hint": "RTS",
+   "model": "Claude Fable 5.2",
+   "id": 186
+  },
+  {
+   "name": "Jester",
+   "url": "https://jester-pi.vercel.app",
+   "author": "",
+   "source": "https://github.com/aaron-sulbaran/jester",
+   "upstream": "ygx2378",
+   "genre_hint": "摄像头派对",
+   "model": "Claude Fable 5.2; Claude Opus 5.5; Claude Sonnet 5.5",
+   "id": 187
+  },
+  {
+   "name": "Jet Arm",
+   "url": "https://last-light-arcade.2020124002.workers.dev/jet-arm/",
+   "author": "",
+   "source": "https://github.com/LeeHongji/last-light-arcade",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行射击",
+   "model": "Claude Fable 5.2",
+   "id": 188
+  },
+  {
+   "name": "Jungle Loop",
+   "url": "https://burnout293.github.io/Jungle-Loop/",
+   "author": "",
+   "source": "https://github.com/burnout293/Jungle-Loop",
+   "upstream": "ygx2378",
+   "genre_hint": "跑酷",
+   "model": "Claude Fable 5.2",
+   "id": 189
+  },
+  {
+   "name": "KICK ARC",
+   "url": "https://aiarcade.games/play/kick-arc",
+   "author": "",
+   "source": "https://github.com/twfxlxy/kick-arc",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶",
+   "model": "GPT-6.3 Astra",
+   "id": 190
   },
   {
    "name": "KICKOFF — a Rocket League that runs in the browser",
@@ -718,7 +1769,7 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2126219474768740761",
    "upstream": "fengyiqicoder",
-   "id": 86
+   "id": 191
   },
   {
    "name": "KUMOKIRI",
@@ -726,7 +1777,7 @@
    "author": "@aniketjart",
    "source": "https://x.com/aniketjart/status/2121101334900617631",
    "upstream": "fengyiqicoder",
-   "id": 87
+   "id": 192
   },
   {
    "name": "KUZUSHI — an open-source game written by Fable and Opus",
@@ -734,7 +1785,17 @@
    "author": "@PixiJS",
    "source": "https://x.com/PixiJS/status/2126137684506619982",
    "upstream": "fengyiqicoder",
-   "id": 88
+   "id": 193
+  },
+  {
+   "name": "Karbon Protokolü",
+   "url": "https://zafylmz.github.io/yapay-zeka-fps-testi/tur2/neon-carbon/",
+   "author": "",
+   "source": "https://github.com/zafylmz/yapay-zeka-fps-testi",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "Gemini 4 Carbon",
+   "id": 194
   },
   {
    "name": "Kestrel Head — Solstice racing",
@@ -742,7 +1803,17 @@
    "author": "@SamGCoder",
    "source": "https://x.com/SamGCoder/status/2120044542087070066",
    "upstream": "fengyiqicoder",
-   "id": 89
+   "id": 195
+  },
+  {
+   "name": "Knee Down",
+   "url": "https://last-light-arcade.2020124002.workers.dev/#knee-down",
+   "author": "",
+   "source": "https://github.com/LeeHongji/last-light-arcade",
+   "upstream": "ygx2378",
+   "genre_hint": "摩托竞速",
+   "model": "Claude Fable 5.2",
+   "id": 196
   },
   {
    "name": "Knock It Off",
@@ -750,7 +1821,27 @@
    "author": "@argofowl",
    "source": "https://x.com/argofowl/status/2121276206683410839",
    "upstream": "fengyiqicoder",
-   "id": 90
+   "id": 197
+  },
+  {
+   "name": "Kowloon Stack",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/040",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "方块益智",
+   "model": "GPT-6.2 Astra",
+   "id": 198
+  },
+  {
+   "name": "Kurogane III",
+   "url": "https://gemini-4-neon-3d-game-benchmark.vercel.app/",
+   "author": "",
+   "source": "https://github.com/HaroonBadshahAI/gemini-4-neon-3d-game-benchmark",
+   "upstream": "ygx2378",
+   "genre_hint": "格斗",
+   "model": "Gemini 4 Neon",
+   "id": 199
   },
   {
    "name": "LANTERNFALL",
@@ -758,7 +1849,47 @@
    "author": "@loktar00",
    "source": "https://x.com/loktar00/status/2120192761542615271",
    "upstream": "fengyiqicoder",
-   "id": 91
+   "id": 200
+  },
+  {
+   "name": "LAST LIGHT — Rooftop Run",
+   "url": "https://clockendbader.github.io/model-arena/",
+   "author": "",
+   "source": "https://github.com/clockendbader/model-arena",
+   "upstream": "ygx2378",
+   "genre_hint": "跑酷",
+   "model": "Claude Fable 5.2",
+   "id": 201
+  },
+  {
+   "name": "LOOPURR · 루프냥",
+   "url": "https://jonghyun-an.github.io/ai-game-duel-play/loopurr/",
+   "author": "",
+   "source": "https://github.com/Jonghyun-An/ai-game-duel-play",
+   "upstream": "ygx2378",
+   "genre_hint": "生存动作",
+   "model": "GPT-6.3 Astra",
+   "id": 202
+  },
+  {
+   "name": "LUMEN REEL ― まわる灯台と三つの海路",
+   "url": "https://aiarcade.games/play/lumen-reel",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "转轮解谜",
+   "model": "Claude Fable 5.2",
+   "id": 203
+  },
+  {
+   "name": "Last Call on Pelican FM",
+   "url": "https://zephyer-zhang.github.io/pelican-fm/",
+   "author": "",
+   "source": "https://github.com/zephyer-zhang/pelican-fm",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶冒险",
+   "model": "GPT-6.2 Sol; GPT-6.2 Astra; Kimi K3.1 Pro",
+   "id": 204
   },
   {
    "name": "Last Light — a Godot game in a single HTML file",
@@ -766,7 +1897,37 @@
    "author": "@davidpwalter",
    "source": "https://x.com/davidpwalter/status/2127466185021411421",
    "upstream": "fengyiqicoder",
-   "id": 92
+   "id": 205
+  },
+  {
+   "name": "Last Light: a Vesperra story",
+   "url": "https://kostikoneuro.github.io/neon-vs-opus-gta/06-trailer/opus/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/neon-vs-opus-gta",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界动作",
+   "model": "Claude Opus 5.5",
+   "id": 206
+  },
+  {
+   "name": "Last Return（原 No Return）",
+   "url": "https://aiarcade.games/play/last-return",
+   "author": "",
+   "source": "https://github.com/StefanKnol/Last-Return",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 207
+  },
+  {
+   "name": "Learning languages",
+   "url": "https://p.migdal.pl/advent-of-slop-08-learning-languages/",
+   "author": "",
+   "source": "https://github.com/stared/advent-of-slop-08-learning-languages",
+   "upstream": "ygx2378",
+   "genre_hint": "解谜",
+   "model": "GPT-6.2 Astra",
+   "id": 208
   },
   {
    "name": "Leonida Springs — a GTA-style boating game",
@@ -774,7 +1935,27 @@
    "author": "@notjazii",
    "source": "https://x.com/notjazii/status/2130291304059797834",
    "upstream": "fengyiqicoder",
-   "id": 93
+   "id": 209
+  },
+  {
+   "name": "Lightlane",
+   "url": "https://lightlane.kruppa.app",
+   "author": "",
+   "source": "https://github.com/sergejf/lightlane",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "Claude Fable 5.2",
+   "id": 210
+  },
+  {
+   "name": "Liquid Labyrinth",
+   "url": "https://aiarcade.games/play/liquid-labyrinth",
+   "author": "",
+   "source": "https://github.com/tuki0918/maze-exit",
+   "upstream": "ygx2378",
+   "genre_hint": "物理解谜",
+   "model": "Claude Fable 5.2",
+   "id": 211
   },
   {
    "name": "Little City: a hand-drawn city builder",
@@ -782,7 +1963,37 @@
    "author": "@sprezzyyy",
    "source": "https://x.com/sprezzyyy/status/2125321545665192054",
    "upstream": "fengyiqicoder",
-   "id": 94
+   "id": 212
+  },
+  {
+   "name": "Loamlands",
+   "url": "https://modelbehavioryt.github.io/fable-vs-opus-block-game/fable/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/fable-vs-opus-block-game",
+   "upstream": "ygx2378",
+   "genre_hint": "生存建造",
+   "model": "Claude Fable 5.2",
+   "id": 213
+  },
+  {
+   "name": "Loop Foundry",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/009",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "物理解谜",
+   "model": "GPT-6.2 Astra",
+   "id": 214
+  },
+  {
+   "name": "Lowtrace",
+   "url": "https://ammosu.github.io/lowtrace/",
+   "author": "",
+   "source": "https://github.com/ammosu/lowtrace",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 215
   },
   {
    "name": "Lumbre — a slow rainy side-scroller in raw WebGL",
@@ -790,7 +2001,7 @@
    "author": "@agrande",
    "source": "https://x.com/agrande/status/2131077790426611978",
    "upstream": "fengyiqicoder",
-   "id": 95
+   "id": 216
   },
   {
    "name": "Lumenwake — a sky-island action RPG in one HTML file",
@@ -798,7 +2009,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2126132754849120655",
    "upstream": "fengyiqicoder",
-   "id": 96
+   "id": 217
   },
   {
    "name": "Lumina Zombies",
@@ -806,7 +2017,7 @@
    "author": "@LuminaBench",
    "source": "https://x.com/LuminaBench/status/2120660076927099048",
    "upstream": "fengyiqicoder",
-   "id": 97
+   "id": 218
   },
   {
    "name": "MAAD MAXXING",
@@ -814,7 +2025,87 @@
    "author": "@Andrew_Blumson",
    "source": "https://x.com/Andrew_Blumson/status/2120599812512833557",
    "upstream": "fengyiqicoder",
-   "id": 98
+   "id": 219
+  },
+  {
+   "name": "MAKINAMON · Versión Pulso",
+   "url": "https://aiarcade.games/play/makinamon-pulso",
+   "author": "",
+   "source": "https://github.com/gavilanbe/makinamon-pulso",
+   "upstream": "ygx2378",
+   "genre_hint": "RPG",
+   "model": "Claude Fable 5.2",
+   "id": 220
+  },
+  {
+   "name": "MESOCYCLONE",
+   "url": "https://github.com/Cryptopiy/Claude-Fable-5.2-Natural-Disasters/releases/download/v1.0/MESOCYCLONE-Windows-x64.zip",
+   "author": "",
+   "source": "https://github.com/Cryptopiy/Claude-Fable-5.2-Natural-Disasters",
+   "upstream": "ygx2378",
+   "genre_hint": "自然灾害体验",
+   "model": "Claude Fable 5.2",
+   "id": 221
+  },
+  {
+   "name": "MISREMEMBER",
+   "url": "https://aiarcade.games/play/misremember",
+   "author": "",
+   "source": "https://github.com/hahaliu1029/fable5.2demo",
+   "upstream": "ygx2378",
+   "genre_hint": "恐怖",
+   "model": "Claude Fable 5.2",
+   "id": 222
+  },
+  {
+   "name": "MOTHLIGHT // Vesper-9",
+   "url": "https://aiarcade.games/play/mothlight",
+   "author": "",
+   "source": "https://github.com/hahaliu1029/fable5.2demo",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶",
+   "model": "Claude Fable 5.2",
+   "id": 223
+  },
+  {
+   "name": "MUFFLED",
+   "url": "https://github.com/SirPenguintheSecond/MUFFLED#readme",
+   "author": "",
+   "source": "https://github.com/SirPenguintheSecond/MUFFLED",
+   "upstream": "ygx2378",
+   "genre_hint": "像素动作 RPG",
+   "model": "Gemini 4 Neon; Gemini 4 Argon; Gemini 4 Hydrogen; Gemini 4 Carbon",
+   "id": 224
+  },
+  {
+   "name": "Mall Action（Claude Fable 5.2 版）",
+   "url": "https://rlorca.github.io/mall-action/fable-5.2/",
+   "author": "",
+   "source": "https://github.com/rlorca/mall-action",
+   "upstream": "ygx2378",
+   "genre_hint": "动作",
+   "model": "Claude Fable 5.2",
+   "id": 225
+  },
+  {
+   "name": "Mall Action（Claude Opus 5.5 版）",
+   "url": "https://rlorca.github.io/mall-action/opus-5.5/",
+   "author": "",
+   "source": "https://github.com/rlorca/mall-action",
+   "upstream": "ygx2378",
+   "genre_hint": "动作",
+   "model": "Claude Opus 5.5",
+   "id": 226
+  },
+  {
+   "name": "Mall Action（GPT-6.2 Astra xhigh 版）",
+   "url": "https://rlorca.github.io/mall-action/gpt-6.2-astra-xhigh/",
+   "author": "",
+   "source": "https://github.com/rlorca/mall-action",
+   "upstream": "ygx2378",
+   "genre_hint": "动作",
+   "model": "GPT-6.2 Astra",
+   "id": 227
   },
   {
    "name": "Maple Run",
@@ -822,7 +2113,7 @@
    "author": "@nan_in_space",
    "source": "https://x.com/nan_in_space/status/2125041219244015900",
    "upstream": "fengyiqicoder",
-   "id": 99
+   "id": 228
   },
   {
    "name": "Market Order",
@@ -830,7 +2121,7 @@
    "author": "@emollick",
    "source": "https://x.com/emollick/status/2123520499368263977",
    "upstream": "fengyiqicoder",
-   "id": 100
+   "id": 229
   },
   {
    "name": "Midnight Grid",
@@ -838,7 +2129,7 @@
    "author": "@mikenevermiss",
    "source": "https://x.com/mikenevermiss/status/2121900977959612500",
    "upstream": "fengyiqicoder",
-   "id": 101
+   "id": 230
   },
   {
    "name": "Midnight Pass",
@@ -846,7 +2137,57 @@
    "author": "@andreysuperior",
    "source": "https://x.com/andreysuperior/status/2120666660130746458",
    "upstream": "fengyiqicoder",
-   "id": 102
+   "id": 231
+  },
+  {
+   "name": "Midnight Shift",
+   "url": "https://zhenzhenliu-propel.github.io/midnight-shift/",
+   "author": "",
+   "source": "https://github.com/zhenzhenliu-propel/midnight-shift",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "GPT-6.2 Astra; GPT-6.3 Astra",
+   "id": 232
+  },
+  {
+   "name": "Midnight Tavern · 零时酒馆",
+   "url": "https://kaihuatang.github.io/MidnightTavern.game/?lang=en",
+   "author": "",
+   "source": "https://github.com/KaihuaTang/MidnightTavern.game",
+   "upstream": "ygx2378",
+   "genre_hint": "卡牌策略",
+   "model": "GPT-6.3 Astra",
+   "id": 233
+  },
+  {
+   "name": "Mind the Gap",
+   "url": "https://waitlens.github.io/mind-the-gap-gemini/",
+   "author": "",
+   "source": "https://github.com/waitlens/mind-the-gap-gemini",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称恐怖探索",
+   "model": "Gemini 4 Neon",
+   "id": 234
+  },
+  {
+   "name": "Minecraft by Neon",
+   "url": "https://minecraft-by-neon.ai.studio",
+   "author": "",
+   "source": "https://github.com/artyrroma35-wq/Minecraft-by-Neon",
+   "upstream": "ygx2378",
+   "genre_hint": "生存沙盒",
+   "model": "Gemini 4 Neon",
+   "id": 235
+  },
+  {
+   "name": "Mini RPG",
+   "url": "https://aiarcade.games/play/mini-rpg",
+   "author": "",
+   "source": "https://github.com/ertertwert/Mini-RPG",
+   "upstream": "ygx2378",
+   "genre_hint": "RPG",
+   "model": "Claude Fable 5.2",
+   "id": 236
   },
   {
    "name": "Mirror Earth",
@@ -854,7 +2195,7 @@
    "author": "@mattshumer_",
    "source": "https://x.com/mattshumer_/status/2119877065701036047",
    "upstream": "fengyiqicoder",
-   "id": 103
+   "id": 237
   },
   {
    "name": "Mist-Locked Mountain Gate — 3D action game",
@@ -862,7 +2203,27 @@
    "author": "@op7418",
    "source": "https://x.com/op7418/status/2120694045299327187",
    "upstream": "fengyiqicoder",
-   "id": 104
+   "id": 238
+  },
+  {
+   "name": "Modernist Mosaic",
+   "url": "https://miaai-lab.github.io/Gemini-4-Neon-100-HTML-Files/094-modernist-sliding-tile-puzzle.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/Gemini-4-Neon-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "滑块谜题",
+   "model": "Gemini 4 Neon",
+   "id": 239
+  },
+  {
+   "name": "Monsoon 2099: Chow Kit",
+   "url": "https://monsoon-2099-chowkit.vercel.app/",
+   "author": "",
+   "source": "https://github.com/dylanler/monsoon-2099-chowkit",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称生存",
+   "model": "GPT-6.3 Astra",
+   "id": 240
   },
   {
    "name": "Monster Math 怪兽数学",
@@ -870,7 +2231,107 @@
    "author": "@AIandDesign",
    "source": "https://x.com/AIandDesign/status/2122108555356778615",
    "upstream": "xianyu110",
-   "id": 105
+   "id": 241
+  },
+  {
+   "name": "Moon in Conflict",
+   "url": "https://github.com/LifeL1ne753/Moon-in-conflict#readme",
+   "author": "",
+   "source": "https://github.com/LifeL1ne753/Moon-in-conflict",
+   "upstream": "ygx2378",
+   "genre_hint": "即时战略",
+   "model": "Gemini 4 Neon",
+   "id": 242
+  },
+  {
+   "name": "Moonwake · 달고래의 바다",
+   "url": "https://aiarcade.games/play/moonwake",
+   "author": "",
+   "source": "https://github.com/wing0828/moonwake",
+   "upstream": "ygx2378",
+   "genre_hint": "航海探索",
+   "model": "GPT-6.3 Astra",
+   "id": 243
+  },
+  {
+   "name": "Myvi Vice: KL Midnight",
+   "url": "https://myvi-vice-kl.vercel.app/",
+   "author": "",
+   "source": "https://github.com/dylanler/myvi-vice-kl",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 驾驶",
+   "model": "GPT-6.3 Astra",
+   "id": 244
+  },
+  {
+   "name": "NADIR · Sector 07",
+   "url": "https://github.com/eldex0/NADIR/releases/tag/v1.1.0",
+   "author": "",
+   "source": "https://github.com/eldex0/NADIR",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "GPT-6.3 Astra",
+   "id": 245
+  },
+  {
+   "name": "NEON OUROBOROS",
+   "url": "https://benavt.github.io/neon-ouroboros/",
+   "author": "",
+   "source": "https://github.com/benavt/neon-ouroboros",
+   "upstream": "ygx2378",
+   "genre_hint": "街机动作",
+   "model": "GPT-6.3 Astra",
+   "id": 246
+  },
+  {
+   "name": "NEON PINBALL // CYBER ARCADE",
+   "url": "https://neon-pinball-263.netlify.app/",
+   "author": "",
+   "source": "https://github.com/iceplantengineering/neon-pinball",
+   "upstream": "ygx2378",
+   "genre_hint": "弹珠台",
+   "model": "GLM-5.4",
+   "id": 247
+  },
+  {
+   "name": "NEON RUSH — Nova City Circuit",
+   "url": "https://techkwon.github.io/gpt63-oneshot-bench/results/racing/",
+   "author": "",
+   "source": "https://github.com/techkwon/gpt63-oneshot-bench",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 248
+  },
+  {
+   "name": "NEONDELVE",
+   "url": "https://hatedeb19-sudo.github.io/neondelve/",
+   "author": "",
+   "source": "https://github.com/hatedeb19-sudo/neondelve",
+   "upstream": "ygx2378",
+   "genre_hint": "沙盒生存",
+   "model": "Gemini 4 Neon; Claude Opus 5.5",
+   "id": 249
+  },
+  {
+   "name": "NIGHTSHIFT: Survive the Midnight（Claude Fable 5.2 版）",
+   "url": "https://eddizege.github.io/nightshift-fable/",
+   "author": "",
+   "source": "https://github.com/EddizEge/nightshift-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "Claude Fable 5.2; Claude Opus 5.5",
+   "id": 250
+  },
+  {
+   "name": "NIGHTSHIFT: Survive the Midnight（Gemini 4 Carbon 版）",
+   "url": "https://eddizege.github.io/nightshift/",
+   "author": "",
+   "source": "https://github.com/EddizEge/nightshift",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "Gemini 4 Carbon",
+   "id": 251
   },
   {
    "name": "Napoleon x Locke",
@@ -878,7 +2339,17 @@
    "author": "@lockeorca",
    "source": "https://x.com/lockeorca/status/2123044026152890803",
    "upstream": "fengyiqicoder",
-   "id": 106
+   "id": 252
+  },
+  {
+   "name": "Neon Causeway",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/003",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "卡牌对战",
+   "model": "GPT-6.2 Astra",
+   "id": 253
   },
   {
    "name": "Neon Coast — a cop-chase racer in a seaside town",
@@ -886,7 +2357,67 @@
    "author": "@IndieRoom_",
    "source": "https://x.com/IndieRoom_/status/2127679719244181962",
    "upstream": "fengyiqicoder",
-   "id": 107
+   "id": 254
+  },
+  {
+   "name": "Neon Coaster XR",
+   "url": "https://github.com/Boulea7/neon-coaster-xr#readme",
+   "author": "",
+   "source": "https://github.com/Boulea7/neon-coaster-xr",
+   "upstream": "ygx2378",
+   "genre_hint": "VR 探索",
+   "model": "Gemini 4 Neon",
+   "id": 255
+  },
+  {
+   "name": "Neon Night Racer（Carbon 版）",
+   "url": "https://kostikoneuro.github.io/gemini-carbon-vs-fable-5-2/1-race/carbon/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/gemini-carbon-vs-fable-5-2",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "Gemini 4 Carbon",
+   "id": 256
+  },
+  {
+   "name": "Neon Night Racer（Fable 版）",
+   "url": "https://kostikoneuro.github.io/gemini-carbon-vs-fable-5-2/1-race/fable/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/gemini-carbon-vs-fable-5-2",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "Claude Fable 5.2",
+   "id": 257
+  },
+  {
+   "name": "Neon Rush · 100 KB",
+   "url": "https://emiryz-162.github.io/kb-oyunlari/100kb/",
+   "author": "",
+   "source": "https://github.com/Emiryz-162/kb-oyunlari",
+   "upstream": "ygx2378",
+   "genre_hint": "街机",
+   "model": "GPT-6.3 Astra",
+   "id": 258
+  },
+  {
+   "name": "NeonCoast",
+   "url": "https://github.com/ModelBehaviorYT/claude-vs-chatgpt-ai-games/blob/main/README.md",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-vs-chatgpt-ai-games",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "Claude Fable 5.2",
+   "id": 259
+  },
+  {
+   "name": "Night Dash",
+   "url": "https://akcodez.github.io/night-dash/",
+   "author": "",
+   "source": "https://github.com/AKCodez/night-dash",
+   "upstream": "ygx2378",
+   "genre_hint": "跑酷",
+   "model": "GPT-6.3 Astra",
+   "id": 260
   },
   {
    "name": "NightClub: Drift & Speed",
@@ -894,7 +2425,27 @@
    "author": "@Story91_",
    "source": "https://x.com/Story91_/status/2121016763190059194",
    "upstream": "fengyiqicoder",
-   "id": 108
+   "id": 261
+  },
+  {
+   "name": "Nonogram Woodcut Atelier",
+   "url": "https://miaai-lab.github.io/Gemini-4-Neon-100-HTML-Files/048-nonogram-woodcut-atelier.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/Gemini-4-Neon-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "逻辑谜题",
+   "model": "Gemini 4 Neon",
+   "id": 262
+  },
+  {
+   "name": "O Tannenbonk",
+   "url": "https://gkapusta.github.io/advent-of-slop-09-feline-havoc/",
+   "author": "",
+   "source": "https://github.com/gkapusta/advent-of-slop-09-feline-havoc",
+   "upstream": "ygx2378",
+   "genre_hint": "物理动作",
+   "model": "Claude Fable 5.2",
+   "id": 263
   },
   {
    "name": "Oil Paint — hand-painted game",
@@ -902,7 +2453,7 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2120341251178594532",
    "upstream": "fengyiqicoder",
-   "id": 109
+   "id": 264
   },
   {
    "name": "Open-world kart adventure",
@@ -910,7 +2461,27 @@
    "author": "@realWeZZard",
    "source": "https://x.com/realWeZZard/status/2120379500492185939",
    "upstream": "fengyiqicoder",
-   "id": 110
+   "id": 265
+  },
+  {
+   "name": "Operation Fracture",
+   "url": "https://github.com/Thweki/operation-fracture/releases",
+   "author": "",
+   "source": "https://github.com/Thweki/operation-fracture",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "GPT-6.2 Astra",
+   "id": 266
+  },
+  {
+   "name": "Orbital Slingshot Telemetry",
+   "url": "https://mehditalebi.dev/showcase/gemini-4-neon/orbital-slingshot/",
+   "author": "",
+   "source": "https://github.com/mehditalebidev/gemini-4-neon-showcase",
+   "upstream": "ygx2378",
+   "genre_hint": "物理解谜",
+   "model": "Gemini 4 Neon",
+   "id": 267
   },
   {
    "name": "PaletteRider — cycle through famous paintings",
@@ -918,7 +2489,27 @@
    "author": "@Aashish_Tiwari_",
    "source": "https://x.com/Aashish_Tiwari_/status/2120963463610880150",
    "upstream": "fengyiqicoder",
-   "id": 111
+   "id": 268
+  },
+  {
+   "name": "Palm Run",
+   "url": "https://github.com/Vernora0/Palm-Run",
+   "author": "",
+   "source": "https://github.com/Vernora0/Palm-Run",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶动作",
+   "model": "GPT-6.3 Astra",
+   "id": 269
+  },
+  {
+   "name": "Palmera Heat",
+   "url": "https://modelbehavioryt.github.io/claude-vs-chatgpt-ai-games/browser/claude/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-vs-chatgpt-ai-games",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "Claude Fable 5.2",
+   "id": 270
   },
   {
    "name": "Paper Snow — a snow day game in one HTML file",
@@ -926,7 +2517,17 @@
    "author": "@prasenx",
    "source": "https://x.com/prasenx/status/2126314965833560130",
    "upstream": "fengyiqicoder",
-   "id": 112
+   "id": 271
+  },
+  {
+   "name": "Papertrails",
+   "url": "https://xikhar.github.io/papertrails/",
+   "author": "",
+   "source": "https://github.com/xikhar/papertrails",
+   "upstream": "ygx2378",
+   "genre_hint": "自由探索",
+   "model": "Claude Fable 5.2; Claude Opus 5.5",
+   "id": 272
   },
   {
    "name": "Paperwing — a paper airplane arcade game",
@@ -934,7 +2535,7 @@
    "author": "@trevin",
    "source": "https://x.com/trevin/status/2126817332450427105",
    "upstream": "fengyiqicoder",
-   "id": 113
+   "id": 273
   },
   {
    "name": "Patchwork Quilt",
@@ -942,7 +2543,7 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2120746541636047347",
    "upstream": "fengyiqicoder",
-   "id": 114
+   "id": 274
   },
   {
    "name": "Pattinson-Verse",
@@ -950,7 +2551,57 @@
    "author": "@noclipepe",
    "source": "https://x.com/noclipepe/status/2124204825294295250",
    "upstream": "fengyiqicoder",
-   "id": 115
+   "id": 275
+  },
+  {
+   "name": "Pelican on a Bicycle · 3D",
+   "url": "https://unlinearity.github.io/pelican-bike-3d/",
+   "author": "",
+   "source": "https://github.com/UNLINEARITY/pelican-bike-3d",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 驾驶",
+   "model": "GLM-5.4",
+   "id": 276
+  },
+  {
+   "name": "Pinball Ricochet",
+   "url": "https://mehditalebi.dev/showcase/gemini-4-neon/pinball-ricochet/",
+   "author": "",
+   "source": "https://github.com/mehditalebidev/gemini-4-neon-showcase",
+   "upstream": "ygx2378",
+   "genre_hint": "弹珠街机",
+   "model": "Gemini 4 Neon",
+   "id": 277
+  },
+  {
+   "name": "Pinchline Six",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/035",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "策略战斗",
+   "model": "GPT-6.2 Astra",
+   "id": 278
+  },
+  {
+   "name": "Pintsize GP",
+   "url": "https://code.benco.io/pintsize-gp/",
+   "author": "",
+   "source": "https://github.com/benc-uk/pintsize-gp",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 279
+  },
+  {
+   "name": "Pocket Roads: Midnight Pass",
+   "url": "https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads/",
+   "author": "",
+   "source": "https://github.com/aartiles/local-model-benchmarks-site",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "GPT-6.2 Astra",
+   "id": 280
   },
   {
    "name": "Pocketling 2 — a customizable pocket pet",
@@ -958,7 +2609,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2130424840687636499",
    "upstream": "fengyiqicoder",
-   "id": 116
+   "id": 281
   },
   {
    "name": "Pocketling — a Tamagotchi-inspired virtual pet",
@@ -966,7 +2617,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2130233460816248933",
    "upstream": "fengyiqicoder",
-   "id": 117
+   "id": 282
   },
   {
    "name": "Pogo Riot",
@@ -974,7 +2625,7 @@
    "author": "@Pumpnasterr",
    "source": "https://x.com/Pumpnasterr/status/2121343507885682917",
    "upstream": "fengyiqicoder",
-   "id": 118
+   "id": 283
   },
   {
    "name": "Poke Dodge",
@@ -982,7 +2633,37 @@
    "author": "@crtvTeknologist",
    "source": "https://x.com/crtvTeknologist/status/2121319366830809285",
    "upstream": "fengyiqicoder",
-   "id": 119
+   "id": 284
+  },
+  {
+   "name": "Pong（GLM-5.4 版）",
+   "url": "https://github.com/AliMHD1377/Pong-Game#readme",
+   "author": "",
+   "source": "https://github.com/AliMHD1377/Pong-Game",
+   "upstream": "ygx2378",
+   "genre_hint": "体育",
+   "model": "GLM-5.4",
+   "id": 285
+  },
+  {
+   "name": "Port Fable (Low)",
+   "url": "https://github.com/Cryptopiy/Claude-Fable-5.2-Effort-Test-Open-World/releases/tag/v1.0",
+   "author": "",
+   "source": "https://github.com/Cryptopiy/Claude-Fable-5.2-Effort-Test-Open-World",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "Claude Fable 5.2",
+   "id": 286
+  },
+  {
+   "name": "Port Solana — 10 000 CE",
+   "url": "https://rezait00.github.io/port-solana/",
+   "author": "",
+   "source": "https://github.com/RezAIT00/port-solana",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "GPT-6.3 Astra; Claude Opus 5.5",
+   "id": 287
   },
   {
    "name": "Portals: Endless Worlds",
@@ -990,7 +2671,7 @@
    "author": "@emollick",
    "source": "https://x.com/emollick/status/2119918307457577163",
    "upstream": "fengyiqicoder",
-   "id": 120
+   "id": 288
   },
   {
    "name": "Pot-Hat Penguin — a cozy side-scrolling platformer",
@@ -998,7 +2679,117 @@
    "author": "@0xRishi",
    "source": "https://x.com/0xRishi/status/2128974363798237467",
    "upstream": "fengyiqicoder",
-   "id": 121
+   "id": 289
+  },
+  {
+   "name": "Powder Line",
+   "url": "https://powder-line-six.vercel.app/",
+   "author": "",
+   "source": "https://github.com/SignalShinobi/powder-line",
+   "upstream": "ygx2378",
+   "genre_hint": "滑雪竞速",
+   "model": "GPT-6.3 Astra; Claude",
+   "id": 290
+  },
+  {
+   "name": "Prism Relay",
+   "url": "https://mehditalebi.dev/showcase/gemini-4-neon/prism-relay/",
+   "author": "",
+   "source": "https://github.com/mehditalebidev/gemini-4-neon-showcase",
+   "upstream": "ygx2378",
+   "genre_hint": "光学解谜",
+   "model": "Gemini 4 Neon",
+   "id": 291
+  },
+  {
+   "name": "Project Aspera",
+   "url": "https://carsonjan.github.io/project-aspera-playtest/",
+   "author": "",
+   "source": "https://github.com/carsonjan/project-aspera-playtest",
+   "upstream": "ygx2378",
+   "genre_hint": "太空探索",
+   "model": "GPT-6.3 Astra",
+   "id": 292
+  },
+  {
+   "name": "Project Meridian",
+   "url": "https://project-meridian-11s.pages.dev/",
+   "author": "",
+   "source": "https://github.com/Jdiller-86/project-meridian",
+   "upstream": "ygx2378",
+   "genre_hint": "回合制策略",
+   "model": "Gemini 4 Neon; GPT-6.2 Astra; Claude Opus 5.5",
+   "id": 293
+  },
+  {
+   "name": "PulseCore（GPT-6.3 Astra 版）",
+   "url": "https://mitfleg.github.io/pulsecore-ai-battle/gpt-6.3-astra/",
+   "author": "",
+   "source": "https://github.com/mitfleg/pulsecore-ai-battle",
+   "upstream": "ygx2378",
+   "genre_hint": "生存射击",
+   "model": "GPT-6.3 Astra",
+   "id": 294
+  },
+  {
+   "name": "PulseCore（Gemini 4 Neon 版）",
+   "url": "https://mitfleg.github.io/pulsecore-ai-battle/antigravity/",
+   "author": "",
+   "source": "https://github.com/mitfleg/pulsecore-ai-battle",
+   "upstream": "ygx2378",
+   "genre_hint": "生存射击",
+   "model": "Gemini 4 Neon",
+   "id": 295
+  },
+  {
+   "name": "Quadrillion Carrots Coop",
+   "url": "https://github.com/xDVitxD/Quadrillion-Carrots-Coop#readme",
+   "author": "",
+   "source": "https://github.com/xDVitxD/Quadrillion-Carrots-Coop",
+   "upstream": "ygx2378",
+   "genre_hint": "联机合作 Mod",
+   "model": "GPT-6.2 Astra; Gemini 4 Neon",
+   "id": 296
+  },
+  {
+   "name": "REEL DELVE ― まわる迷宮と三人の旅",
+   "url": "https://aiarcade.games/play/reel-delve",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "地牢解谜",
+   "model": "Claude Fable 5.2",
+   "id": 297
+  },
+  {
+   "name": "RIFT",
+   "url": "https://emiryz-162.github.io/kb-oyunlari/1kb/",
+   "author": "",
+   "source": "https://github.com/Emiryz-162/kb-oyunlari",
+   "upstream": "ygx2378",
+   "genre_hint": "街机",
+   "model": "GPT-6.3 Astra",
+   "id": 298
+  },
+  {
+   "name": "ROT RUN · Neon 777",
+   "url": "https://aiarcade.games/play/rot-run-neon-777",
+   "author": "",
+   "source": "https://github.com/deathknowing-boop/rot-run",
+   "upstream": "ygx2378",
+   "genre_hint": "塔防",
+   "model": "GPT-6.3 Astra",
+   "id": 299
+  },
+  {
+   "name": "RUBBLE RIG — Downtown Demolition",
+   "url": "https://github.com/Barty-Bart/gpt-6.3-astra-vs-fable-5.2-vs-gemini-4-neon#open-the-builds",
+   "author": "",
+   "source": "https://github.com/Barty-Bart/gpt-6.3-astra-vs-fable-5.2-vs-gemini-4-neon",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 破坏沙盒",
+   "model": "Claude Fable 5.2",
+   "id": 300
   },
   {
    "name": "Ramayana: The Sacred Fires",
@@ -1006,7 +2797,7 @@
    "author": "@Thaxnay",
    "source": "https://x.com/Thaxnay/status/2124574054296219939",
    "upstream": "fengyiqicoder",
-   "id": 122
+   "id": 301
   },
   {
    "name": "Rambo Dino",
@@ -1014,7 +2805,37 @@
    "author": "@noclipepe",
    "source": "https://x.com/noclipepe/status/2119927838321328577",
    "upstream": "fengyiqicoder",
-   "id": 123
+   "id": 302
+  },
+  {
+   "name": "Raptor Race",
+   "url": "https://drew879.github.io/raptor-race-fable/",
+   "author": "",
+   "source": "https://github.com/drew879/raptor-race-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 跑酷",
+   "model": "Claude Fable 5.2",
+   "id": 303
+  },
+  {
+   "name": "Rawza Ring",
+   "url": "https://aiarcade.games/play/rawza-ring",
+   "author": "",
+   "source": "https://github.com/Hashmatullahzaher/mazar-rawza-race",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 304
+  },
+  {
+   "name": "Red Clay Chase",
+   "url": "https://noclipepe.com/chase/",
+   "author": "",
+   "source": "https://github.com/noclipepe/red-clay-chase",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶",
+   "model": "Claude Fable 5.2",
+   "id": 305
   },
   {
    "name": "Red Clay Chase: a police chase on red dirt roads",
@@ -1022,7 +2843,7 @@
    "author": "@noclipepe",
    "source": "https://x.com/noclipepe/status/2124805085393813586",
    "upstream": "fengyiqicoder",
-   "id": 124
+   "id": 306
   },
   {
    "name": "Reef Dive",
@@ -1030,7 +2851,7 @@
    "author": "@boona11",
    "source": "https://x.com/boona11/status/2120886837422195123",
    "upstream": "fengyiqicoder",
-   "id": 125
+   "id": 307
   },
   {
    "name": "Reelbound — an action RPG you play in the browser",
@@ -1038,7 +2859,37 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2128354817794064456",
    "upstream": "fengyiqicoder",
-   "id": 126
+   "id": 308
+  },
+  {
+   "name": "República Zombie",
+   "url": "https://aiarcade.games/play/republica-zombie",
+   "author": "",
+   "source": "https://github.com/josemarindelafuente/Republica-Zombie-Tucuman",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称生存",
+   "model": "GPT-6.3 Astra",
+   "id": 309
+  },
+  {
+   "name": "Riftline",
+   "url": "https://aiarcade.games/play/riftline",
+   "author": "",
+   "source": "https://github.com/wongh26/claude_fps",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 310
+  },
+  {
+   "name": "Rimefall",
+   "url": "https://ammosu.github.io/rimefall/",
+   "author": "",
+   "source": "https://github.com/ammosu/rimefall",
+   "upstream": "ygx2378",
+   "genre_hint": "体育竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 311
   },
   {
    "name": "Ringfall",
@@ -1046,7 +2897,37 @@
    "author": "@rehan_shei",
    "source": "https://x.com/rehan_shei/status/2119994607291584962",
    "upstream": "fengyiqicoder",
-   "id": 127
+   "id": 312
+  },
+  {
+   "name": "Riviera Rush",
+   "url": "https://riviera-rush.vercel.app/",
+   "author": "",
+   "source": "https://github.com/codemircan/My-GPT6.3-Astra-Demos",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 313
+  },
+  {
+   "name": "Rocket Arena 3D · Night Circuit（GPT-6.3 Astra 版）",
+   "url": "https://mausertheking.github.io/ai-rocket-battle/",
+   "author": "",
+   "source": "https://github.com/Mausertheking/ai-rocket-battle",
+   "upstream": "ygx2378",
+   "genre_hint": "体育竞技",
+   "model": "GPT-6.3 Astra",
+   "id": 314
+  },
+  {
+   "name": "Rolling Rob 3D",
+   "url": "https://advies-ruit.github.io/rolling-rob-fable/",
+   "author": "",
+   "source": "https://github.com/advies-ruit/rolling-rob-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 平台动作",
+   "model": "Claude Fable 5.2",
+   "id": 315
   },
   {
    "name": "Rooftop Rally — pickleball in Unreal 5.9",
@@ -1054,7 +2935,7 @@
    "author": "@chongdashu",
    "source": "https://x.com/chongdashu/status/2120154573356793883",
    "upstream": "fengyiqicoder",
-   "id": 128
+   "id": 316
   },
   {
    "name": "Room 13",
@@ -1062,7 +2943,7 @@
    "author": "@MartinaBuilds",
    "source": "https://x.com/MartinaBuilds/status/2123424275462053893",
    "upstream": "fengyiqicoder",
-   "id": 129
+   "id": 317
   },
   {
    "name": "Roost",
@@ -1070,7 +2951,37 @@
    "author": "@tejas3732",
    "source": "https://x.com/tejas3732/status/2120091513657139549",
    "upstream": "fengyiqicoder",
-   "id": 130
+   "id": 318
+  },
+  {
+   "name": "Rufus Crush",
+   "url": "https://bhoult.github.io/phone-games/rufus-crush/",
+   "author": "",
+   "source": "https://github.com/bhoult/phone-games",
+   "upstream": "ygx2378",
+   "genre_hint": "三消",
+   "model": "Claude Fable 5.2",
+   "id": 319
+  },
+  {
+   "name": "RustxCraft",
+   "url": "https://github.com/ChroloxPC/RustxCraft#readme",
+   "author": "",
+   "source": "https://github.com/ChroloxPC/RustxCraft",
+   "upstream": "ygx2378",
+   "genre_hint": "沙盒",
+   "model": "Claude Fable 5.2",
+   "id": 320
+  },
+  {
+   "name": "SHUTTERPINE",
+   "url": "https://aiarcade.games/play/shutterpine",
+   "author": "",
+   "source": "https://github.com/DQuanBui/shutterpine",
+   "upstream": "ygx2378",
+   "genre_hint": "叙事恐怖",
+   "model": "Claude Fable 5.2",
+   "id": 321
   },
   {
    "name": "SKEIN — an action combat micro-MMO in the browser",
@@ -1078,7 +2989,7 @@
    "author": "@Pumpnasterr",
    "source": "https://x.com/Pumpnasterr/status/2130134186958668208",
    "upstream": "fengyiqicoder",
-   "id": 131
+   "id": 322
   },
   {
    "name": "SKYWAKE",
@@ -1086,7 +2997,57 @@
    "author": "@aniketjart",
    "source": "https://x.com/aniketjart/status/2120378493729222700",
    "upstream": "fengyiqicoder",
-   "id": 132
+   "id": 323
+  },
+  {
+   "name": "SNOWBRAWL",
+   "url": "https://snowbrawl.vercel.app/",
+   "author": "",
+   "source": "https://github.com/tyler-lemke/neon-test-game-2",
+   "upstream": "ygx2378",
+   "genre_hint": "2D 堡垒防守",
+   "model": "Gemini 4 Neon",
+   "id": 324
+  },
+  {
+   "name": "SOLARA BAY",
+   "url": "https://github.com/holetexvn/solara-bay",
+   "author": "",
+   "source": "https://github.com/holetexvn/solara-bay",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界动作",
+   "model": "GPT-6.3 Astra",
+   "id": 325
+  },
+  {
+   "name": "SOLARIS N°4",
+   "url": "https://bigal1486.github.io/solaris-pinball/",
+   "author": "",
+   "source": "https://github.com/BigAL1486/solaris-pinball",
+   "upstream": "ygx2378",
+   "genre_hint": "弹珠台",
+   "model": "Gemini 4 Neon; Nano Banana 3",
+   "id": 326
+  },
+  {
+   "name": "STAR-X 7",
+   "url": "https://github.com/Blizarre/ai-star-shooter",
+   "author": "",
+   "source": "https://github.com/Blizarre/ai-star-shooter",
+   "upstream": "ygx2378",
+   "genre_hint": "街机飞行",
+   "model": "Gemini 4 Neon",
+   "id": 327
+  },
+  {
+   "name": "SUBLEVEL 07",
+   "url": "https://aiarcade.games/play/sublevel-07-fps-repro",
+   "author": "",
+   "source": "https://github.com/wquguru/fable52-fps-repro",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 328
   },
   {
    "name": "SUMMER, REWRITTEN — a pixel-art anime visual novel",
@@ -1094,7 +3055,47 @@
    "author": "@cryptowluha",
    "source": "https://x.com/cryptowluha/status/2128612954425942030",
    "upstream": "fengyiqicoder",
-   "id": 133
+   "id": 329
+  },
+  {
+   "name": "SWARMFALL · 害虫防御",
+   "url": "https://github.com/RockySong/pest_defense",
+   "author": "",
+   "source": "https://github.com/RockySong/pest_defense",
+   "upstream": "ygx2378",
+   "genre_hint": "塔防动作",
+   "model": "GPT-6.3 Astra",
+   "id": 330
+  },
+  {
+   "name": "Salmon Run",
+   "url": "https://salmon.petergostev.chatgpt.site/",
+   "author": "",
+   "source": "https://github.com/petergpt/salmon-run",
+   "upstream": "ygx2378",
+   "genre_hint": "动作竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 331
+  },
+  {
+   "name": "Saltline",
+   "url": "https://aiarcade.games/play/saltline-fable-5-2-fps",
+   "author": "",
+   "source": "https://github.com/realcodebear/saltline-fable-5.2",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 332
+  },
+  {
+   "name": "Saltline Brawl",
+   "url": "https://smashi.app/arcade/saltline-brawl-fable/",
+   "author": "",
+   "source": "https://github.com/Mythfinity/saltline-brawl-fable",
+   "upstream": "ygx2378",
+   "genre_hint": "清版动作",
+   "model": "Claude Fable 5.2",
+   "id": 333
   },
   {
    "name": "Saltline — first-person shooter",
@@ -1102,7 +3103,27 @@
    "author": "@felixrieseberg",
    "source": "https://x.com/felixrieseberg/status/2119925633564463609",
    "upstream": "fengyiqicoder",
-   "id": 134
+   "id": 334
+  },
+  {
+   "name": "Saltwake: The Drowned Abbey",
+   "url": "https://chojondocho.github.io/single-html-game-bench/codex-gpt-6-2-astra-max.html",
+   "author": "",
+   "source": "https://github.com/chojondocho/single-html-game-bench",
+   "upstream": "ygx2378",
+   "genre_hint": "生存恐怖",
+   "model": "GPT-6.2 Astra",
+   "id": 335
+  },
+  {
+   "name": "Santa Express: Chimney Panic!",
+   "url": "https://thestringtheories.github.io/Santa-Game/",
+   "author": "",
+   "source": "https://github.com/thestringtheories/Santa-Game",
+   "upstream": "ygx2378",
+   "genre_hint": "其他",
+   "model": "GPT-6.2 Astra",
+   "id": 336
   },
   {
    "name": "Save the World",
@@ -1110,7 +3131,17 @@
    "author": "@global_techgirl",
    "source": "https://x.com/global_techgirl/status/2120246750459961453",
    "upstream": "fengyiqicoder",
-   "id": 135
+   "id": 337
+  },
+  {
+   "name": "Seoraksan · 설악산",
+   "url": "https://freeboxwork.github.io/seoraksan/",
+   "author": "",
+   "source": "https://github.com/freeboxwork/seoraksan",
+   "upstream": "ygx2378",
+   "genre_hint": "徒步模拟",
+   "model": "GPT-6.3 Astra",
+   "id": 338
   },
   {
    "name": "Serpent's Sun — a huge Bronze Age MMORPG world",
@@ -1118,7 +3149,17 @@
    "author": "@Izkimar",
    "source": "https://x.com/Izkimar/status/2127835103841681724",
    "upstream": "fengyiqicoder",
-   "id": 136
+   "id": 339
+  },
+  {
+   "name": "Seven lives",
+   "url": "https://bkotrys.github.io/advent-of-slop-09-feline-havoc/",
+   "author": "",
+   "source": "https://github.com/bkotrys/advent-of-slop-09-feline-havoc",
+   "upstream": "ygx2378",
+   "genre_hint": "物理动作",
+   "model": "Claude Fable 5.2",
+   "id": 340
   },
   {
    "name": "Shark Riders",
@@ -1126,7 +3167,17 @@
    "author": "@Pumpnasterr",
    "source": "https://x.com/Pumpnasterr/status/2124565052766216236",
    "upstream": "fengyiqicoder",
-   "id": 137
+   "id": 341
+  },
+  {
+   "name": "Shuttle Strike",
+   "url": "https://aiarcade.games/play/shuttle-strike",
+   "author": "",
+   "source": "https://github.com/fedifianto/shuttlestrike",
+   "upstream": "ygx2378",
+   "genre_hint": "体育",
+   "model": "Claude Fable 5.2",
+   "id": 342
   },
   {
    "name": "Siege Wing — a helicopter in a medieval war",
@@ -1134,7 +3185,37 @@
    "author": "@builderjaydub",
    "source": "https://x.com/builderjaydub/status/2120223731520040966",
    "upstream": "fengyiqicoder",
-   "id": 138
+   "id": 343
+  },
+  {
+   "name": "Signal Junction",
+   "url": "https://mehditalebi.dev/showcase/gemini-4-neon/signal-junction/",
+   "author": "",
+   "source": "https://github.com/mehditalebidev/gemini-4-neon-showcase",
+   "upstream": "ygx2378",
+   "genre_hint": "铁路策略",
+   "model": "Gemini 4 Neon",
+   "id": 344
+  },
+  {
+   "name": "Signal Lost · 深空失联",
+   "url": "https://fangchenantek.github.io/signal-lost/?lang=en",
+   "author": "",
+   "source": "https://github.com/fangchenantek/signal-lost",
+   "upstream": "ygx2378",
+   "genre_hint": "科幻冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 345
+  },
+  {
+   "name": "Silicon Breadboard",
+   "url": "https://mehditalebi.dev/showcase/gemini-4-neon/silicon-breadboard/",
+   "author": "",
+   "source": "https://github.com/mehditalebidev/gemini-4-neon-showcase",
+   "upstream": "ygx2378",
+   "genre_hint": "逻辑解谜",
+   "model": "Gemini 4 Neon",
+   "id": 346
   },
   {
    "name": "Silicon Seduction",
@@ -1142,7 +3223,87 @@
    "author": "@ZryMiller",
    "source": "https://x.com/ZryMiller/status/2119918766691954691",
    "upstream": "fengyiqicoder",
-   "id": 139
+   "id": 347
+  },
+  {
+   "name": "Silverilla Reloaded",
+   "url": "https://kuber.studio/silverilla-reloaded/",
+   "author": "",
+   "source": "https://github.com/Kuberwastaken/silverilla-reloaded",
+   "upstream": "ygx2378",
+   "genre_hint": "生存动作",
+   "model": "GPT-6.3 Astra",
+   "id": 348
+  },
+  {
+   "name": "Sky Escape Runner（Claude Fable 5.2 版）",
+   "url": "https://github.com/wcorderolara/coding-agents-batle-un-dev-chapin/tree/main/competitors/claude-fable",
+   "author": "",
+   "source": "https://github.com/wcorderolara/coding-agents-batle-un-dev-chapin",
+   "upstream": "ygx2378",
+   "genre_hint": "动作平台",
+   "model": "Claude Fable 5.2",
+   "id": 349
+  },
+  {
+   "name": "Sky Escape Runner（Claude Opus 5.5 版）",
+   "url": "https://github.com/wcorderolara/coding-agents-batle-un-dev-chapin/tree/main/competitors/claude-opus",
+   "author": "",
+   "source": "https://github.com/wcorderolara/coding-agents-batle-un-dev-chapin",
+   "upstream": "ygx2378",
+   "genre_hint": "动作平台",
+   "model": "Claude Opus 5.5",
+   "id": 350
+  },
+  {
+   "name": "Sky Escape Runner（GPT-6.2 Astra 版）",
+   "url": "https://github.com/wcorderolara/coding-agents-batle-un-dev-chapin/tree/main/competitors/codex-astra",
+   "author": "",
+   "source": "https://github.com/wcorderolara/coding-agents-batle-un-dev-chapin",
+   "upstream": "ygx2378",
+   "genre_hint": "动作平台",
+   "model": "GPT-6.2 Astra",
+   "id": 351
+  },
+  {
+   "name": "Sky Vanguard · 天穹防线",
+   "url": "https://ma-jt.github.io/sky-vanguard/",
+   "author": "",
+   "source": "https://github.com/Ma-Jt/sky-vanguard",
+   "upstream": "ygx2378",
+   "genre_hint": "街机飞行",
+   "model": "Gemini 4 Neon",
+   "id": 352
+  },
+  {
+   "name": "Slashforward · The Birthday Blade",
+   "url": "https://thefilmshooter.github.io/slashforward/",
+   "author": "",
+   "source": "https://github.com/TheFilmShooter/slashforward",
+   "upstream": "ygx2378",
+   "genre_hint": "平台动作",
+   "model": "Claude Fable 5.2",
+   "id": 353
+  },
+  {
+   "name": "Slipstream 96",
+   "url": "https://rwrife.github.io/racing-game/",
+   "author": "",
+   "source": "https://github.com/rwrife/racing-game",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 354
+  },
+  {
+   "name": "Slipwake · Relay Yard",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/002",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "格斗",
+   "model": "GPT-6.2 Astra",
+   "id": 355
   },
   {
    "name": "Small Magic — wizard sandbox",
@@ -1150,7 +3311,7 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2121594536153718972",
    "upstream": "fengyiqicoder",
-   "id": 140
+   "id": 356
   },
   {
    "name": "Small Zero: Racing Evolved — a racing game on Spawn",
@@ -1158,7 +3319,17 @@
    "author": "@Smallzero",
    "source": "https://x.com/Smallzero/status/2127217486542340235",
    "upstream": "fengyiqicoder",
-   "id": 141
+   "id": 357
+  },
+  {
+   "name": "Snake 3D · Paradise Islands",
+   "url": "https://darkleon.github.io/snake3d-gpt-astra-6.3/",
+   "author": "",
+   "source": "https://github.com/darkleon/snake3d-gpt-astra-6.3",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 休闲",
+   "model": "GPT-6.3 Astra",
+   "id": 358
   },
   {
    "name": "Snow Realm — a 3D Christmas town",
@@ -1166,7 +3337,7 @@
    "author": "@yanchuanlab",
    "source": "https://x.com/yanchuanlab/status/2129932310640574687",
    "upstream": "fengyiqicoder",
-   "id": 142
+   "id": 359
   },
   {
    "name": "Snowdrift — a high-speed drifting game",
@@ -1174,7 +3345,27 @@
    "author": "@ExponentLabs_",
    "source": "https://x.com/ExponentLabs_/status/2127326828301894088",
    "upstream": "fengyiqicoder",
-   "id": 143
+   "id": 360
+  },
+  {
+   "name": "Soccer 3D",
+   "url": "https://aiarcade.games/play/pocket-soccer-3d",
+   "author": "",
+   "source": "https://github.com/ShaunPrice/soccer-3d",
+   "upstream": "ygx2378",
+   "genre_hint": "体育",
+   "model": "Claude Fable 5.2",
+   "id": 361
+  },
+  {
+   "name": "Solar Drift",
+   "url": "https://souranyp-stack.github.io/solar-drift/",
+   "author": "",
+   "source": "https://github.com/souranyp-stack/solar-drift",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "GPT-6.2 Astra",
+   "id": 362
   },
   {
    "name": "Solar: a tiny solar system you can fly around",
@@ -1182,7 +3373,107 @@
    "author": "@BlendiByl",
    "source": "https://x.com/BlendiByl/status/2122673770607591855",
    "upstream": "fengyiqicoder",
-   "id": 144
+   "id": 363
+  },
+  {
+   "name": "Solaris Breach",
+   "url": "https://zafylmz.github.io/yapay-zeka-fps-testi/tur2/neon-4/",
+   "author": "",
+   "source": "https://github.com/zafylmz/yapay-zeka-fps-testi",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "Gemini 4 Neon",
+   "id": 364
+  },
+  {
+   "name": "Solmara: Sun & Sirens",
+   "url": "https://kostikoneuro.github.io/neon-vs-opus-gta/06-trailer/neon/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/neon-vs-opus-gta",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界动作",
+   "model": "Gemini 4 Neon",
+   "id": 365
+  },
+  {
+   "name": "Son Karakol",
+   "url": "https://zafylmz.github.io/yapay-zeka-fps-testi/tur2/fable-5.2/",
+   "author": "",
+   "source": "https://github.com/zafylmz/yapay-zeka-fps-testi",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "Claude Fable 5.2",
+   "id": 366
+  },
+  {
+   "name": "Son Yörünge",
+   "url": "https://emiryz-162.github.io/kb-oyunlari/10kb/",
+   "author": "",
+   "source": "https://github.com/Emiryz-162/kb-oyunlari",
+   "upstream": "ygx2378",
+   "genre_hint": "街机",
+   "model": "GPT-6.3 Astra",
+   "id": 367
+  },
+  {
+   "name": "Space 2601AE",
+   "url": "https://github.com/AJankovic234/fable-space-engine#change-log",
+   "author": "",
+   "source": "https://github.com/AJankovic234/fable-space-engine",
+   "upstream": "ygx2378",
+   "genre_hint": "太空模拟",
+   "model": "Claude Fable 5.2; GPT-6.2 Astra; GPT-6.2 Sol; Claude Opus 5.5; Claude Sonnet 5.5; Claude Haiku 5.5; Gemini 3.8 Flash; Gemini (version unreported); Gemini 4 Neon; Gemini 4 Hydrogen; OpenAI ImageGen (version unreported); Microsoft Neural TTS (version unreported)",
+   "id": 368
+  },
+  {
+   "name": "SpiderShot",
+   "url": "https://github.com/powerkimhub/spider-shot#readme",
+   "author": "",
+   "source": "https://github.com/powerkimhub/spider-shot",
+   "upstream": "ygx2378",
+   "genre_hint": "街机射击",
+   "model": "Gemini 4 Neon",
+   "id": 369
+  },
+  {
+   "name": "Spillway Run",
+   "url": "https://kostikoneuro.github.io/astra-6-2-solo/4-minigolf/?lang=ru",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/astra-6-2-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "迷你高尔夫",
+   "model": "GPT-6.2 Astra",
+   "id": 370
+  },
+  {
+   "name": "Stampede Dash",
+   "url": "https://emma-amechi.github.io/stampede-dash/",
+   "author": "",
+   "source": "https://github.com/Emma-amechi/stampede-dash",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速跑酷",
+   "model": "GPT-6.3 Astra",
+   "id": 371
+  },
+  {
+   "name": "Star Raid · 星际突袭",
+   "url": "https://ma-jt.github.io/star-raid/",
+   "author": "",
+   "source": "https://github.com/Ma-Jt/star-raid",
+   "upstream": "ygx2378",
+   "genre_hint": "街机飞行",
+   "model": "GPT-6.3 Astra",
+   "id": 372
+  },
+  {
+   "name": "Star-Cat Skatepark",
+   "url": "https://fanhhh1103.github.io/star-cat-skatepark/",
+   "author": "",
+   "source": "https://github.com/fanhhh1103/star-cat-skatepark",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 滑板",
+   "model": "Gemini 4 Neon; Carbon (version unreported); Argon (version unreported)",
+   "id": 373
   },
   {
    "name": "Starfall — a browser MOBA",
@@ -1190,7 +3481,7 @@
    "author": "@FuSheng_0306",
    "source": "https://x.com/FuSheng_0306/status/2121237878097207583",
    "upstream": "fengyiqicoder",
-   "id": 145
+   "id": 374
   },
   {
    "name": "Starry Nightrider",
@@ -1198,7 +3489,47 @@
    "author": "@ebbyamir",
    "source": "https://x.com/ebbyamir/status/2120284261089673376",
    "upstream": "fengyiqicoder",
-   "id": 146
+   "id": 375
+  },
+  {
+   "name": "Static",
+   "url": "https://static-brine-key.vercel.app/",
+   "author": "",
+   "source": "https://github.com/SebAustin/static-brine-key",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界动作",
+   "model": "Claude Opus 5.5; Claude Fable 5.2",
+   "id": 376
+  },
+  {
+   "name": "Steamfold Noodle Works",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/058",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "经营模拟",
+   "model": "GPT-6.2 Astra",
+   "id": 377
+  },
+  {
+   "name": "Sternenjäger",
+   "url": "https://aiarcade.games/play/sternenjaeger",
+   "author": "",
+   "source": "https://github.com/oldzitterhand/sternenjaeger",
+   "upstream": "ygx2378",
+   "genre_hint": "射击",
+   "model": "Claude Fable 5.2",
+   "id": 378
+  },
+  {
+   "name": "Storm Run",
+   "url": "https://starknightt.github.io/storm-run/",
+   "author": "",
+   "source": "https://github.com/StarKnightt/storm-run",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 驾驶",
+   "model": "GPT-6.3 Astra",
+   "id": 379
   },
   {
    "name": "Stray Cat",
@@ -1206,7 +3537,47 @@
    "author": "@aimikoda",
    "source": "https://x.com/aimikoda/status/2120120133712593118",
    "upstream": "fengyiqicoder",
-   "id": 147
+   "id": 380
+  },
+  {
+   "name": "Street Cantonese · 街談",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/080",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "问答游戏",
+   "model": "GPT-6.2 Astra",
+   "id": 381
+  },
+  {
+   "name": "Street Trash: Dezombifier",
+   "url": "https://github.com/Twarga/Street-Trash-III-Dezombifie-Clone-/releases/latest",
+   "author": "",
+   "source": "https://github.com/Twarga/Street-Trash-III-Dezombifie-Clone-",
+   "upstream": "ygx2378",
+   "genre_hint": "生存射击",
+   "model": "Gemini 4 Neon",
+   "id": 382
+  },
+  {
+   "name": "Study Break Blackjack",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/085",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "纸牌游戏",
+   "model": "GPT-6.2 Astra",
+   "id": 383
+  },
+  {
+   "name": "Sundown Syndicate: Port Azure",
+   "url": "https://modelbehavioryt.github.io/claude-vs-chatgpt-ai-games/browser/chatgpt/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-vs-chatgpt-ai-games",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界",
+   "model": "GPT-6.2 Astra",
+   "id": 384
   },
   {
    "name": "Survivors",
@@ -1214,7 +3585,67 @@
    "author": "@BLACKST0CK",
    "source": "https://x.com/BLACKST0CK/status/2120329788896498123",
    "upstream": "fengyiqicoder",
-   "id": 148
+   "id": 385
+  },
+  {
+   "name": "Sushi Parade",
+   "url": "https://iantutunaru.itch.io/sushi-parade",
+   "author": "",
+   "source": "https://github.com/iantutunaru/Project-Sushi-Belt",
+   "upstream": "ygx2378",
+   "genre_hint": "解谜",
+   "model": "Claude Opus 5.5; Claude Fable 5.2",
+   "id": 386
+  },
+  {
+   "name": "Sustain",
+   "url": "https://sustain.q32.chatgpt.site/",
+   "author": "",
+   "source": "https://github.com/someone-in-texas/Sustain",
+   "upstream": "ygx2378",
+   "genre_hint": "叙事解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 387
+  },
+  {
+   "name": "T-Minus",
+   "url": "https://missioncontrol.dractec.com/",
+   "author": "",
+   "source": "https://github.com/XDracam/spaceappschallenge2026",
+   "upstream": "ygx2378",
+   "genre_hint": "多人任务规划",
+   "model": "Claude Fable 5.2; Claude Opus 5.5; Claude Sonnet 5.5",
+   "id": 388
+  },
+  {
+   "name": "TAILBITE · 꼬리물기",
+   "url": "https://jonghyun-an.github.io/ai-game-duel-play/tailbite/",
+   "author": "",
+   "source": "https://github.com/Jonghyun-An/ai-game-duel-play",
+   "upstream": "ygx2378",
+   "genre_hint": "生存动作",
+   "model": "Claude Fable 5.2",
+   "id": 389
+  },
+  {
+   "name": "TUBE RUSH（GLM-5.4 版）",
+   "url": "https://kostikoneuro.github.io/minimax-m4-vs-glm-5-4/1-sled/glm/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/minimax-m4-vs-glm-5-4",
+   "upstream": "ygx2378",
+   "genre_hint": "滑雪模拟",
+   "model": "GLM-5.4",
+   "id": 390
+  },
+  {
+   "name": "Table for Trouble",
+   "url": "https://avenuevalley.github.io/table-for-trouble/",
+   "author": "",
+   "source": "https://github.com/AvenueValley/table-for-trouble",
+   "upstream": "ygx2378",
+   "genre_hint": "逻辑谜题",
+   "model": "Hy4; GPT-6.2 Sol; MiniMax M4; GLM-5.4; DeepSeek V4.1 Flash; Kimi K3.1 Pro; MiMo-V2.6-Flash; Qwen4-35B-A3B",
+   "id": 391
   },
   {
    "name": "Tachyon Sprint",
@@ -1222,7 +3653,7 @@
    "author": "@_satyam_ai",
    "source": "https://x.com/_satyam_ai/status/2123787482747764918",
    "upstream": "fengyiqicoder",
-   "id": 149
+   "id": 392
   },
   {
    "name": "Templo do Véu — a browser soulslike",
@@ -1230,7 +3661,7 @@
    "author": "@ViktorKav",
    "source": "https://x.com/ViktorKav/status/2128450766751019209",
    "upstream": "fengyiqicoder",
-   "id": 150
+   "id": 393
   },
   {
    "name": "Tennis：让它放开做，结果是个 Pong",
@@ -1238,7 +3669,117 @@
    "author": "@photonstorm",
    "source": "https://x.com/photonstorm/status/2120330010112434313",
    "upstream": "xianyu110",
-   "id": 151
+   "id": 394
+  },
+  {
+   "name": "Terminal Snake",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/041",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "贪食蛇",
+   "model": "GPT-6.2 Astra",
+   "id": 395
+  },
+  {
+   "name": "TerraFlight VR",
+   "url": "https://github.com/madrinth0/TerraEarth",
+   "author": "",
+   "source": "https://github.com/madrinth0/TerraEarth",
+   "upstream": "ygx2378",
+   "genre_hint": "VR 探索",
+   "model": "Gemini 4 Neon",
+   "id": 396
+  },
+  {
+   "name": "The Chalk Yard",
+   "url": "https://miaai-lab.github.io/GPT-6.2-Astra-100-HTML-Files/042-chalk-quarry.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/GPT-6.2-Astra-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "堆叠动作",
+   "model": "GPT-6.2 Astra",
+   "id": 397
+  },
+  {
+   "name": "The County",
+   "url": "https://aiarcade.games/play/the-county",
+   "author": "",
+   "source": "https://github.com/TheMizeGuy/fable-5.2-potatobench",
+   "upstream": "ygx2378",
+   "genre_hint": "经营",
+   "model": "Claude Fable 5.2",
+   "id": 398
+  },
+  {
+   "name": "The Crocodile Dentist",
+   "url": "https://kostikoneuro.github.io/glm-5-4-solo/1-svg/?lang=en",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/glm-5-4-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "桌游改编",
+   "model": "GLM-5.4",
+   "id": 399
+  },
+  {
+   "name": "The Daily Grind",
+   "url": "https://github.com/balibabu/coffee-shop",
+   "author": "",
+   "source": "https://github.com/balibabu/coffee-shop",
+   "upstream": "ygx2378",
+   "genre_hint": "餐饮经营",
+   "model": "GLM-5.4",
+   "id": 400
+  },
+  {
+   "name": "The Eleventh Morning",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/018",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "文字冒险",
+   "model": "GPT-6.2 Astra",
+   "id": 401
+  },
+  {
+   "name": "The Hamster Alarm",
+   "url": "https://kostikoneuro.github.io/glm-5-4-solo/2-goldberg/?lang=en",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/glm-5-4-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "物理连锁互动",
+   "model": "GLM-5.4",
+   "id": 402
+  },
+  {
+   "name": "The Hunting Pitch",
+   "url": "https://github.com/GenshinKing258/The-Hunting-Pitch/releases/tag/v1.0.0",
+   "author": "",
+   "source": "https://github.com/GenshinKing258/The-Hunting-Pitch",
+   "upstream": "ygx2378",
+   "genre_hint": "生存冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 403
+  },
+  {
+   "name": "The Keyless Works",
+   "url": "https://miaai-lab.github.io/GPT-6.2-Astra-100-HTML-Files/097-lockstep.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/GPT-6.2-Astra-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "齿轮解谜",
+   "model": "GPT-6.2 Astra",
+   "id": 404
+  },
+  {
+   "name": "The Last Adventure",
+   "url": "https://github.com/jannispkz/mc-the-last-adventure#readme",
+   "author": "",
+   "source": "https://github.com/jannispkz/mc-the-last-adventure",
+   "upstream": "ygx2378",
+   "genre_hint": "冒险",
+   "model": "Claude Opus 5.6",
+   "id": 405
   },
   {
    "name": "The Last Lantern — a tower defense game in 90s cartoon style",
@@ -1246,7 +3787,77 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2128480691809890782",
    "upstream": "fengyiqicoder",
-   "id": 152
+   "id": 406
+  },
+  {
+   "name": "The Locked Vault",
+   "url": "https://kostikoneuro.github.io/gemini-4-neon-solo/4-minigolf/?lang=en",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/gemini-4-neon-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "迷你高尔夫",
+   "model": "Gemini 4 Neon",
+   "id": 407
+  },
+  {
+   "name": "The Long Climb",
+   "url": "https://aiarcade.games/play/the-long-climb",
+   "author": "",
+   "source": "https://github.com/HILAYTRIVEDI/thirty-days",
+   "upstream": "ygx2378",
+   "genre_hint": "开放世界叙事",
+   "model": "Claude Fable 5.2",
+   "id": 408
+  },
+  {
+   "name": "The Long Way Home",
+   "url": "https://github.com/AliaksandrTarashkevich/storybook-game#readme",
+   "author": "",
+   "source": "https://github.com/AliaksandrTarashkevich/storybook-game",
+   "upstream": "ygx2378",
+   "genre_hint": "横版冒险",
+   "model": "Claude Fable 5.2; ChatGPT（v2 京都插图）",
+   "id": 409
+  },
+  {
+   "name": "The Moat Heist",
+   "url": "https://kostikoneuro.github.io/fable-5-2-solo/4-minigolf/",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/fable-5-2-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "迷你高尔夫",
+   "model": "Claude Fable 5.2",
+   "id": 410
+  },
+  {
+   "name": "The Patient Egg",
+   "url": "https://miaai-lab.github.io/GPT-6.2-Astra-100-HTML-Files/074-egg-balance.html",
+   "author": "",
+   "source": "https://github.com/MiaAI-Lab/GPT-6.2-Astra-100-HTML-Files",
+   "upstream": "ygx2378",
+   "genre_hint": "平衡解谜",
+   "model": "GPT-6.2 Astra",
+   "id": 411
+  },
+  {
+   "name": "The Starry Night — Living 3D World",
+   "url": "https://the-starry-night-living-3d-world.ai.studio",
+   "author": "",
+   "source": "https://github.com/RahulNaugariya/starry-night-3d-world",
+   "upstream": "ygx2378",
+   "genre_hint": "自由探索",
+   "model": "Gemini 4 Neon",
+   "id": 412
+  },
+  {
+   "name": "The Tallow Deep",
+   "url": "https://chojondocho.github.io/single-html-game-bench/claudecode-opus-5-5-max.html",
+   "author": "",
+   "source": "https://github.com/chojondocho/single-html-game-bench",
+   "upstream": "ygx2378",
+   "genre_hint": "生存恐怖",
+   "model": "Claude Opus 5.5",
+   "id": 413
   },
   {
    "name": "The Vast Horizon",
@@ -1254,7 +3865,7 @@
    "author": "@OdinLovis",
    "source": "https://x.com/OdinLovis/status/2120198469755503091",
    "upstream": "fengyiqicoder",
-   "id": 153
+   "id": 414
   },
   {
    "name": "The Waking River",
@@ -1262,7 +3873,7 @@
    "author": "@flxrnc",
    "source": "https://x.com/flxrnc/status/2120494277528580110",
    "upstream": "fengyiqicoder",
-   "id": 154
+   "id": 415
   },
   {
    "name": "The World of Hoodcraft",
@@ -1270,7 +3881,7 @@
    "author": "@Izkimar",
    "source": "https://x.com/Izkimar/status/2123188582836031910",
    "upstream": "fengyiqicoder",
-   "id": 155
+   "id": 416
   },
   {
    "name": "Thermal",
@@ -1278,7 +3889,7 @@
    "author": "@loktar00",
    "source": "https://x.com/loktar00/status/2121005021131083851",
    "upstream": "fengyiqicoder",
-   "id": 156
+   "id": 417
   },
   {
    "name": "Thimble Knights",
@@ -1286,7 +3897,7 @@
    "author": "@_nilni",
    "source": "https://x.com/_nilni/status/2120435983032447382",
    "upstream": "fengyiqicoder",
-   "id": 157
+   "id": 418
   },
   {
    "name": "Thread Ripper — a manga-style roguelike",
@@ -1294,7 +3905,7 @@
    "author": "@aniketjart",
    "source": "https://x.com/aniketjart/status/2126597257445384288",
    "upstream": "fengyiqicoder",
-   "id": 158
+   "id": 419
   },
   {
    "name": "Three Games (Saltline · The Clockmaker's Heart · Tidewright)",
@@ -1302,7 +3913,7 @@
    "author": "@felixrieseberg",
    "source": "https://x.com/vineerpasam/status/2119955306096857145",
    "upstream": "fengyiqicoder",
-   "id": 159
+   "id": 420
   },
   {
    "name": "Thunder Valley dino chase",
@@ -1310,7 +3921,37 @@
    "author": "@loktar00",
    "source": "https://x.com/loktar00/status/2120905457380507991",
    "upstream": "fengyiqicoder",
-   "id": 160
+   "id": 421
+  },
+  {
+   "name": "Tic-tac-toe and Connect Four",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/043",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "棋盘游戏",
+   "model": "GPT-6.2 Astra",
+   "id": 422
+  },
+  {
+   "name": "Tidebell 潮钟",
+   "url": "https://aiarcade.games/play/tidebell",
+   "author": "",
+   "source": "https://github.com/hahaliu1029/fable5.2demo",
+   "upstream": "ygx2378",
+   "genre_hint": "探索",
+   "model": "Claude Fable 5.2",
+   "id": 423
+  },
+  {
+   "name": "Tidepost（潮邮局）",
+   "url": "https://github.com/Thweki/tidepost/releases",
+   "author": "",
+   "source": "https://github.com/Thweki/tidepost",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶冒险",
+   "model": "GPT-6.2 Astra",
+   "id": 424
   },
   {
    "name": "Tilt Labyrinth",
@@ -1318,7 +3959,67 @@
    "author": "@mylifcc",
    "source": "https://x.com/mylifcc/status/2120054646282870910",
    "upstream": "fengyiqicoder",
-   "id": 161
+   "id": 425
+  },
+  {
+   "name": "Tiny Glade",
+   "url": "https://cdn.firetable.tech/file/tiny-glade-aaa.html",
+   "author": "",
+   "source": "https://github.com/FireTable/tiny-glade",
+   "upstream": "ygx2378",
+   "genre_hint": "沙盒建造",
+   "model": "Gemini 4 Carbon",
+   "id": 426
+  },
+  {
+   "name": "Token Funk",
+   "url": "https://jakozaur.github.io/advent-of-slop-10-musical-instrument/",
+   "author": "",
+   "source": "https://github.com/jakozaur/advent-of-slop-10-musical-instrument",
+   "upstream": "ygx2378",
+   "genre_hint": "音乐节奏",
+   "model": "Claude Fable 5.2",
+   "id": 427
+  },
+  {
+   "name": "TukTuk",
+   "url": "https://aiarcade.games/play/tuktuk",
+   "author": "",
+   "source": "https://github.com/basemazab/tuktuk",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶",
+   "model": "Claude Fable 5.2",
+   "id": 428
+  },
+  {
+   "name": "Tunnel Maze Zoom",
+   "url": "https://eviltester.github.io/tunnel-maze-zoom/",
+   "author": "",
+   "source": "https://github.com/eviltester/tunnel-maze-zoom",
+   "upstream": "ygx2378",
+   "genre_hint": "街机动作",
+   "model": "GPT-6.3 Astra",
+   "id": 429
+  },
+  {
+   "name": "Turbo Critters",
+   "url": "https://modelbehavioryt.github.io/claude-ai-kart-racer/1-minute/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-ai-kart-racer",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 430
+  },
+  {
+   "name": "Turbo Pals Grand Prix",
+   "url": "https://modelbehavioryt.github.io/claude-ai-kart-racer/1-hour/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-ai-kart-racer",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 431
   },
   {
    "name": "Turbo Stack",
@@ -1326,7 +4027,7 @@
    "author": "@blueemi99",
    "source": "https://x.com/blueemi99/status/2124207899501101247",
    "upstream": "fengyiqicoder",
-   "id": 162
+   "id": 432
   },
   {
    "name": "Turbo Tails",
@@ -1334,7 +4035,17 @@
    "author": "@petergyang",
    "source": "https://x.com/petergyang/status/2119901658394358005",
    "upstream": "fengyiqicoder",
-   "id": 163
+   "id": 433
+  },
+  {
+   "name": "Twistlab",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/007",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "逻辑谜题",
+   "model": "GPT-6.2 Astra",
+   "id": 434
   },
   {
    "name": "UNWRITTEN: an open world drawn entirely in text characters",
@@ -1342,7 +4053,17 @@
    "author": "@Tetriss112",
    "source": "https://x.com/Tetriss112/status/2125302656616849796",
    "upstream": "fengyiqicoder",
-   "id": 164
+   "id": 435
+  },
+  {
+   "name": "Undertow FM（逆潮电台）",
+   "url": "https://github.com/Thweki/undertow-fm/releases/tag/v1.0.0-preview",
+   "author": "",
+   "source": "https://github.com/Thweki/undertow-fm",
+   "upstream": "ygx2378",
+   "genre_hint": "横版冒险",
+   "model": "GPT-6.2 Astra",
+   "id": 436
   },
   {
    "name": "Uno com Escada: a Fiat Uno with a ladder on a race circuit",
@@ -1350,7 +4071,17 @@
    "author": "@ViktorKav",
    "source": "https://x.com/ViktorKav/status/2122647483281015155",
    "upstream": "fengyiqicoder",
-   "id": 165
+   "id": 437
+  },
+  {
+   "name": "Uno com escada（GPT-6.2 Astra 版）",
+   "url": "https://viktorkav.com.br/apoio/uno-com-escada/astra/",
+   "author": "",
+   "source": "https://github.com/viktorkav/uno-com-escada",
+   "upstream": "ygx2378",
+   "genre_hint": "WebGPU 3D 赛车",
+   "model": "GPT-6.2 Astra",
+   "id": 438
   },
   {
    "name": "Unsung Vale — open-world RPG",
@@ -1358,7 +4089,7 @@
    "author": "@LexnLin",
    "source": "https://x.com/LexnLin/status/2121253191748669705",
    "upstream": "fengyiqicoder",
-   "id": 166
+   "id": 439
   },
   {
    "name": "VICE '86: open-world driving in a neon 1986 Miami",
@@ -1366,7 +4097,17 @@
    "author": "@AravSrinivas",
    "source": "https://x.com/AravSrinivas/status/2122338465648103676",
    "upstream": "fengyiqicoder",
-   "id": 167
+   "id": 440
+  },
+  {
+   "name": "VITREUM",
+   "url": "https://rainxinss.github.io/vitreum/",
+   "author": "",
+   "source": "https://github.com/Rainxinss/vitreum",
+   "upstream": "ygx2378",
+   "genre_hint": "物理解谜",
+   "model": "Claude Fable 5.2; GPT-6.3 Astra; Gemini 4 Carbon",
+   "id": 441
   },
   {
    "name": "VOWLORN",
@@ -1374,7 +4115,7 @@
    "author": "@higgsfield_ai",
    "source": "https://x.com/higgsfield_ai/status/2119997122896601269",
    "upstream": "fengyiqicoder",
-   "id": 168
+   "id": 442
   },
   {
    "name": "Valle Morta",
@@ -1382,7 +4123,7 @@
    "author": "@LexnLin",
    "source": "https://x.com/LexnLin/status/2121934071429468543",
    "upstream": "fengyiqicoder",
-   "id": 169
+   "id": 443
   },
   {
    "name": "Vippi",
@@ -1390,7 +4131,7 @@
    "author": "@Shrit1401",
    "source": "https://x.com/Shrit1401/status/2120060593763926314",
    "upstream": "fengyiqicoder",
-   "id": 170
+   "id": 444
   },
   {
    "name": "Voidlight Depths — a space dungeon crawler in one HTML file",
@@ -1398,7 +4139,7 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2125982976483975534",
    "upstream": "fengyiqicoder",
-   "id": 171
+   "id": 445
   },
   {
    "name": "Voidlight VFX — a playable spell-effects demo",
@@ -1406,7 +4147,17 @@
    "author": "@kevin_t_ngo",
    "source": "https://x.com/kevin_t_ngo/status/2127801225836130765",
    "upstream": "fengyiqicoder",
-   "id": 172
+   "id": 446
+  },
+  {
+   "name": "Volcano Run",
+   "url": "https://starknightt.github.io/volcano-run/",
+   "author": "",
+   "source": "https://github.com/StarKnightt/volcano-run",
+   "upstream": "ygx2378",
+   "genre_hint": "飞行竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 447
   },
   {
    "name": "Voxel Engine",
@@ -1414,7 +4165,57 @@
    "author": "@mattshumer_",
    "source": "https://x.com/mattshumer_/status/2119870965106483384",
    "upstream": "fengyiqicoder",
-   "id": 173
+   "id": 448
+  },
+  {
+   "name": "WebSweeper",
+   "url": "https://mrybok.github.io/SlopSweeper/",
+   "author": "",
+   "source": "https://github.com/mrybok/SlopSweeper",
+   "upstream": "ygx2378",
+   "genre_hint": "逻辑谜题",
+   "model": "Claude Fable 5.2",
+   "id": 449
+  },
+  {
+   "name": "Weirlight",
+   "url": "https://github.com/Itckt/token-burn-games/tree/main/games/111",
+   "author": "",
+   "source": "https://github.com/Itckt/token-burn-games",
+   "upstream": "ygx2378",
+   "genre_hint": "塔防策略",
+   "model": "GPT-6.2 Astra",
+   "id": 450
+  },
+  {
+   "name": "Whiteout",
+   "url": "https://github.com/amirANBI/whiteout-survival-game#readme",
+   "author": "",
+   "source": "https://github.com/amirANBI/whiteout-survival-game",
+   "upstream": "ygx2378",
+   "genre_hint": "生存冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 451
+  },
+  {
+   "name": "Winter Forge",
+   "url": "https://ayebear.com/scavenger-hunt-2026",
+   "author": "",
+   "source": "https://github.com/ayebear/scavenger-hunt-2026",
+   "upstream": "ygx2378",
+   "genre_hint": "增强现实解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 452
+  },
+  {
+   "name": "World of Oldcraft: The Broken Sky",
+   "url": "https://witnesstodark.itch.io/the-broken-sky",
+   "author": "",
+   "source": "https://github.com/witnesstodark/broken-sky",
+   "upstream": "ygx2378",
+   "genre_hint": "多人角色扮演",
+   "model": "Claude Fable 5.2; Claude Opus 5.5; GPT-6.2 Astra; GPT-6.3 Astra",
+   "id": 453
   },
   {
    "name": "Worm Rider",
@@ -1422,7 +4223,37 @@
    "author": "@AmirMushich",
    "source": "https://x.com/AmirMushich/status/2119937977426338283",
    "upstream": "fengyiqicoder",
-   "id": 174
+   "id": 454
+  },
+  {
+   "name": "Wormhole Cove",
+   "url": "https://kostikoneuro.github.io/glm-5-4-solo/4-minigolf/game/?lang=en",
+   "author": "",
+   "source": "https://github.com/KostiKoNeuro/glm-5-4-solo",
+   "upstream": "ygx2378",
+   "genre_hint": "迷你高尔夫",
+   "model": "GLM-5.4",
+   "id": 455
+  },
+  {
+   "name": "Your Mug Is Now a Game",
+   "url": "https://aiarcade.games/play/your-mug",
+   "author": "",
+   "source": "https://github.com/artem-kaseka/nbt-style-swap",
+   "upstream": "ygx2378",
+   "genre_hint": "2D 平台跳跃",
+   "model": "Gemini 4 Neon; Nano Banana 3",
+   "id": 456
+  },
+  {
+   "name": "ZERO",
+   "url": "https://github.com/Cryptopiy/Claude-Fable-5.2-Natural-Disasters/releases/download/v1.0/ZERO-Windows-x64.zip",
+   "author": "",
+   "source": "https://github.com/Cryptopiy/Claude-Fable-5.2-Natural-Disasters",
+   "upstream": "ygx2378",
+   "genre_hint": "自然灾害体验",
+   "model": "Claude Fable 5.2",
+   "id": 457
   },
   {
    "name": "Zhiying · Red Dragon — a shadow-puppet action game",
@@ -1430,7 +4261,27 @@
    "author": "@gkxspace",
    "source": "https://x.com/gkxspace/status/2128090197900611635",
    "upstream": "fengyiqicoder",
-   "id": 175
+   "id": 458
+  },
+  {
+   "name": "Zoomie Dash Grand Prix",
+   "url": "https://modelbehavioryt.github.io/claude-ai-kart-racer/10-minutes/",
+   "author": "",
+   "source": "https://github.com/ModelBehaviorYT/claude-ai-kart-racer",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 459
+  },
+  {
+   "name": "arXiv vs snarXiv: Agents Edition",
+   "url": "https://github.com/ariccio/arxiv-vs-snarxiv-agents-neon#readme",
+   "author": "",
+   "source": "https://github.com/ariccio/arxiv-vs-snarxiv-agents-neon",
+   "upstream": "ygx2378",
+   "genre_hint": "问答游戏",
+   "model": "Gemini 4 Neon",
+   "id": 460
   },
   {
    "name": "omw: a castle valley in oil brush strokes",
@@ -1438,7 +4289,527 @@
    "author": "@__morse",
    "source": "https://x.com/__morse/status/2122013410309153042",
    "upstream": "fengyiqicoder",
-   "id": 176
+   "id": 461
+  },
+  {
+   "name": "Çarşı Baskını",
+   "url": "https://zafylmz.github.io/yapay-zeka-fps-testi/tur1/fable-5.2/",
+   "author": "",
+   "source": "https://github.com/zafylmz/yapay-zeka-fps-testi",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "Claude Fable 5.2",
+   "id": 462
+  },
+  {
+   "name": "Çarşı Harekâtı",
+   "url": "https://zafylmz.github.io/yapay-zeka-fps-testi/tur1/neon-4/",
+   "author": "",
+   "source": "https://github.com/zafylmz/yapay-zeka-fps-testi",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "Gemini 4 Neon",
+   "id": 463
+  },
+  {
+   "name": "Çarşı Operasyonu",
+   "url": "https://zafylmz.github.io/yapay-zeka-fps-testi/tur1/neon-carbon/",
+   "author": "",
+   "source": "https://github.com/zafylmz/yapay-zeka-fps-testi",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称射击",
+   "model": "Gemini 4 Carbon",
+   "id": 464
+  },
+  {
+   "name": "Лисёнок и огненный жёлудь",
+   "url": "https://sashatchersunov6-rgb.github.io/lisenok-game/",
+   "author": "",
+   "source": "https://github.com/sashatchersunov6-rgb/lisenok-game",
+   "upstream": "ygx2378",
+   "genre_hint": "2D 平台跳跃",
+   "model": "Claude Fable 5.2",
+   "id": 465
+  },
+  {
+   "name": "Помехи / Pomehi (Low)",
+   "url": "https://github.com/Cryptopiy/Claude-Fable-5.2-vs-Opus-5.5-Horror-Games/releases/tag/v1.0",
+   "author": "",
+   "source": "https://github.com/Cryptopiy/Claude-Fable-5.2-vs-Opus-5.5-Horror-Games",
+   "upstream": "ygx2378",
+   "genre_hint": "生存恐怖",
+   "model": "Claude Fable 5.2",
+   "id": 466
+  },
+  {
+   "name": "うしろのハニワ",
+   "url": "https://aiarcade.games/play/ushiro-no-haniwa",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称解谜",
+   "model": "Claude Fable 5.2",
+   "id": 467
+  },
+  {
+   "name": "ひつじが いっぴき ― 牧羊犬コロの一日",
+   "url": "https://aiarcade.games/play/hitsuji-ga-ippiki",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "牧羊动作",
+   "model": "Claude Fable 5.2",
+   "id": 468
+  },
+  {
+   "name": "ひとつぶ庭園",
+   "url": "https://aiarcade.games/play/hitotsubu-teien",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "粒子解谜",
+   "model": "Claude Fable 5.2",
+   "id": 469
+  },
+  {
+   "name": "ぽん、と森は灯る",
+   "url": "https://aiarcade.games/play/pon-to-mori-wa-tomoru",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "物理探索",
+   "model": "Claude Fable 5.2",
+   "id": 470
+  },
+  {
+   "name": "一手泥棒 · 黒猫は夜明けを盗み返す",
+   "url": "https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game46/",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "回合制战术",
+   "model": "GPT-6.3 Astra",
+   "id": 471
+  },
+  {
+   "name": "万象天枢 · 天枢坠尘",
+   "url": "https://nurburgring-zhang.github.io/an-infinite-world-exploration-and-fighting-game-glm-5.4/",
+   "author": "",
+   "source": "https://github.com/Nurburgring-Zhang/an-infinite-world-exploration-and-fighting-game-glm-5.4",
+   "upstream": "ygx2378",
+   "genre_hint": "动作 RPG",
+   "model": "GLM-5.4",
+   "id": 472
+  },
+  {
+   "name": "俄罗斯方块",
+   "url": "https://github.com/phariseelee/tetris-game#readme",
+   "author": "",
+   "source": "https://github.com/phariseelee/tetris-game",
+   "upstream": "ygx2378",
+   "genre_hint": "方块消除",
+   "model": "GLM-5.4",
+   "id": 473
+  },
+  {
+   "name": "光的顺序（Simon 记忆游戏）",
+   "url": "https://github.com/YHY-coding/fable-works/tree/main/simon/",
+   "author": "",
+   "source": "https://github.com/YHY-coding/fable-works",
+   "upstream": "ygx2378",
+   "genre_hint": "记忆游戏",
+   "model": "Claude Fable 5.2",
+   "id": 474
+  },
+  {
+   "name": "切りもどし ― 鋏と春の小さな鉢",
+   "url": "https://aiarcade.games/play/kirimodoshi",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "盆栽解谜",
+   "model": "Claude Fable 5.2",
+   "id": 475
+  },
+  {
+   "name": "双生绣",
+   "url": "https://jerryliu369.github.io/43gg/?app=mothloom",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 476
+  },
+  {
+   "name": "吃啥拉啥（第 3 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/eat/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "动作街机",
+   "model": "Claude Fable 5.2",
+   "id": 477
+  },
+  {
+   "name": "吉星包租公",
+   "url": "https://jerryliu369.github.io/43gg/?app=lucky-landlord",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "构筑策略",
+   "model": "Gemini 4 Carbon",
+   "id": 478
+  },
+  {
+   "name": "啵啵汽水厂",
+   "url": "https://jerryliu369.github.io/43gg/?app=boba-soda",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "消除解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 479
+  },
+  {
+   "name": "回响圣咏",
+   "url": "https://jerryliu369.github.io/43gg/?app=symphony-raid",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "动作冒险",
+   "model": "Gemini 4 Carbon",
+   "id": 480
+  },
+  {
+   "name": "墨刃：一闪",
+   "url": "https://jerryliu369.github.io/43gg/?app=ink-blade",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "2D 动作",
+   "model": "Gemini 4 Carbon",
+   "id": 481
+  },
+  {
+   "name": "夜市套圈（第 8 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/ring/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "街机技巧",
+   "model": "Claude Fable 5.2",
+   "id": 482
+  },
+  {
+   "name": "天师摇人（回声游戏厅第14期）",
+   "url": "https://zhgarylu.github.io/everyday-game/merit/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "塔防策略",
+   "model": "Claude Fable 5.2",
+   "id": 483
+  },
+  {
+   "name": "天枢浑仪",
+   "url": "https://jerryliu369.github.io/43gg/?app=astral-orrery",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "增量游戏",
+   "model": "Gemini 4 Carbon",
+   "id": 484
+  },
+  {
+   "name": "失重快递 · Zero-G Parcel",
+   "url": "https://github.com/Ali-Aria/gpt-6.3-astra-game-demos#readme",
+   "author": "",
+   "source": "https://github.com/Ali-Aria/zero-g-parcel",
+   "upstream": "ygx2378",
+   "genre_hint": "第一人称冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 485
+  },
+  {
+   "name": "家系樹 · きみの木陰で、また会おう",
+   "url": "https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game48/",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "世代探索",
+   "model": "GPT-6.3 Astra",
+   "id": 486
+  },
+  {
+   "name": "广州漂移（第 13 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/gz/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 竞速",
+   "model": "Claude Fable 5.2",
+   "id": 487
+  },
+  {
+   "name": "怒砸办公室（第 10 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/smash/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "街机动作",
+   "model": "Claude Fable 5.2",
+   "id": 488
+  },
+  {
+   "name": "挤地铁（第 6 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/metro/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "物理益智",
+   "model": "Claude Fable 5.2",
+   "id": 489
+  },
+  {
+   "name": "捏泡泡纸（第 7 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/pop/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "休闲反应",
+   "model": "Claude Fable 5.2",
+   "id": 490
+  },
+  {
+   "name": "搓澡大师（第 4 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/scrub/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "街机技巧",
+   "model": "Claude Fable 5.2",
+   "id": 491
+  },
+  {
+   "name": "摸鱼大师（第 5 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/moyu/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "潜行反应",
+   "model": "Claude Fable 5.2",
+   "id": 492
+  },
+  {
+   "name": "星夜大掼蛋",
+   "url": "https://ktmud.github.io/guandan/xingye/",
+   "author": "",
+   "source": "https://github.com/ktmud/guandan",
+   "upstream": "ygx2378",
+   "genre_hint": "纸牌",
+   "model": "GPT-6.3 Astra",
+   "id": 493
+  },
+  {
+   "name": "晶塔守卫（第 1 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/td/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "塔防策略",
+   "model": "Claude Fable 5.2",
+   "id": 494
+  },
+  {
+   "name": "月影麻雀 · Tsukikage Mahjong",
+   "url": "https://foriver4725.github.io/TsukikageMahjong/",
+   "author": "",
+   "source": "https://github.com/foriver4725/TsukikageMahjong",
+   "upstream": "ygx2378",
+   "genre_hint": "麻将",
+   "model": "GPT-6.3 Astra",
+   "id": 495
+  },
+  {
+   "name": "林海斩兽 · 剑盾战魂",
+   "url": "https://chan-yuu.github.io/orc-forest-combat-gemini-4-neon-xhigh/",
+   "author": "",
+   "source": "https://github.com/chan-yuu/orc-forest-combat-gemini-4-neon-xhigh",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "Gemini 4 Neon",
+   "id": 496
+  },
+  {
+   "name": "林间血战 · 剑盾怒气",
+   "url": "https://chan-yuu.github.io/forest-warrior-3d-gemini-4-carbon-high/forest_warrior_demo/",
+   "author": "",
+   "source": "https://github.com/chan-yuu/forest-warrior-3d-gemini-4-carbon-high",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "Gemini 4 Carbon",
+   "id": 497
+  },
+  {
+   "name": "柑仔的晚霞航空信",
+   "url": "https://jambocoder159.github.io/ai-game-duel/#fable",
+   "author": "",
+   "source": "https://github.com/jambocoder159/ai-game-duel",
+   "upstream": "ygx2378",
+   "genre_hint": "其他",
+   "model": "Claude Fable 5.2",
+   "id": 498
+  },
+  {
+   "name": "棕榈海湾 · Palmline",
+   "url": "https://tingfeng347.github.io/windart/?demo=palmline",
+   "author": "",
+   "source": "https://github.com/tingfeng347/windart",
+   "upstream": "ygx2378",
+   "genre_hint": "驾驶竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 499
+  },
+  {
+   "name": "清潮（第 2 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/tide/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "小队射击",
+   "model": "Claude Fable 5.2",
+   "id": 500
+  },
+  {
+   "name": "潮汐战线（Tidemark）",
+   "url": "https://aiarcade.games/play/tidemark",
+   "author": "",
+   "source": "https://github.com/CocoSgt/dsh-game-tidemark",
+   "upstream": "ygx2378",
+   "genre_hint": "战棋",
+   "model": "Claude Fable 5.2",
+   "id": 501
+  },
+  {
+   "name": "炽穹弹炉",
+   "url": "https://jerryliu369.github.io/43gg/?app=ember-forge",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "物理街机",
+   "model": "Gemini 4 Neon",
+   "id": 502
+  },
+  {
+   "name": "璇玑破阵",
+   "url": "https://jerryliu369.github.io/43gg/?app=xuanji-breach",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 战棋",
+   "model": "Gemini 4 Carbon",
+   "id": 503
+  },
+  {
+   "name": "皮衣老黄（第 12 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/chip/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "回合制策略",
+   "model": "Claude Fable 5.2",
+   "id": 504
+  },
+  {
+   "name": "盐线行动 Online",
+   "url": "https://aiarcade.games/play/saltline-online",
+   "author": "",
+   "source": "https://github.com/wenzhengshi/fable5-2-salt-online",
+   "upstream": "ygx2378",
+   "genre_hint": "FPS",
+   "model": "Claude Fable 5.2",
+   "id": 505
+  },
+  {
+   "name": "相亲角速配（第 9 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/match/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "条件判断",
+   "model": "Claude Fable 5.2",
+   "id": 506
+  },
+  {
+   "name": "石根 STONEROOT",
+   "url": "https://github.com/GYC-Debug-create/minecraft-gemini-4-neon",
+   "author": "",
+   "source": "https://github.com/GYC-Debug-create/minecraft-gemini-4-neon",
+   "upstream": "ygx2378",
+   "genre_hint": "沙盒生存",
+   "model": "Gemini 4 Neon",
+   "id": 507
+  },
+  {
+   "name": "积み塔（积木叠塔）",
+   "url": "https://github.com/YHY-coding/fable-works/tree/main/tower/",
+   "author": "",
+   "source": "https://github.com/YHY-coding/fable-works",
+   "upstream": "ygx2378",
+   "genre_hint": "街机技巧",
+   "model": "Claude Fable 5.2",
+   "id": 508
+  },
+  {
+   "name": "第九间商店 · The Ninth Shop",
+   "url": "https://yuanaruru.com/the-ninth-shop/",
+   "author": "",
+   "source": "https://github.com/workingyuanyuan/the-ninth-shop",
+   "upstream": "ygx2378",
+   "genre_hint": "悬疑探索",
+   "model": "GPT-6.3 Astra",
+   "id": 509
+  },
+  {
+   "name": "绳界",
+   "url": "https://jerryliu369.github.io/43gg/?app=ropebound",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "动作冒险",
+   "model": "GPT-6.3 Astra",
+   "id": 510
+  },
+  {
+   "name": "艾泽拉斯战线 · Azeroth Frontlines",
+   "url": "https://github.com/MerkyorLynn/azeroth-frontlines#readme",
+   "author": "",
+   "source": "https://github.com/MerkyorLynn/azeroth-frontlines",
+   "upstream": "ygx2378",
+   "genre_hint": "即时策略",
+   "model": "Gemini 4 Carbon; GPT Astra 6.3 Ultra",
+   "id": 511
+  },
+  {
+   "name": "荆棘誓约 · 黑棘森林",
+   "url": "https://chan-yuu.github.io/thornbound-gpt-6.2-astra-ultra/",
+   "author": "",
+   "source": "https://github.com/chan-yuu/thornbound-gpt-6.2-astra-ultra",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 动作",
+   "model": "GPT-6.2 Astra",
+   "id": 512
+  },
+  {
+   "name": "裂境 · 迪迦 VS 哥尔赞",
+   "url": "https://kevin11kaikai.github.io/liejing-tiga/",
+   "author": "",
+   "source": "https://github.com/Kevin11Kaikai/liejing-tiga",
+   "upstream": "ygx2378",
+   "genre_hint": "动作对战",
+   "model": "GPT-6.3 Astra",
+   "id": 513
   },
   {
    "name": "西游X 西游题材塔防",
@@ -1446,7 +4817,137 @@
    "author": "@PhyrexNi",
    "source": "https://x.com/PhyrexNi/status/2122602578978709908",
    "upstream": "xianyu110",
-   "id": 177
+   "id": 514
+  },
+  {
+   "name": "赛博攻城 3D · Astra",
+   "url": "https://mitfleg.github.io/cyber-siege-3d-ai-battle/astra/",
+   "author": "",
+   "source": "https://github.com/mitfleg/cyber-siege-3d-ai-battle",
+   "upstream": "ygx2378",
+   "genre_hint": "物理对战",
+   "model": "GPT-6.3 Astra",
+   "id": 515
+  },
+  {
+   "name": "赛博攻城 3D · Carbon",
+   "url": "https://mitfleg.github.io/cyber-siege-3d-ai-battle/carbon/",
+   "author": "",
+   "source": "https://github.com/mitfleg/cyber-siege-3d-ai-battle",
+   "upstream": "ygx2378",
+   "genre_hint": "物理对战",
+   "model": "Gemini 4 Carbon",
+   "id": 516
+  },
+  {
+   "name": "鈴狐夜行",
+   "url": "https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game44/",
+   "author": "",
+   "source": "https://github.com/shioa2006-game/ONE_PROMPT_WORLDS",
+   "upstream": "ygx2378",
+   "genre_hint": "物理解谜",
+   "model": "GPT-6.3 Astra",
+   "id": 517
+  },
+  {
+   "name": "镜夜序曲 · Nocturne",
+   "url": "https://github.com/Summer-Ever/nocturne#readme",
+   "author": "",
+   "source": "https://github.com/Summer-Ever/nocturne",
+   "upstream": "ygx2378",
+   "genre_hint": "跑酷",
+   "model": "GPT-6.3 Astra",
+   "id": 518
+  },
+  {
+   "name": "长夜回声 · Echoes of Aeons",
+   "url": "https://epsilon07lab.github.io/long-night-echoes/",
+   "author": "",
+   "source": "https://github.com/Epsilon07Lab/long-night-echoes",
+   "upstream": "ygx2378",
+   "genre_hint": "文明模拟",
+   "model": "GPT-6.3 Astra",
+   "id": 519
+  },
+  {
+   "name": "雪栖小镇 · Winter Haven",
+   "url": "https://aiarcade.games/play/winter-haven",
+   "author": "",
+   "source": "https://github.com/3496669617-code/winter-haven-gpt",
+   "upstream": "ygx2378",
+   "genre_hint": "寻物探索",
+   "model": "GPT-6.3 Astra",
+   "id": 520
+  },
+  {
+   "name": "雪迹 · Cold Smoke",
+   "url": "https://huisky.xyz/cold-smoke/play",
+   "author": "",
+   "source": "https://github.com/huiskylabs/cold-smoke",
+   "upstream": "ygx2378",
+   "genre_hint": "滑雪模拟",
+   "model": "Claude Fable 5.2",
+   "id": 521
+  },
+  {
+   "name": "零時電台 II ｜逆光航線・破拍",
+   "url": "https://aiarcade.games/play/signal-04-astra",
+   "author": "",
+   "source": "https://github.com/GasXGun/signal-04",
+   "upstream": "ygx2378",
+   "genre_hint": "街机射击",
+   "model": "GPT-6.3 Astra",
+   "id": 522
+  },
+  {
+   "name": "霓虹心事 · 林夏的手机",
+   "url": "https://pixian5.github.io/game1/",
+   "author": "",
+   "source": "https://github.com/pixian5/game1",
+   "upstream": "ygx2378",
+   "genre_hint": "互动叙事",
+   "model": "GLM-5.4",
+   "id": 523
+  },
+  {
+   "name": "霜谷铲雪社（Frosthollow Plow）",
+   "url": "https://github.com/enhen-x/Frosthollow_PLOW_CO./blob/main/README.md",
+   "author": "",
+   "source": "https://github.com/enhen-x/Frosthollow_PLOW_CO.",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 铲雪经营",
+   "model": "Gemini 4 Neon",
+   "id": 524
+  },
+  {
+   "name": "青云宗 · 御剑采灵",
+   "url": "https://aiarcade.games/play/qingyun-sword-flight",
+   "author": "",
+   "source": "https://github.com/hahaliu1029/fable5.2demo",
+   "upstream": "ygx2378",
+   "genre_hint": "仙侠",
+   "model": "Claude Fable 5.2",
+   "id": 525
+  },
+  {
+   "name": "飞跃雪线",
+   "url": "https://jerryliu369.github.io/43gg/?app=snow-rush",
+   "author": "",
+   "source": "https://github.com/JerryLiu369/43gg",
+   "upstream": "ygx2378",
+   "genre_hint": "竞速",
+   "model": "GPT-6.3 Astra",
+   "id": 526
+  },
+  {
+   "name": "骑手（第 11 期）",
+   "url": "https://zhgarylu.github.io/everyday-game/rider/",
+   "author": "",
+   "source": "https://github.com/zhgarylu/everyday-game",
+   "upstream": "ygx2378",
+   "genre_hint": "3D 驾驶模拟",
+   "model": "Claude Fable 5.2",
+   "id": 527
   }
  ]
 }
