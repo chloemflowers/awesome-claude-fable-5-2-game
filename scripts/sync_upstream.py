@@ -68,6 +68,9 @@ UPSTREAMS = [
     ("ygx2378", "awesome-fable-5-2-games", "data/games.csv"),
     ("ummydev", "awesome-claude-fable-games", "data/games.json"),
     ("jiachengliu12345", "awesome-code-native-3d", "data/rankings.json"),
+    ("aigameshq", "awesome-astra-games", "data/games.json"),
+    ("VibeFin", "awesome-opus-5.5-games", "data/grokgames.json"),
+    ("fengyiqicoder", "awesome-gpt-6.3-astra", "data/works.json"),
 ]
 
 # 上游失效保护：抓到的有效条目低于该阈值即判定抓取失败，让 Action 报错退出（不再静默 success）
@@ -308,6 +311,74 @@ def parse_jiachengliu(text):
     return out
 
 
+def parse_aigameshq(text):
+    """解析 aigameshq/awesome-astra-games 的 data/games.json（338 款）。"""
+    out = []
+    try:
+        data = json.loads(text)
+    except Exception:
+        return out
+    if not isinstance(data, list):
+        return out
+    for w in data:
+        if not isinstance(w, dict):
+            continue
+        url = str(w.get("url") or "").strip()
+        if not url.startswith("http"):
+            continue
+        out.append({"name": clean(str(w.get("title") or "")),
+                    "url": url, "author": clean(str(w.get("maker") or "")),
+                    "source": str(w.get("source") or "").strip(),
+                    "upstream": "aigameshq",
+                    "genre_hint": clean(str(w.get("genre") or "")),
+                    "model": clean(str(w.get("model") or ""))})
+    return out
+
+
+def parse_vibefin(text):
+    """解析 VibeFin/awesome-opus-5.5-games 的 data/grokgames.json（games 数组 270 款）。"""
+    out = []
+    try:
+        data = json.loads(text)
+    except Exception:
+        return out
+    games = data.get("games", []) if isinstance(data, dict) else []
+    for g in games:
+        if not isinstance(g, dict):
+            continue
+        url = str(g.get("play_url") or "").strip()
+        if not url.startswith("http"):
+            continue
+        out.append({"name": clean(str(g.get("title") or "")),
+                    "url": url, "author": "",
+                    "source": str(g.get("source_url") or "").strip(),
+                    "upstream": "VibeFin",
+                    "genre_hint": clean(str(g.get("description") or ""))[:60]})
+    return out
+
+
+def parse_fengyi_works(text):
+    """解析 fengyiqicoder/awesome-gpt-6.3-astra 的 data/works.json 中 section=游戏。"""
+    out = []
+    try:
+        data = json.loads(text)
+    except Exception:
+        return out
+    if not isinstance(data, list):
+        return out
+    for w in data:
+        if not isinstance(w, dict) or w.get("section") != "游戏":
+            continue
+        url = str(w.get("url") or "").strip()
+        if not url.startswith("http"):
+            continue
+        out.append({"name": clean(str(w.get("title_zh") or w.get("title") or "")),
+                    "url": url, "author": clean(str(w.get("author") or "")),
+                    "source": str(w.get("post") or "").strip(),
+                    "upstream": "fengyiqicoder-gpt"})
+    return out
+
+
 def parse_ygx_csv(text):
     """解析 ygx2378/awesome-fable-5-2-games 的 data/games.csv（433 款，跨多模型）。"""
     out = []
@@ -440,6 +511,9 @@ PARSERS = {("flowith-ai", "data/projects.json"): parse_flowith,
            ("ygx2378", "data/games.csv"): parse_ygx_csv,
            ("ummydev", "data/games.json"): parse_ummydev,
            ("jiachengliu12345", "data/rankings.json"): parse_jiachengliu,
+           ("aigameshq", "data/games.json"): parse_aigameshq,
+           ("VibeFin", "data/grokgames.json"): parse_vibefin,
+           ("fengyiqicoder", "data/works.json"): parse_fengyi_works,
            ("JackChen-me", "README.md"): parse_jackchen}
 
 
