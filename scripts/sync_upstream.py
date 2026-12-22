@@ -12,7 +12,9 @@ Claude Fable 5.2 游戏 · 多上游仓库同步脚本
         四个上游仓库均已 404（删除/改名/转私有），暂以仍在活跃的本仓库替代。
   2. xianyu110/awesome-fable-5.2 : data/works.json (JSON 数组, section=游戏 约 138 款)
      —— 2026-12-22 增补：自有仓库，稳定可控，含 title_zh/url/author/post。
-  3. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
+  3. ygx2378/awesome-fable-5-2-games : data/games.csv (433 款, 跨多模型, 310 款有试玩链接)
+     —— 2026-12-22 增补：结构化 CSV，试玩链接与现有源重叠少，带来大量新增。
+  4. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
      从正文提取 /game/ 详情页，逐条读详情页 VideoGame JSON-LD 取真实直链（约 111 款）。
 
 抓取失败保护：有效条目 < MIN_ENTRIES(80) 时抛异常退出（Action 变红告警），
@@ -31,6 +33,8 @@ import sys
 import json
 import time
 import html
+import csv
+import io
 import urllib.request
 import urllib.error
 import urllib.parse
@@ -59,6 +63,7 @@ VIBEGAMER_ENTRY_FALLBACK = "https://vibegamer.io/blog/claude-fable-5-2-games"
 UPSTREAMS = [
     ("fengyiqicoder", "awesome-fable-5.2", "all/games.md"),
     ("xianyu110", "awesome-fable-5.2", "data/works.json"),
+    ("ygx2378", "awesome-fable-5-2-games", "data/games.csv"),
 ]
 
 # 上游失效保护：抓到的有效条目低于该阈值即判定抓取失败，让 Action 报错退出（不再静默 success）
@@ -244,6 +249,32 @@ def parse_xianyu_works(text):
     return out
 
 
+def parse_ygx_csv(text):
+    """解析 ygx2378/awesome-fable-5-2-games 的 data/games.csv（433 款，跨多模型）。"""
+    out = []
+    try:
+        rows = list(csv.DictReader(io.StringIO(text)))
+    except Exception:
+        return out
+    for r in rows:
+        # 优先试玩链接，其次作者 demo；没有可玩链接的跳过
+        url = (r.get("play_url") or "").strip()
+        if not url.startswith("http"):
+            url = (r.get("author_demo") or "").strip()
+        if not url.startswith("http"):
+            continue
+        name = clean(str(r.get("name") or "")) or clean(str(r.get("repo") or ""))
+        repo = str(r.get("repo") or "").strip()
+        author = clean(str(r.get("model") or ""))  # model 作为可筛选项写入 author 前缀
+        source = f"https://github.com/{repo}" if repo and "/" in repo else ""
+        # 用 category 作为 genre 线索
+        out.append({"name": name, "url": url, "author": "",
+                    "source": source, "upstream": "ygx2378",
+                    "genre_hint": clean(str(r.get("category") or "")),
+                    "model": clean(str(r.get("model") or ""))})
+    return out
+
+
 def parse_jackchen(text):
     out = []
     # Changelog 里的 [Game Name](https://agentplugins.pro/.../slug/) 链接
@@ -347,6 +378,7 @@ PARSERS = {("flowith-ai", "data/projects.json"): parse_flowith,
            ("momozi1996", "01-Fable 5.2-Fable 5.2-游戏链接.md"): parse_momozi,
            ("fengyiqicoder", "all/games.md"): parse_fengyi,
            ("xianyu110", "data/works.json"): parse_xianyu_works,
+           ("ygx2378", "data/games.csv"): parse_ygx_csv,
            ("JackChen-me", "README.md"): parse_jackchen}
 
 
