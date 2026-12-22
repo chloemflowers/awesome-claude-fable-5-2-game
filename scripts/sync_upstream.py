@@ -10,7 +10,9 @@ Claude Fable 5.2 游戏 · 多上游仓库同步脚本
   1. fengyiqicoder/awesome-fable-5.2 : all/games.md (HTML table, ~152 款)
      —— 2026-12-22 更新：原 flowith-ai / momozi1996 / fengyiqicoder(旧名) / JackChen-me
         四个上游仓库均已 404（删除/改名/转私有），暂以仍在活跃的本仓库替代。
-  2. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
+  2. xianyu110/awesome-fable-5.2 : data/works.json (JSON 数组, section=游戏 约 138 款)
+     —— 2026-12-22 增补：自有仓库，稳定可控，含 title_zh/url/author/post。
+  3. vibegamer.io : 先读 sitemap.xml 动态发现含 fable 5.2 的 blog 入口页，
      从正文提取 /game/ 详情页，逐条读详情页 VideoGame JSON-LD 取真实直链（约 111 款）。
 
 抓取失败保护：有效条目 < MIN_ENTRIES(80) 时抛异常退出（Action 变红告警），
@@ -56,6 +58,7 @@ VIBEGAMER_ENTRY_FALLBACK = "https://vibegamer.io/blog/claude-fable-5-2-games"
 # 换为当前仍活跃、且格式兼容的仓库。解析器按 (owner, path) 匹配，见 PARSERS。
 UPSTREAMS = [
     ("fengyiqicoder", "awesome-fable-5.2", "all/games.md"),
+    ("xianyu110", "awesome-fable-5.2", "data/works.json"),
 ]
 
 # 上游失效保护：抓到的有效条目低于该阈值即判定抓取失败，让 Action 报错退出（不再静默 success）
@@ -215,6 +218,32 @@ def parse_fengyi(text):
     return out
 
 
+def parse_xianyu_works(text):
+    """解析 xianyu110/awesome-fable-5.2 的 data/works.json（数组，section=游戏）。"""
+    out = []
+    try:
+        data = json.loads(text)
+    except Exception:
+        return out
+    if not isinstance(data, list):
+        return out
+    for w in data:
+        if w.get("section") != "游戏":
+            continue
+        url = str(w.get("url") or "").strip()
+        if not url.startswith("http"):
+            continue
+        # 优先中文标题，回退英文标题
+        name = clean(str(w.get("title_zh") or w.get("title") or ""))
+        author = clean(str(w.get("author") or ""))
+        if author and not author.startswith("@"):
+            author = "@" + author
+        source = str(w.get("post") or "").strip()
+        out.append({"name": name, "url": url, "author": author,
+                    "source": source, "upstream": "xianyu110"})
+    return out
+
+
 def parse_jackchen(text):
     out = []
     # Changelog 里的 [Game Name](https://agentplugins.pro/.../slug/) 链接
@@ -317,6 +346,7 @@ def parse_vibegamer_detail(text, detail_url, fallback_name=""):
 PARSERS = {("flowith-ai", "data/projects.json"): parse_flowith,
            ("momozi1996", "01-Fable 5.2-Fable 5.2-游戏链接.md"): parse_momozi,
            ("fengyiqicoder", "all/games.md"): parse_fengyi,
+           ("xianyu110", "data/works.json"): parse_xianyu_works,
            ("JackChen-me", "README.md"): parse_jackchen}
 
 
