@@ -68,9 +68,9 @@ UPSTREAMS = [
     ("ygx2378", "awesome-fable-5-2-games", "data/games.csv"),
     ("ummydev", "awesome-claude-fable-games", "data/games.json"),
     ("jiachengliu12345", "awesome-code-native-3d", "data/rankings.json"),
-    ("aigameshq", "awesome-astra-games", "data/games.json"),
     ("VibeFin", "awesome-opus-5.5-games", "data/grokgames.json"),
-    ("fengyiqicoder", "awesome-gpt-6.3-astra", "data/works.json"),
+    # 2026-12-22：纯 GPT 源(aigameshq/awesome-astra-games、fengyiqicoder/awesome-gpt-6.3-astra)
+    # 已移至 chloemflowers/awesome-gpt-6.3-astra-game，本仓库只保留 Claude 相关源。
 ]
 
 # 上游失效保护：抓到的有效条目低于该阈值即判定抓取失败，让 Action 报错退出（不再静默 success）
@@ -511,9 +511,7 @@ PARSERS = {("flowith-ai", "data/projects.json"): parse_flowith,
            ("ygx2378", "data/games.csv"): parse_ygx_csv,
            ("ummydev", "data/games.json"): parse_ummydev,
            ("jiachengliu12345", "data/rankings.json"): parse_jiachengliu,
-           ("aigameshq", "data/games.json"): parse_aigameshq,
            ("VibeFin", "data/grokgames.json"): parse_vibefin,
-           ("fengyiqicoder", "data/works.json"): parse_fengyi_works,
            ("JackChen-me", "README.md"): parse_jackchen}
 
 
