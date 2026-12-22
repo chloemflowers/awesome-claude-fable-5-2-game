@@ -1,5 +1,8 @@
 # Awesome Claude Fable 5.2
 
+**简体中文** · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
+
+
 > **Claude Fable 5.2 玩法大全** —— GitHub × X 双源整理
 >
 > Claude Fable 5.2 是 Anthropic 于 **2026 年 11 月 9 日**发布的前沿模型，与 Mythos 5.2 同源，主打**顶级编程**、**硬核推理**与**视觉理解**，输出速度较上一代最高提升 30%，可选快速模式最高 2.5 倍。本仓库汇总其最佳玩法模板、可直接复制的 prompt 原文、热门开源项目与 X 上刷屏的实测案例。
