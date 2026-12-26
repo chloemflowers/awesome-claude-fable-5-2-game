@@ -11,6 +11,8 @@ For every new game it writes the English page plus Simplified (/zh) and Traditio
   * tri-lingual text: optional LLM (/responses, then /chat/completions), otherwise an
     offline dictionary; every translation passes a quality gate
   * incremental update of the Chinese catalog in public data /_d/i18n (changed shards only)
+  * catalog sync: live games missing from public data pg are added to the front of orders.new
+    (newest first) so /new, /zh/new and /zh-Hant/new list them first; removed pages are dropped
 Pages are written with status "ready". Publishing is opt-in (AUTO_PUBLISH=1).
 
 Environment:
@@ -1264,6 +1266,155 @@ def find_entry_for_slug(slug, entries, en_pages):
     return None, None
 
 
+# ---------------------------------------------------------------- new-games catalog (pg)
+# Keeps the public catalog (/e16od/pg/*) that /new, /zh/new, /zh-Hant/new, search and the
+# homepage browse list read in sync with the live game pages (sitemap.xml).
+PG_SHARD_LIMIT = 240 * 1024
+PG_INDEX_LIMIT = 250 * 1024
+
+
+def _pg_size(v):
+    return len(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def _pg_num(v):
+    if isinstance(v, (int, float)):
+        return v
+    s = str(v or "0").strip().replace(",", "")
+    mult = 1
+    if s[-1:].upper() == "K":
+        mult, s = 1000, s[:-1]
+    elif s[-1:].upper() == "M":
+        mult, s = 1000000, s[:-1]
+    try:
+        return int(round(float(s) * mult))
+    except Exception:
+        return 0
+
+
+def live_game_slugs():
+    """slug -> lastmod for every English /game/<slug> listed in the live sitemap."""
+    r = curl(["-A", UA, "--max-filesize", str(40 * 1024 * 1024), "-w", "\n__HTTP_CODE__%{http_code}",
+              "https://norgamer.com/sitemap.xml"], timeout=60)
+    out = r.stdout or ""
+    m = re.search(r"\n__HTTP_CODE__(\d+)$", out)
+    if not m or m.group(1) != "200":
+        raise RuntimeError("sitemap HTTP %s" % (m.group(1) if m else "?"))
+    xml = out[:m.start()]
+    live = {}
+    for mm in re.finditer(r"<loc>https://norgamer\.com/game/([^/<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", xml):
+        live[mm.group(1)] = (mm.group(2) or "")[:10]
+    return live
+
+
+def catalog_row_for(slug, lastmod):
+    p = mcp("page_get", {"site": SITE, "path": "/game/" + slug})
+    c = p.get("content") if isinstance(p, dict) else None
+    if not isinstance(c, dict):
+        return None
+    tags = [t.get("name") if isinstance(t, dict) else t for t in (c.get("tags") or [])]
+    clip = ""
+    media = c.get("media") or []
+    for m in media:
+        if isinstance(m, dict) and m.get("video"):
+            clip = (m.get("src") or "").replace("/_a/", "/s4m0/")
+            break
+    thumb = (c.get("cover") or "").replace("/_a/", "/s4m0/")
+    if not thumb:
+        return None
+    date = lastmod or ""
+    if p.get("published_at"):
+        date = time.strftime("%Y-%m-%d", time.gmtime(p["published_at"] / 1000.0 + 8 * 3600))
+    sens = 1 if any(isinstance(m, dict) and m.get("sensitive") for m in media) else 0
+    return {
+        "row": [slug, c.get("name") or slug, c.get("headline") or "", c.get("maker") or "",
+                _pg_num(c.get("views")), _pg_num(c.get("plays")), _pg_num(c.get("likes")),
+                [t for t in tags if t], date, sens, thumb, clip],
+        "published_at": p.get("published_at") or 0,
+        "created_at": p.get("created_at") or 0,
+    }
+
+
+def sync_new_catalog():
+    """Add newly live games to the front of orders.new (newest first), add them to the other
+    orders, drop catalog entries whose pages are no longer live. Writes public data only."""
+    live = live_game_slugs()
+    idx = mcp("data_get", {"site": SITE, "collection": "pg", "key": "index"}).get("value") or {}
+    shard_keys = list(idx.get("shards") or [])
+    shards = {}
+    for k in shard_keys:
+        shards[k] = mcp("data_get", {"site": SITE, "collection": "pg", "key": k}).get("value") or []
+    rows = {}
+    for k in shard_keys:
+        for row in shards[k]:
+            if isinstance(row, list) and row and row[0]:
+                rows[row[0]] = row
+    if len(live) < 1000 or len(live) < len(rows) * 0.8:
+        log("catalog: sitemap looks incomplete (%d live vs %d catalog); skipped" % (len(live), len(rows)))
+        return {"skipped": "sitemap_incomplete"}
+    missing = sorted(s for s in live if s not in rows)
+    dead = sorted(s for s in rows if s not in live)
+    if not missing and not dead:
+        log("catalog: up to date (%d live games)" % len(live))
+        return {"added": [], "removed": []}
+    built = []
+    for s in missing:
+        try:
+            item = catalog_row_for(s, live.get(s))
+        except Exception as ex:
+            log("  ! catalog row %s failed: %s" % (s, str(ex)[:120]))
+            item = None
+        if item:
+            built.append(item)
+    built.sort(key=lambda it: (it["published_at"], it["created_at"], it["row"][0]), reverse=True)
+    added = [it["row"][0] for it in built]
+    dead_set = set(dead)
+    new_shards = {k: [r for r in shards[k] if r and r[0] not in dead_set] for k in shard_keys}
+    for it in built:
+        target = None
+        for k in reversed(shard_keys):
+            if _pg_size(new_shards[k] + [it["row"]]) <= PG_SHARD_LIMIT:
+                target = k
+                break
+        if target is None:
+            n = 0
+            while ("c%d" % n) in new_shards:
+                n += 1
+            target = "c%d" % n
+            shard_keys.append(target)
+            new_shards[target] = []
+        new_shards[target].append(it["row"])
+    present = set(rows) - dead_set | set(added)
+    orders = {}
+    for name, order in (idx.get("orders") or {}).items():
+        base = [s for s in order if s not in dead_set and s in present]
+        seen = set(base)
+        extra = [s for s in added if s not in seen]
+        orders[name] = extra + base if name == "new" else base + extra
+    if "new" not in orders:
+        orders["new"] = added + sorted(present - set(added))
+    listed = set()
+    for o in orders.values():
+        listed |= set(o)
+    for s in sorted(present - listed):
+        for name in orders:
+            orders[name].append(s)
+    lists = {k: [s for s in v if s in present] for k, v in (idx.get("lists") or {}).items()}
+    new_idx = dict(idx, shards=shard_keys, orders=orders, lists=lists, total=len(present))
+    if _pg_size(new_idx) > PG_INDEX_LIMIT:
+        log("catalog: index would exceed size limit; skipped")
+        return {"skipped": "index_too_large"}
+    items = [{"key": k, "value": new_shards[k]} for k in shard_keys if new_shards[k] != shards.get(k)]
+    items.append({"key": "index", "value": new_idx})
+    if not DRY_RUN:
+        for i in range(0, len(items), 200):
+            mcp("data_put", {"site": SITE, "collection": "pg", "items": items[i:i + 200]})
+    log("catalog: +%d added at top of new (%s), -%d removed, total %d%s" % (
+        len(added), ", ".join(added[:5]) or "-", len(dead), len(present),
+        " [dry run: not written]" if DRY_RUN else ""))
+    return {"added": added, "removed": dead, "total": len(present)}
+
+
 def bounded_publish(note):
     for i in range(80):
         r = mcp("check", {"site": SITE}, timeout=300)
@@ -1394,6 +1545,11 @@ def main():
                 " (rebalanced)" if info["rebalanced"] else "", " [dry run: not written]" if DRY_RUN else ""))
         except Exception as ex:
             log("  ! i18n update failed: " + str(ex)[:200])
+
+    try:
+        summary["catalog"] = sync_new_catalog()
+    except Exception as ex:
+        log("  ! catalog sync failed: " + str(ex)[:200])
 
     if AUTO_PUBLISH and not DRY_RUN and (added or BACKFILL_SLUGS):
         bounded_publish("GitHub Action v3: sync new games (video, screenshots, iframe, zh/zh-Hant)")
