@@ -614,20 +614,57 @@ def to_hant(text):
         return text.translate(_HANT_FALLBACK)
 
 
+GENRE_KEYWORDS = [
+    (r"pinball|弹珠", ("弹珠台", "彈珠檯")),
+    (r"pool|billiard|台球", ("台球", "撞球")),
+    (r"rac(e|ing)|driving|kart|赛车|竞速", ("竞速", "競速")),
+    (r"shooter|fps|shoot|射击", ("射击", "射擊")),
+    (r"puzzle|board|解谜", ("解谜", "解謎")),
+    (r"platform", ("平台跳跃", "平台跳躍")),
+    (r"horror|zombie|恐怖", ("恐怖", "恐怖")),
+    (r"roguelike|roguelite", ("Roguelike", "Roguelike")),
+    (r"rpg", ("角色扮演", "角色扮演")),
+    (r"flight|space|lunar|飞行", ("飞行", "飛行")),
+    (r"sport|football|soccer|basketball", ("体育", "體育")),
+    (r"card|deck|卡牌", ("卡牌", "卡牌")),
+    (r"idle|放置", ("放置", "放置")),
+    (r"tower defense|塔防", ("塔防", "塔防")),
+    (r"surviv|生存", ("生存", "生存")),
+    (r"simulat|模拟", ("模拟", "模擬")),
+    (r"strateg|策略", ("策略", "策略")),
+    (r"adventure|探索|冒险", ("冒险", "冒險")),
+    (r"arcade", ("街机", "街機")),
+    (r"casual|休闲", ("休闲", "休閒")),
+    (r"multiplayer|online with", ("多人", "多人")),
+    (r"open.world|开放世界", ("开放世界", "開放世界")),
+    (r"action|动作", ("动作", "動作")),
+]
+
+
+def _keyword_genre(text):
+    low = (text or "").lower()
+    for pat, pair in GENRE_KEYWORDS:
+        if re.search(pat, low):
+            return pair
+    return None
+
+
 def genre_zh(hint):
     out_s, out_t = [], []
-    for part in re.split(r'[、,，/]', hint or ""):
+    for part in re.split(r'[、,，/&]', hint or ""):
         key = part.strip().lower()
         if not key:
             continue
         if key in GENRE_ZH:
             s, t = GENRE_ZH[key]
-        elif re.search(r'[\u4e00-\u9fff]', part):
+        elif re.search(r'[一-鿿]', part):
             s = part.strip()
             t = to_hant(s)
         else:
-            s = part.strip()
-            t = s
+            pair = _keyword_genre(part)
+            if not pair:
+                continue
+            s, t = pair
         if s not in out_s:
             out_s.append(s)
             out_t.append(t)
@@ -691,7 +728,7 @@ CJK = re.compile(r'[\u3400-\u9fff]')
 LEAK = re.compile(r'(as an ai|language model|```|\{\s*"|\btraceback\b|i cannot|i can\'t|sorry,|作为人工智能|作為人工智慧|抱歉)', re.I)
 
 
-def quality_gate(text, source, field):
+def quality_gate(text, source, field, ignore=()):
     if not isinstance(text, str) or not text.strip():
         return False, field + " empty"
     t = text.strip()
@@ -700,9 +737,15 @@ def quality_gate(text, source, field):
     if len(t) > max(80, len(source or "") * 4 + 40):
         return False, field + " too long"
     if field != "name":
-        letters = [c for c in t if c.isalpha()]
-        cjk = len(CJK.findall(t))
-        if cjk == 0:
+        # Game titles, author handles and model names stay in Latin script on purpose;
+        # they are not counted when checking that the surrounding text is Chinese.
+        measured = t
+        for tok in sorted({str(x) for x in ignore if x}, key=len, reverse=True):
+            measured = measured.replace(tok, " ")
+        measured = re.sub(r"@\\w+", " ", measured)
+        letters = [c for c in measured if c.isalpha()]
+        cjk = len(CJK.findall(measured))
+        if len(CJK.findall(t)) == 0:
             return False, field + " no Chinese"
         if letters and cjk / max(1, len(letters)) < 0.2:
             return False, field + " too little Chinese"
@@ -718,7 +761,9 @@ def validate_translation(tr, entry):
             return False, lang + " missing"
         for field, src in (("name", entry["name"]), ("headline", entry.get("headline_en", "")),
                            ("description", entry.get("description_en", "")), ("body", entry.get("body_en", ""))):
-            ok, why = quality_gate(part.get(field), src or entry["name"], field)
+            ignore = (entry.get("name", ""), clean_author(entry.get("author")), entry.get("author", ""),
+                      entry.get("model", ""))
+            ok, why = quality_gate(part.get(field), src or entry["name"], field, ignore)
             if not ok:
                 return False, lang + " " + why
     return True, ""
@@ -835,6 +880,13 @@ def translate(entry):
         tr["zh-Hant"] = {k: to_hant(v) if isinstance(v, str) else v for k, v in tr["zh-Hant"].items()}
     off = offline_translate(entry)
     ok, why = validate_translation(off, entry)
+    if not ok:
+        plain = dict(entry)
+        plain["genre_hint"] = ""
+        off2 = offline_translate(plain)
+        ok2, why2 = validate_translation(off2, plain)
+        if ok2:
+            off, ok, why = off2, True, ""
     extra = (" (" + note + ")") if note and note != "llm not configured" else ""
     return off, "offline dictionary" + extra + (", quality gate passed" if ok else ", quality gate warning: " + why)
 
