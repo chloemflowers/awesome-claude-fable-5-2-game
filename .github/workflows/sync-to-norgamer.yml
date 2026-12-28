@@ -20,11 +20,6 @@ on:
         required: false
         default: false
         type: boolean
-      auto_publish:
-        description: "Run check + publish on NorGamer after writing (default: leave pages as ready drafts)"
-        required: false
-        default: false
-        type: boolean
       backfill_slugs:
         description: "Comma-separated existing /game/<slug> slugs to rebuild (media, iframe, zh/zh-Hant, i18n)"
         required: false
@@ -45,7 +40,6 @@ jobs:
     env:
       MAX_NEW: ${{ inputs.max_new || '20' }}
       DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
-      AUTO_PUBLISH: ${{ inputs.auto_publish == true && '1' || '0' }}
       BACKFILL_SLUGS: ${{ inputs.backfill_slugs || '' }}
     steps:
       - uses: actions/checkout@v4
@@ -63,9 +57,9 @@ jobs:
           fi
           ffmpeg -version | head -n 1
 
-      - name: Sync new games to NorGamer (v3)
+      - name: Sync new games to NorGamer (v4)
         env:
-          NORGAMER_MCP_TOKEN: ${{ secrets.NORGAMER_MCP_TOKEN }}
+          NORGAMER_ADMIN_TOKEN: ${{ secrets.NORGAMER_ADMIN_TOKEN }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}

@@ -1,29 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""GitHub Action v3: sync newly collected games from this repo's directory.json to NorGamer.
+"""GitHub Action v4: sync newly collected games from this repo's directory.json to NorGamer.
 
-For every new game it writes the English page plus Simplified (/zh) and Traditional
-(/zh-Hant) pages in the same shape as /game/mikan-suji:
-  * media gallery: gameplay clip (video) + screenshots, captured with headless
-    Chromium (Playwright) + ffmpeg, falling back to media found on the play page / og:image
-  * embed: the play URL, only when the response headers allow iframe embedding
-  * 3 compact recommendation cards (related)
-  * tri-lingual text: optional LLM (/responses, then /chat/completions), otherwise an
-    offline dictionary; every translation passes a quality gate
-  * incremental update of the Chinese catalog in public data /_d/i18n (changed shards only)
-  * catalog sync: live games missing from public data pg are added to the front of orders.new
-    (newest first) so /new, /zh/new and /zh-Hant/new list them first; removed pages are dropped
-Pages are written with status "ready". Publishing is opt-in (AUTO_PUBLISH=1).
+For every new game it builds English, Simplified Chinese and Traditional Chinese content,
+uploads media to https://img.norgamer.com/s_5l11253z6n5o63/ through NorGamer, and writes one
+trilingual row to the standalone NorGamer D1 database via POST /api/admin/games/upsert.
+The worker publishes new games at the top of /new and invalidates the site cache.
 
 Environment:
-  NORGAMER_MCP_TOKEN  GeFeiSites MCP token (required; dry runs only read)
-  MAX_NEW             max new games per run (default 20)
-  DRY_RUN=1           build everything, print a summary, write nothing anywhere
-  AUTO_PUBLISH=1      run bounded check + publish at the end (default off)
-  BACKFILL_SLUGS      comma separated existing slugs to rebuild
+  NORGAMER_ADMIN_TOKEN  Bearer token for the standalone NorGamer sync API (required)
+  MAX_NEW               max new games per run (default 20)
+  DRY_RUN=1             build everything, print a summary, write nothing anywhere
+  BACKFILL_SLUGS        comma separated existing slugs to rebuild
   LLM_API_KEY, LLM_BASE_URL, LLM_MODEL   optional OpenAI-compatible translation LLM
-  CAPTURE=0           disable Playwright capture (tests)
-Uses curl for HTTP because the MCP gateway blocks Python urllib.
+  CAPTURE=0             disable Playwright capture (tests)
 """
 import hashlib
 import json
@@ -38,8 +28,10 @@ import unicodedata
 from urllib.parse import urljoin, urlparse, quote
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MCP = "https://gefeisites.maynor1024.live/mcp"
-TOKEN = os.environ.get("NORGAMER_MCP_TOKEN", "")
+NORGAMER_URL = "https://norgamer.com"
+IMG_CDN = "https://img.norgamer.com/s_5l11253z6n5o63/"
+SYNC_TOKEN = os.environ.get("NORGAMER_ADMIN_TOKEN", "").strip()
+_SITE_GAMES = None
 SITE = "norgamer.com"
 SITE_HOSTS = ("norgamer.com", "www.norgamer.com")
 
@@ -57,7 +49,6 @@ def _flag(name):
 
 MAX_NEW = _int_env("MAX_NEW", 20)
 DRY_RUN = _flag("DRY_RUN")
-AUTO_PUBLISH = _flag("AUTO_PUBLISH")
 BACKFILL_SLUGS = [s.strip().strip("/") for s in os.environ.get("BACKFILL_SLUGS", "").split(",") if s.strip()]
 CAPTURE = os.environ.get("CAPTURE", "1") != "0"
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "").strip()
@@ -76,48 +67,10 @@ def log(msg):
     print(msg, flush=True)
 
 
-# ---------------------------------------------------------------- HTTP / MCP
+# ---------------------------------------------------------------- HTTP
 def curl(args, timeout=30):
     return subprocess.run(["curl", "-sL"] + args + ["-m", str(timeout)],
                           capture_output=True, text=True, errors="ignore", timeout=timeout + 15)
-
-
-class MCPError(Exception):
-    pass
-
-
-def mcp(tool, args, timeout=90, retries=3):
-    p = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                    "params": {"name": tool, "arguments": args}})
-    last = ""
-    for attempt in range(retries):
-        try:
-            r = curl([MCP, "-H", "Authorization: Bearer " + TOKEN,
-                      "-H", "Content-Type: application/json",
-                      "-H", "Accept: application/json, text/event-stream",
-                      "-H", "User-Agent: gfs-mcp/1",
-                      "-d", p], timeout=timeout)
-            out = r.stdout or ""
-            lines = [l[5:].strip() for l in out.splitlines() if l.startswith("data:")]
-            blob = "\n".join(lines) if lines else out
-            d = json.loads(blob)
-            if "error" in d:
-                raise MCPError(str(d["error"])[:200])
-            res = d.get("result", {})
-            t = "".join(c.get("text", "") for c in res.get("content", []))
-            if res.get("isError"):
-                raise MCPError(t[:300])
-            try:
-                return json.loads(t)
-            except Exception:
-                return {"raw": t}
-        except MCPError:
-            raise
-        except Exception as ex:
-            last = str(ex)[:120]
-            if attempt < retries - 1:
-                time.sleep(2 + attempt * 2)
-    raise MCPError("mcp %s failed: %s" % (tool, last))
 
 
 def http_get(url, timeout=20, max_bytes=1500000):
@@ -947,92 +900,21 @@ def english_texts(e):
     return headline, desc, body
 
 
-# ---------------------------------------------------------------- i18n catalog
-def plan_i18n_update(index_value, shards, new_entries):
-    """Merge new_entries {slug: {"n": [zh, hant], "h": [zh, hant]}} into the sorted shards.
-    Returns (writes {shard_key: value}, info)."""
-    order = list((index_value or {}).get("shards") or
-                 sorted(shards.keys(), key=lambda s: int(re.sub(r"\D", "", s) or 0)))
-    if not order:
-        return {}, {"added": [], "updated": [], "rebalanced": False, "shards": []}
-    shard_of = {}
-    all_items = {}
-    for k in order:
-        for s, v in (shards.get(k) or {}).items():
-            shard_of[s] = k
-            all_items[s] = v
-    added, updated = [], []
-    for slug, val in new_entries.items():
-        if slug in all_items:
-            if all_items[slug] != val:
-                updated.append(slug)
-            else:
-                continue
-        else:
-            added.append(slug)
-        all_items[slug] = val
-    if not added and not updated:
-        return {}, {"added": [], "updated": [], "rebalanced": False, "shards": order}
-    keys_sorted = sorted(all_items.keys())
-    pos = {s: i for i, s in enumerate(keys_sorted)}
-    new_shards = {k: dict(shards.get(k) or {}) for k in order}
-    changed = set()
-    for slug in added + updated:
-        target = shard_of.get(slug)
-        if target is None:
-            i = pos[slug]
-            for j in range(i - 1, -1, -1):
-                if keys_sorted[j] in shard_of:
-                    target = shard_of[keys_sorted[j]]
-                    break
-            if target is None:
-                for j in range(i + 1, len(keys_sorted)):
-                    if keys_sorted[j] in shard_of:
-                        target = shard_of[keys_sorted[j]]
-                        break
-            if target is None:
-                target = order[0]
-        new_shards[target][slug] = all_items[slug]
-        changed.add(target)
-    rebalanced = False
-    too_big = any(len(json.dumps(new_shards[k], ensure_ascii=False).encode("utf-8")) > I18N_SHARD_SOFT_LIMIT
-                  for k in order)
-    if too_big:
-        rebalanced = True
-        n = len(order)
-        per = -(-len(keys_sorted) // n)
-        new_shards = {k: {s: all_items[s] for s in keys_sorted[i * per:(i + 1) * per]} for i, k in enumerate(order)}
-        changed = set(order)
-    writes = {k: new_shards[k] for k in order if k in changed and new_shards[k] != (shards.get(k) or {})}
-    return writes, {"added": added, "updated": updated, "rebalanced": rebalanced, "shards": order}
-
-
-def load_i18n():
-    idx = mcp("data_get", {"site": SITE, "collection": "i18n", "key": "index"})
-    index_value = idx.get("value") or {}
-    shards = {}
-    for k in index_value.get("shards") or []:
-        d = mcp("data_get", {"site": SITE, "collection": "i18n", "key": k})
-        shards[k] = d.get("value") or {}
-    return index_value, shards
-
-
 # ---------------------------------------------------------------- related cards
 def load_catalog():
-    """slug -> {"name", "thumb", "tags"} from public data pg (read-only)."""
-    cat, popular = {}, []
-    try:
-        idx = mcp("data_get", {"site": SITE, "collection": "pg", "key": "index"}).get("value") or {}
-        popular = list((idx.get("orders") or {}).get("popular") or [])
-        for k in idx.get("shards") or []:
-            rows = mcp("data_get", {"site": SITE, "collection": "pg", "key": k}).get("value") or []
-            for row in rows:
-                if isinstance(row, list) and len(row) >= 11:
-                    cat[row[0]] = {"name": row[1], "tags": row[7] if isinstance(row[7], list) else [],
-                                   "thumb": row[10]}
-    except Exception as ex:
-        log("  ! catalog read failed: " + str(ex)[:100])
-    return cat, popular
+    """slug -> {"name", "thumb", "tags"} from standalone NorGamer (read-only)."""
+    cat = {}
+    pages = site_game_pages()
+    published = [p for p in pages.values() if p.get("status") == "published"]
+    published.sort(key=lambda p: (p.get("sort_popular") if p.get("sort_popular") is not None else 999999, p["slug"]))
+    for p in published:
+        try:
+            tags = json.loads(p.get("tags_json") or "[]")
+        except Exception:
+            tags = []
+        cat[p["slug"]] = {"name": p.get("title_en") or p["slug"], "tags": tags,
+                          "thumb": p.get("thumb_url") or ""}
+    return cat, [p["slug"] for p in published]
 
 
 def pick_related(slug, tags, cat, popular, fallback):
@@ -1064,37 +946,142 @@ def pick_related(slug, tags, cat, popular, fallback):
 
 
 # ---------------------------------------------------------------- uploads
-_UPLOAD = {"url": "", "left": 0}
+# ---------------------------------------------------------------- standalone NorGamer API
+class NorGamerError(Exception):
+    pass
+
+
+MCPError = NorGamerError
+
+
+def norgamer_api(method, path, payload=None, file_path=None, timeout=90, retries=3):
+    """Authenticated request to the standalone NorGamer worker."""
+    url = NORGAMER_URL + path
+    last = ""
+    for attempt in range(retries):
+        fd, out_path = tempfile.mkstemp(prefix="ng-response-")
+        os.close(fd)
+        body_path = None
+        try:
+            args = ["curl", "-sS", "--max-time", str(timeout), "-X", method,
+                    "-H", "@-", "-H", "Accept: application/json",
+                    "-A", "NorGamer-Sync/4.0", "-o", out_path, "-w", "%{http_code}"]
+            if file_path is not None:
+                args += ["-H", "Content-Type: application/octet-stream", "--data-binary", "@" + file_path]
+            elif payload is not None:
+                fd, body_path = tempfile.mkstemp(prefix="ng-request-", suffix=".json")
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    json.dump(payload, f, ensure_ascii=False)
+                args += ["-H", "Content-Type: application/json", "--data-binary", "@" + body_path]
+            args.append(url)
+            # Pass the credential through stdin so it does not appear in the process list.
+            r = subprocess.run(args, input="Authorization: Bearer " + SYNC_TOKEN + "\n",
+                               capture_output=True, text=True, errors="replace", timeout=timeout + 15)
+            code = int(r.stdout.strip()) if (r.stdout or "").strip().isdigit() else 0
+            with open(out_path, encoding="utf-8", errors="replace") as f:
+                text = f.read()
+            try:
+                data = json.loads(text)
+            except Exception:
+                data = None
+            if 200 <= code < 300 and isinstance(data, dict) and data.get("ok") is True:
+                return data
+            detail = data.get("error") if isinstance(data, dict) else (r.stderr or text)[:200]
+            last = "%s %s -> HTTP %s: %s" % (method, path.split("?")[0], code, str(detail)[:300])
+            if code and code not in (408, 409, 429) and code < 500:
+                raise NorGamerError(last)
+        except (subprocess.TimeoutExpired, OSError) as ex:
+            last = str(ex)[:200]
+        finally:
+            for p in (out_path, body_path):
+                if p and os.path.exists(p):
+                    os.unlink(p)
+        if attempt < retries - 1:
+            time.sleep(2 + attempt * 3)
+    raise NorGamerError(last)
+
+
+def norm_media(u):
+    if not u or not isinstance(u, str):
+        return ""
+    u = u.strip()
+    if u.startswith("/_a/"):
+        return IMG_CDN + u[4:]
+    if u.startswith("/s4m0/"):
+        return IMG_CDN + u[6:]
+    return u
+
+
+MODEL_PATTERNS = [
+    ("claude-5-1", r"claude[ _-]?(?:(?:fable|opus|sonnet|haiku|code)[ _-]?)?5[._ -]1|(?:fable|opus|sonnet|haiku)[ _-]?5[._ -]1(?!\d)"),
+    ("gpt-6-3-astra", r"(?<![\w])(?:gpt[ _-]?6[._ -]?3(?:[ _-]?astra)?|astra[ _-]?6[._ -]?3)(?!\d)"),
+    ("claude-fable-5-2", r"claude[ _-]?(?:fable|sonnet|opus)?[ _-]?5[._ -]2"),
+    ("claude-opus-5-5", r"claude[ _-]?opus[ _-]?5[._ -]5"),
+    ("gemini", r"\bgemini\b"),
+    ("codex", r"\bcodex\b"),
+    ("chatgpt", r"\bchatgpt\b"),
+]
+
+
+def game_payload(slug, e, pages):
+    en, zh, zt = pages
+    ce, cz, ct = en["content"], zh["content"], zt["content"]
+    title = ce.get("name") or slug
+    tz = cz.get("name") or title
+    he = ce.get("headline") or ""
+    hz = cz.get("headline") or he
+    media = []
+    video = ""
+    for m in ce.get("media") or []:
+        item = dict(m)
+        for k in ("src", "thumb", "poster", "hd_video", "clip", "video"):
+            if isinstance(item.get(k), str) and item[k]:
+                item[k] = norm_media(item[k])
+        if not video and m.get("video"):
+            video = item.get("src") or ""
+        media.append(item)
+    cover = norm_media(ce.get("cover") or "")
+    hd = norm_media(ce.get("hd_video") or "")
+    text = " ".join([str(e.get("model") or ""), he, en.get("body") or ""])
+    models = [name for name, pattern in MODEL_PATTERNS if re.search(pattern, text, re.I)]
+    tags = []
+    for t in ce.get("tags") or []:
+        tag = t.get("name") if isinstance(t, dict) else t
+        if tag:
+            tags.append(str(tag))
+    tm = time.gmtime(time.time() + 8 * 3600)
+    date = ce.get("date") or (time.strftime("%b ", tm) + str(tm.tm_mday) + time.strftime(", %Y", tm))
+    return {
+        "slug": slug,
+        "title_en": title, "title_zh": tz, "title_zh_hant": ct.get("name") or tz,
+        "headline_en": he, "headline_zh": hz, "headline_zh_hant": ct.get("headline") or hz,
+        "description_en": en.get("description") or he,
+        "description_zh": zh.get("description") or hz,
+        "description_zh_hant": zt.get("description") or ct.get("headline") or hz,
+        "body_en": en.get("body") or "",
+        "body_zh": zh.get("body") or en.get("body") or "",
+        "body_zh_hant": zt.get("body") or zh.get("body") or en.get("body") or "",
+        "play_url": ce["play"], "play_host": ce.get("play_host") or host_of(ce["play"]),
+        "cover_url": cover, "thumb_url": cover,
+        "video_480_url": video or hd, "video_720_url": hd,
+        "media_json": json.dumps(media, ensure_ascii=False),
+        "author": ce.get("maker") or "", "author_handle": ce.get("handle") or "",
+        "author_url": ce.get("author_url") or "",
+        "made_with": ",".join(models), "works_on": ce.get("works") or "Desktop",
+        "tags_json": json.dumps(tags, ensure_ascii=False),
+        "sensitive": 1 if any(m.get("sensitive") for m in media) else 0,
+        "status": "published", "published_date": date,
+    }
 
 
 def upload_file(path, name, note):
     if DRY_RUN:
         return "(dry-run not uploaded) " + name
-    for attempt in range(4):
-        try:
-            if not _UPLOAD["url"] or _UPLOAD["left"] <= 0:
-                d = mcp("asset_upload_url", {"site": SITE, "note": "NorGamer Action v3 media"})
-                _UPLOAD["url"] = d.get("upload_url", "")
-                _UPLOAD["left"] = int(d.get("max_files", 50) or 50)
-                if not _UPLOAD["url"]:
-                    return ""
-            _UPLOAD["left"] -= 1
-            r = subprocess.run(["curl", "-sS", "--max-time", "180", "--data-binary", "@" + path,
-                                _UPLOAD["url"] + "?name=" + quote(name) + "&note=" + quote(note[:150])],
-                               capture_output=True, text=True, timeout=200)
-            try:
-                j = json.loads(r.stdout or "{}")
-            except Exception:
-                j = {}
-            if j.get("url"):
-                return j["url"]
-            if j.get("error") in ("expired", "used_up", "bad_link"):
-                _UPLOAD["url"] = ""
-                continue
-        except Exception:
-            pass
-        time.sleep(1 + attempt)
-    return ""
+    d = norgamer_api("POST", "/api/admin/media/upload?name=" + quote(name), file_path=path, timeout=180)
+    url = norm_media(d.get("url", ""))
+    if not url.startswith(IMG_CDN):
+        raise NorGamerError("media upload returned an unexpected URL")
+    return url
 
 
 # ---------------------------------------------------------------- page payloads
@@ -1170,16 +1157,27 @@ def save_state(imported_path, url_path, imported, play_urls):
 
 
 def site_game_pages():
-    g = mcp("get_site", {"site": SITE}, timeout=120)
+    """All games in standalone NorGamer, including hidden ones, to avoid recreating removed games."""
+    global _SITE_GAMES
+    if _SITE_GAMES is not None:
+        return _SITE_GAMES
     en = {}
-    for p in g.get("pages", []) or []:
-        path = p.get("path", "") if isinstance(p, dict) else ""
-        if path.startswith("/game/"):
-            en[path[len("/game/"):]] = p
+    offset = 0
+    while True:
+        d = norgamer_api("GET", "/api/admin/games/sync?limit=1000&offset=%d" % offset, timeout=120)
+        for p in d.get("items") or []:
+            en[p["slug"]] = p
+        if not d.get("has_more"):
+            break
+        nxt = int(d.get("next_offset", offset))
+        if nxt <= offset:
+            raise NorGamerError("game listing pagination did not advance")
+        offset = nxt
+    _SITE_GAMES = en
     return en
 
 
-def process_game(slug, e, cat, popular, fallback, summary):
+def process_game(slug, e, cat, popular, fallback, summary, rebuilding=False):
     name = e["name"]
     url = e["url"]
     workdir = tempfile.mkdtemp(prefix="ng-" + slug[:30] + "-")
@@ -1211,12 +1209,33 @@ def process_game(slug, e, cat, popular, fallback, summary):
         related = pick_related(slug, parse_genres(e.get("genre_hint", "")), cat, popular, fallback)
         pages = build_pages(slug, e, media_urls, embed, related, tr)
         written = []
+        game = game_payload(slug, e, pages)
         if not DRY_RUN:
-            for pg in pages:
-                r = mcp("page_upsert", pg, timeout=90)
-                if not (r.get("path") or r.get("revision") or r.get("id") or r.get("page")):
-                    raise MCPError("page_upsert unexpected response for " + pg["path"] + ": " + json.dumps(r)[:160])
-                written.append(pg["path"])
+            existing = site_game_pages().get(slug) if rebuilding else None
+            if existing:
+                # Rebuilding an existing game preserves moderation and ranking decisions.
+                game.pop("status", None)
+                game.pop("published_date", None)
+                previous = norgamer_api("GET", "/api/admin/games/sync?slug=" + quote(slug, safe=""))["game"]
+                if not game["cover_url"] and (previous.get("cover_url") or previous.get("thumb_url")):
+                    for k in ("cover_url", "thumb_url", "video_480_url", "video_720_url", "media_json"):
+                        game.pop(k, None)
+                elif not game["video_480_url"] and not game["video_720_url"] and (
+                        previous.get("video_480_url") or previous.get("video_720_url")):
+                    for k in ("video_480_url", "video_720_url", "media_json"):
+                        game.pop(k, None)
+                if not game["made_with"]:
+                    game.pop("made_with", None)
+                result = norgamer_api("POST", "/api/admin/games/upsert", {"game": game})
+            else:
+                result = norgamer_api("POST", "/api/admin/games/upsert", {"game": game, "on_conflict": "skip"})
+            actions = result.get("results") or []
+            if not actions or actions[0].get("slug") != slug:
+                raise NorGamerError("unexpected upsert response for " + slug)
+            if actions[0].get("action") != "skipped":
+                written = [p["path"] for p in pages]
+            else:
+                log("  = %s already exists on NorGamer; skipped" % slug)
         vinfo = ffprobe_info(media["video"]) if media["video"] else {}
         item = {
             "slug": slug, "name": name, "play": url,
@@ -1248,205 +1267,40 @@ def process_game(slug, e, cat, popular, fallback, summary):
 
 def find_entry_for_slug(slug, entries, en_pages):
     if slug in en_pages:
+        d = norgamer_api("GET", "/api/admin/games/sync?slug=" + quote(slug, safe=""))
+        g = d.get("game") or {}
         try:
-            d = mcp("page_get", {"site": SITE, "path": "/game/" + slug})
-            c = d.get("content") or {}
-            play = c.get("play", "")
-            for e in entries:
-                if play and norm_url(e.get("url", "")) == norm_url(play):
-                    return dict(e, url=play), c
-            return {"name": c.get("name") or slug, "url": play, "author": c.get("maker", ""),
-                    "source": c.get("source", ""), "upstream": c.get("upstream", ""),
-                    "genre_hint": ", ".join(t.get("name", "") for t in c.get("tags", []) if isinstance(t, dict))}, c
+            tags = json.loads(g.get("tags_json") or "[]")
         except Exception:
-            return None, None
+            tags = []
+        c = {"name": g.get("title_en") or slug, "play": g.get("play_url") or "",
+             "maker": g.get("author") or "", "tags": [{"name": t} for t in tags]}
+        play = c["play"]
+        for e in entries:
+            if play and norm_url(e.get("url", "")) == norm_url(play):
+                return dict(e, url=play), c
+        return {"name": c["name"], "url": play, "author": c["maker"],
+                "genre_hint": ", ".join(str(t) for t in tags)}, c
     for e in entries:
         if slugify(e.get("name", ""), e.get("url", "")) == slug:
             return dict(e), None
     return None, None
 
 
-# ---------------------------------------------------------------- new-games catalog (pg)
-# Keeps the public catalog (/e16od/pg/*) that /new, /zh/new, /zh-Hant/new, search and the
-# homepage browse list read in sync with the live game pages (sitemap.xml).
-PG_SHARD_LIMIT = 240 * 1024
-PG_INDEX_LIMIT = 250 * 1024
-
-
-def _pg_size(v):
-    return len(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-
-
-def _pg_num(v):
-    if isinstance(v, (int, float)):
-        return v
-    s = str(v or "0").strip().replace(",", "")
-    mult = 1
-    if s[-1:].upper() == "K":
-        mult, s = 1000, s[:-1]
-    elif s[-1:].upper() == "M":
-        mult, s = 1000000, s[:-1]
-    try:
-        return int(round(float(s) * mult))
-    except Exception:
-        return 0
-
-
-def live_game_slugs():
-    """slug -> lastmod for every English /game/<slug> listed in the live sitemap."""
-    r = curl(["-A", UA, "--max-filesize", str(40 * 1024 * 1024), "-w", "\n__HTTP_CODE__%{http_code}",
-              "https://norgamer.com/sitemap.xml"], timeout=60)
-    out = r.stdout or ""
-    m = re.search(r"\n__HTTP_CODE__(\d+)$", out)
-    if not m or m.group(1) != "200":
-        raise RuntimeError("sitemap HTTP %s" % (m.group(1) if m else "?"))
-    xml = out[:m.start()]
-    live = {}
-    for mm in re.finditer(r"<loc>https://norgamer\.com/game/([^/<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", xml):
-        live[mm.group(1)] = (mm.group(2) or "")[:10]
-    return live
-
-
-def catalog_row_for(slug, lastmod):
-    p = mcp("page_get", {"site": SITE, "path": "/game/" + slug})
-    c = p.get("content") if isinstance(p, dict) else None
-    if not isinstance(c, dict):
-        return None
-    tags = [t.get("name") if isinstance(t, dict) else t for t in (c.get("tags") or [])]
-    clip = ""
-    media = c.get("media") or []
-    for m in media:
-        if isinstance(m, dict) and m.get("video"):
-            clip = (m.get("src") or "").replace("/_a/", "/s4m0/")
-            break
-    thumb = (c.get("cover") or "").replace("/_a/", "/s4m0/")
-    if not thumb:
-        return None
-    date = lastmod or ""
-    if p.get("published_at"):
-        date = time.strftime("%Y-%m-%d", time.gmtime(p["published_at"] / 1000.0 + 8 * 3600))
-    sens = 1 if any(isinstance(m, dict) and m.get("sensitive") for m in media) else 0
-    return {
-        "row": [slug, c.get("name") or slug, c.get("headline") or "", c.get("maker") or "",
-                _pg_num(c.get("views")), _pg_num(c.get("plays")), _pg_num(c.get("likes")),
-                [t for t in tags if t], date, sens, thumb, clip],
-        "published_at": p.get("published_at") or 0,
-        "created_at": p.get("created_at") or 0,
-    }
-
-
-def sync_new_catalog():
-    """Add newly live games to the front of orders.new (newest first), add them to the other
-    orders, drop catalog entries whose pages are no longer live. Writes public data only."""
-    live = live_game_slugs()
-    idx = mcp("data_get", {"site": SITE, "collection": "pg", "key": "index"}).get("value") or {}
-    shard_keys = list(idx.get("shards") or [])
-    shards = {}
-    for k in shard_keys:
-        shards[k] = mcp("data_get", {"site": SITE, "collection": "pg", "key": k}).get("value") or []
-    rows = {}
-    for k in shard_keys:
-        for row in shards[k]:
-            if isinstance(row, list) and row and row[0]:
-                rows[row[0]] = row
-    if len(live) < 1000 or len(live) < len(rows) * 0.8:
-        log("catalog: sitemap looks incomplete (%d live vs %d catalog); skipped" % (len(live), len(rows)))
-        return {"skipped": "sitemap_incomplete"}
-    missing = sorted(s for s in live if s not in rows)
-    dead = sorted(s for s in rows if s not in live)
-    if not missing and not dead:
-        log("catalog: up to date (%d live games)" % len(live))
-        return {"added": [], "removed": []}
-    built = []
-    for s in missing:
-        try:
-            item = catalog_row_for(s, live.get(s))
-        except Exception as ex:
-            log("  ! catalog row %s failed: %s" % (s, str(ex)[:120]))
-            item = None
-        if item:
-            built.append(item)
-    built.sort(key=lambda it: (it["published_at"], it["created_at"], it["row"][0]), reverse=True)
-    added = [it["row"][0] for it in built]
-    dead_set = set(dead)
-    new_shards = {k: [r for r in shards[k] if r and r[0] not in dead_set] for k in shard_keys}
-    for it in built:
-        target = None
-        for k in reversed(shard_keys):
-            if _pg_size(new_shards[k] + [it["row"]]) <= PG_SHARD_LIMIT:
-                target = k
-                break
-        if target is None:
-            n = 0
-            while ("c%d" % n) in new_shards:
-                n += 1
-            target = "c%d" % n
-            shard_keys.append(target)
-            new_shards[target] = []
-        new_shards[target].append(it["row"])
-    present = set(rows) - dead_set | set(added)
-    orders = {}
-    for name, order in (idx.get("orders") or {}).items():
-        base = [s for s in order if s not in dead_set and s in present]
-        seen = set(base)
-        extra = [s for s in added if s not in seen]
-        orders[name] = extra + base if name == "new" else base + extra
-    if "new" not in orders:
-        orders["new"] = added + sorted(present - set(added))
-    listed = set()
-    for o in orders.values():
-        listed |= set(o)
-    for s in sorted(present - listed):
-        for name in orders:
-            orders[name].append(s)
-    lists = {k: [s for s in v if s in present] for k, v in (idx.get("lists") or {}).items()}
-    new_idx = dict(idx, shards=shard_keys, orders=orders, lists=lists, total=len(present))
-    if _pg_size(new_idx) > PG_INDEX_LIMIT:
-        log("catalog: index would exceed size limit; skipped")
-        return {"skipped": "index_too_large"}
-    items = [{"key": k, "value": new_shards[k]} for k in shard_keys if new_shards[k] != shards.get(k)]
-    items.append({"key": "index", "value": new_idx})
-    if not DRY_RUN:
-        for i in range(0, len(items), 200):
-            mcp("data_put", {"site": SITE, "collection": "pg", "items": items[i:i + 200]})
-    log("catalog: +%d added at top of new (%s), -%d removed, total %d%s" % (
-        len(added), ", ".join(added[:5]) or "-", len(dead), len(present),
-        " [dry run: not written]" if DRY_RUN else ""))
-    return {"added": added, "removed": dead, "total": len(present)}
-
-
-def bounded_publish(note):
-    for i in range(80):
-        r = mcp("check", {"site": SITE}, timeout=300)
-        if r.get("done") is True:
-            errs = [f for f in r.get("findings", []) if isinstance(f, dict) and f.get("level") == "error"]
-            if errs:
-                log("  check finished with %d error(s); not publishing" % len(errs))
-                return False
-            break
-        time.sleep(3)
-    else:
-        log("  check did not finish in time; not publishing")
-        return False
-    r = mcp("publish", {"site": SITE, "note": note}, timeout=300)
-    log("  publish: " + json.dumps(r, ensure_ascii=False)[:300])
-    return bool(r.get("published", True))
-
-
 def main():
     if len(sys.argv) >= 5 and sys.argv[1] == "--capture-worker":
         _capture_worker(sys.argv[2], sys.argv[3], sys.argv[4])
         return
-    if not TOKEN:
-        log("ERROR: NORGAMER_MCP_TOKEN not set")
+    if not SYNC_TOKEN:
+        log("ERROR: NORGAMER_ADMIN_TOKEN not set")
         sys.exit(1)
     src = os.path.join(REPO_ROOT, "directory", "directory.json")
     if not os.path.exists(src):
         log("ERROR: %s not found" % src)
         sys.exit(1)
     entries = json.load(open(src)).get("entries", [])
-    log("NorGamer sync v3 | dry_run=%s | auto_publish=%s | max_new=%d | backfill=%s | llm=%s" % (
-        DRY_RUN, AUTO_PUBLISH, MAX_NEW, ",".join(BACKFILL_SLUGS) or "-",
+    log("NorGamer sync v4 | dry_run=%s | max_new=%d | backfill=%s | llm=%s" % (
+        DRY_RUN, MAX_NEW, ",".join(BACKFILL_SLUGS) or "-",
         "configured" if (LLM_API_KEY and LLM_BASE_URL) else "off (offline dictionary)"))
     log("directory.json has %d games" % len(entries))
 
@@ -1469,7 +1323,7 @@ def main():
             log("  ! backfill %s: not found" % slug)
             continue
         try:
-            item, tr = process_game(slug, e, cat, popular, fallback, summary)
+            item, tr = process_game(slug, e, cat, popular, fallback, summary, rebuilding=True)
             i18n_new[slug] = {"n": [tr["zh"].get("name") or e["name"], tr["zh-Hant"].get("name") or e["name"]],
                               "h": [tr["zh"]["headline"], tr["zh-Hant"]["headline"]]}
         except Exception as ex:
@@ -1530,36 +1384,10 @@ def main():
 
     save_state(imported_path, url_path, imported, play_urls)
 
-    if i18n_new:
-        try:
-            index_value, shards = load_i18n()
-            writes, info = plan_i18n_update(index_value, shards, i18n_new)
-            summary["i18n"] = {"added": info["added"], "updated": info["updated"],
-                               "changed_shards": sorted(writes.keys()), "rebalanced": info["rebalanced"],
-                               "entries": {s: i18n_new[s] for s in list(i18n_new)[:5]}}
-            if writes and not DRY_RUN:
-                mcp("data_put", {"site": SITE, "collection": "i18n",
-                                 "items": [{"key": k, "value": v} for k, v in writes.items()]})
-            log("i18n: +%d added, %d updated, shards %s%s%s" % (
-                len(info["added"]), len(info["updated"]), ",".join(sorted(writes.keys())) or "-",
-                " (rebalanced)" if info["rebalanced"] else "", " [dry run: not written]" if DRY_RUN else ""))
-        except Exception as ex:
-            log("  ! i18n update failed: " + str(ex)[:200])
-
-    try:
-        summary["catalog"] = sync_new_catalog()
-    except Exception as ex:
-        log("  ! catalog sync failed: " + str(ex)[:200])
-
-    if AUTO_PUBLISH and not DRY_RUN and (added or BACKFILL_SLUGS):
-        bounded_publish("GitHub Action v3: sync new games (video, screenshots, iframe, zh/zh-Hant)")
-    elif AUTO_PUBLISH and DRY_RUN:
-        log("auto_publish requested but dry run: publish skipped")
-
     log("DONE: %s %d new games. Total tracked: %d" % ("would add" if DRY_RUN else "added", added, len(imported)))
     log("SUMMARY " + json.dumps(summary, ensure_ascii=False))
-    if added and not DRY_RUN and not AUTO_PUBLISH:
-        log("NOTE: pages are written as ready drafts; publish on NorGamer to make them live.")
+    if summary["failed"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
