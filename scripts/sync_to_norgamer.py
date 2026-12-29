@@ -915,6 +915,288 @@ def clean_author(a):
     return a
 
 
+def replace_title(text, old, new):
+    """Replace an exact original title inside generated text."""
+    if isinstance(text, str) and old and new and old != new:
+        return text.replace(old, new)
+    return text
+
+
+# --- title cleanup
+_MODEL_VERSION = r"\d+(?:[.\-]\d+)*"
+
+_MODEL_NAME = (
+    r"(?:"
+    r"claude(?:[ \-]+(?:code|opus|sonnet|haiku|fable|mythos))?(?:[ \-]+(?:opus|sonnet|haiku|fable|mythos))?(?:[ \-]+" + _MODEL_VERSION + r")?"
+    r"|(?:opus|sonnet|haiku|fable|mythos)[ \-]+" + _MODEL_VERSION +
+    r"|(?:openai[ \-]+)?(?:chatgpt|gpt)(?:[ \-]*" + _MODEL_VERSION + r")?(?:[ \-]+(?:astra|sol|terra|luna|codex|mini|nano|pro|turbo))*"
+    r"|gpt[ \-]*" + _MODEL_VERSION + r"o"
+    r"|astra"
+    r"|(?:google[ \-]+)?gemini(?:[ \-]+" + _MODEL_VERSION + r")?(?:[ \-]+(?:pro|flash|ultra|neon|carbon|argon|hydrogen|lite|" + _MODEL_VERSION + r"))*"
+    r"|gemini[ \-]+" + _MODEL_VERSION + r"(?:[ \-]+(?:pro|flash|ultra|neon|carbon|argon|hydrogen|lite|high))*"
+    r"|codex|cursor|deepseek(?:[ \-]?[vr]?" + _MODEL_VERSION + r")?"
+    r"|grok(?:[ \-]+" + _MODEL_VERSION + r")?"
+    r"|glm(?:[ \-]*" + _MODEL_VERSION + r")?"
+    r"|kimi(?:[ \-]?k?" + _MODEL_VERSION + r")?"
+    r"|qwen(?:[ \-]*" + _MODEL_VERSION + r")?"
+    r")"
+)
+_ONE_MODEL_RE = re.compile(
+    r"(?:(?:made|built|created|generated)[ \t]+(?:with|by|using)[ \t]+|by[ \t]+|with[ \t]+|using[ \t]+|使用[ \t]*|用[ \t]*)?"
+    + _MODEL_NAME +
+    r"(?:[ \t]+(?:max|high|xhigh|ultra|medium|low|thinking|preview))?"
+    r"(?:[ \t]*\((?:max|high|xhigh|ultra|medium|low|thinking)\))?"
+    r"(?:[ \t]*(?:build|edition|version|版|版本)|[ \t]*(?:制作|製作|打造|生成|做的))?",
+    re.I | re.X,
+)
+_PLATFORM_RE = re.compile(
+    r"网页版|網頁版|网页游戏|網頁遊戲|在线版|線上版|浏览器版|瀏覽器版|浏览器游戏|瀏覽器遊戲|"
+    r"web[ \t]+version|web[ \t]+edition|browser[ \t]+version|browser[ \t]+edition|"
+    r"web[ \t]+game|browser[ \t]+game|free[ \t]+browser[ \t]+game|play[ \t]+online|html5[ \t]+version",
+    re.I | re.X,
+)
+
+
+def _single_model_tag(text):
+    text = text.strip()
+    if not text:
+        return False
+    if _ONE_MODEL_RE.fullmatch(text):
+        return True
+    # combinations such as "Codex - GPT-6.2 Astra Max"
+    parts = re.split(r"[ \t]+-[ \t]+", text)
+    if len(parts) == 2 and all(_ONE_MODEL_RE.fullmatch(p.strip()) for p in parts):
+        return True
+    return False
+
+
+def _is_model_tag(text):
+    parts = re.split(r"[ \t]*[;；+][ \t]*|[ \t]+(?:&|and|/)[ \t]+", text.strip())
+    return bool(parts) and all(_single_model_tag(p) for p in parts)
+
+
+_TITLE_SEP_RE = re.compile(r"[ \t]*[·•|｜][ \t]*|[ \t]+[—–-][ \t]+|[ \t]*[—–][ \t]+|[ \t]+[—–][ \t]*")
+
+
+def clean_title(title):
+    """Remove only trailing, explicitly separated model credits and platform tags.
+    Real subtitles and model names that are part of the game's name are kept."""
+    original = str(title or "")
+    t = original.strip()
+    for _ in range(6):
+        before = t
+        # Parenthesized or bracketed trailing tag.
+        m = re.search(r"[ \t]*[（(\[【]([^（）()\[\]【】]*(?:\([^()]*\)[^（）()\[\]【】]*)?)[）)\]】]$", t)
+        if m and m.start() > 0:
+            inner = m.group(1).strip()
+            if _is_model_tag(inner) or _PLATFORM_RE.fullmatch(inner):
+                t = t[:m.start()].rstrip()
+                continue
+            inner_parts = re.split(r"[ \t]*[·•][ \t]*", inner)
+            if len(inner_parts) == 2 and inner_parts[0].strip() and _is_model_tag(inner_parts[1]):
+                closing = t[-1]
+                lead = t[m.start():m.start(1)]
+                t = t[:m.start()] + lead + inner_parts[0].strip() + closing
+                continue
+        seps = list(_TITLE_SEP_RE.finditer(t))
+        if seps:
+            last = seps[-1]
+            head = t[:last.start()].rstrip()
+            tail = t[last.end():].strip()
+            if head:
+                if _is_model_tag(tail) or _PLATFORM_RE.fullmatch(tail):
+                    t = head
+                else:
+                    # A genre/platform label before a removed model credit, e.g. "浏览器 FPS".
+                    if original != t and re.fullmatch(r"(?:浏览器|瀏覽器)(?:[ \t]*[A-Za-z0-9]+)?(?:游戏|遊戲)?", tail):
+                        t = head
+        if t == before or not t:
+            break
+    return t or original
+
+AGGREGATOR_GITHUB_OWNERS = {
+    "chloemflowers", "ygx2378", "fengyiqicoder", "vibefin", "aigameshq",
+    "momozi1996", "jiachengliu", "ummydev", "jackchen-me", "xianyu110",
+}
+_AUTHOR_CACHE = {}
+
+
+def _valid_author(a):
+    a = str(a or "").strip()
+    if not a:
+        return ""
+    if a.lower() in ("unknown maker", "unknown", "unknown author", "anonymous", "none", "null",
+                     "n/a", "na", "-", "?", "未知", "未知作者", "匿名", "无名", "無名"):
+        return ""
+    # Some collected records put genre notes into the author field.
+    if len(a) > 80 or "\n" in a or re.search(r"https?://|游戏/可玩原型|遊戲/可玩原型", a, re.I):
+        return ""
+    return a
+
+
+def _github_repo(url):
+    try:
+        p = urlparse(str(url or ""))
+    except ValueError:
+        return None
+    h = (p.hostname or "").lower()
+    parts = [unquote(x) for x in p.path.split("/") if x]
+    if h in ("github.com", "www.github.com"):
+        if len(parts) >= 2 and parts[0].lower() not in (
+                "topics", "orgs", "features", "marketplace", "collections", "users", "sponsors", "settings", "apps"):
+            repo = (parts[0], re.sub(r"\.git$", "", parts[1]))
+        else:
+            return None
+    elif h.endswith(".github.io") and len(h.split(".")) == 3:
+        owner = h.split(".")[0]
+        repo = (owner, parts[0] if parts else owner + ".github.io")
+    else:
+        return None
+    if repo[0].lower() in AGGREGATOR_GITHUB_OWNERS or repo[1].lower().startswith("awesome"):
+        return None
+    return repo
+
+
+def _x_post(url):
+    try:
+        p = urlparse(str(url or ""))
+    except ValueError:
+        return None
+    if (p.hostname or "").lower() not in ("x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"):
+        return None
+    m = re.match(r"/([^/]+)/status(?:es)?/(\d+)", p.path)
+    return (m.group(1), m.group(2)) if m else None
+
+
+def _author_json(url):
+    if url in _AUTHOR_CACHE:
+        return _AUTHOR_CACHE[url]
+    data = None
+    try:
+        code, body, _ = http_get(url, timeout=10, max_bytes=1000000)
+        if code == 200 and body:
+            data = json.loads(body)
+    except Exception:
+        data = None
+    _AUTHOR_CACHE[url] = data
+    return data
+
+
+def x_author(url):
+    post = _x_post(url)
+    if not post:
+        return None
+    user, tid = post
+    d = _author_json("https://api.fxtwitter.com/%s/status/%s" % (quote(user, safe=""), tid))
+    name = handle = ""
+    text = ""
+    if isinstance(d, dict) and isinstance(d.get("tweet"), dict):
+        t = d["tweet"]
+        a = t.get("author") or {}
+        name, handle, text = a.get("name") or "", a.get("screen_name") or "", t.get("text") or ""
+    if not handle:
+        d = _author_json("https://api.vxtwitter.com/%s/status/%s" % (quote(user, safe=""), tid))
+        if isinstance(d, dict) and d.get("user_screen_name"):
+            name, handle, text = d.get("user_name") or "", d.get("user_screen_name") or "", d.get("text") or ""
+    if not handle or not re.fullmatch(r"[A-Za-z0-9_]{1,30}", str(handle)):
+        return None
+    # A post that only reshares someone else's game should not be credited as its creator.
+    if re.search(r"(?:made|built|created|developed) by @|(?:作者是|作者为|作者為)\s*@", text, re.I):
+        mentions = re.findall(r"(?:(?:made|built|created|developed) by|(?:作者是|作者为|作者為))\s*@([A-Za-z0-9_]+)", text, re.I)
+        if any(m.lower() != str(handle).lower() for m in mentions):
+            return {"third_party": True}
+    return {"author": handle, "author_handle": handle, "author_url": "https://x.com/" + handle}
+
+
+def github_author(repo):
+    if not repo:
+        return None
+    owner, name = repo
+    d = _author_json("https://api.github.com/repos/%s/%s" % (quote(owner, safe=""), quote(name, safe="")))
+    if not isinstance(d, dict):
+        d = None
+    if d and d.get("full_name"):
+        if d.get("fork"):
+            # Attribute a published fork only to its recorded original repository.
+            parent = d.get("parent") or {}
+            login = ((parent.get("owner") or {}).get("login") or "")
+            if login:
+                return {"author": login, "author_handle": login, "author_url": "https://github.com/" + login}
+            return None
+        login = ((d.get("owner") or {}).get("login") or "")
+        if login and login.lower() not in AGGREGATOR_GITHUB_OWNERS:
+            return {"author": login, "author_handle": login, "author_url": "https://github.com/" + login}
+    return None
+
+
+def github_author_from_record(repo):
+    """Use GitHub's recorded owner URL when its API is unavailable or rate-limited."""
+    if not repo:
+        return None
+    owner = repo[0]
+    if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})*", owner):
+        return None
+    api = "https://api.github.com/repos/%s/%s" % (quote(repo[0], safe=""), quote(repo[1], safe=""))
+    d = _AUTHOR_CACHE.get(api)
+    if isinstance(d, dict) and d.get("full_name"):
+        return None  # GitHub answered; do not override a fork or excluded owner.
+    return {"author": owner, "author_handle": owner, "author_url": "https://github.com/" + owner}
+
+
+def resolve_author(e):
+    empty = {"author": "", "author_handle": "", "author_url": ""}
+    raw = _valid_author(e.get("author"))
+    sources = [str(e.get(k) or "") for k in ("source", "upstream_page", "url")]
+    xurl = next((u for u in sources if _x_post(u)), "")
+    ghurl = next((u for u in [sources[0], sources[2], sources[1]] if _github_repo(u)), "")
+    ghinfo = _github_repo(ghurl) if ghurl else None
+
+    handle = _valid_author(e.get("author_handle")).lstrip("@")
+    author_url = str(e.get("author_url") or "").strip()
+    if author_url and not re.match(r"https?://", author_url, re.I):
+        author_url = ""
+
+    x = None
+    if xurl and not raw:
+        x = x_author(xurl)
+    if x and x.get("third_party"):
+        x = None
+
+    if raw:
+        name = raw[1:] if re.fullmatch(r"@[A-Za-z0-9_]{1,30}", raw) else raw
+        if not author_url and x:
+            candidates = {name.lstrip("@").lower(), handle.lower()} - {""}
+            if x["author_handle"].lower() in candidates:
+                handle = x["author_handle"]
+                author_url = x["author_url"]
+        if not author_url and xurl:
+            xu = _x_post(xurl)
+            if xu and re.fullmatch(r"[A-Za-z0-9_]{1,30}", xu[0]):
+                if name.lstrip("@").lower() == xu[0].lower():
+                    handle = xu[0]
+                    author_url = "https://x.com/" + xu[0]
+        if not author_url and ghinfo and name.lstrip("@").lower() == ghinfo[0].lower():
+            handle = ghinfo[0]
+            author_url = "https://github.com/" + ghinfo[0]
+        if not author_url and re.fullmatch(r"@[A-Za-z0-9_]{1,30}", raw) and xurl:
+            xu = _x_post(xurl)
+            if xu and xu[0].lower() == name.lower():
+                handle = xu[0]
+                author_url = "https://x.com/" + xu[0]
+        return {"author": name, "author_handle": handle or name, "author_url": author_url}
+
+    if x:
+        return dict(x)
+    # GitHub Pages identifies the account that publishes the game, even if the API is rate-limited.
+    for u in [sources[0], sources[2], sources[1]]:
+        repo = _github_repo(u)
+        if repo:
+            found = github_author(repo) or github_author_from_record(repo)
+            if found:
+                return found
+    return empty
+
+
 def offline_translate(entry):
     """Deterministic zh / zh-Hant text built from the directory entry."""
     name = entry["name"]
@@ -1455,7 +1737,9 @@ def upload_file(path, name, note):
 
 # ---------------------------------------------------------------- page payloads
 def build_pages(slug, e, media_urls, embed, related, tr):
-    name = e["name"]
+    if "author_handle" not in e:
+        e = prepare_entry(e)
+    name = clean_title(e["name"])
     headline, desc, body = english_texts(e)
     media = []
     shots = media_urls.get("screenshots", [])
@@ -1465,10 +1749,11 @@ def build_pages(slug, e, media_urls, embed, related, tr):
                       "alt": name + " gameplay clip", "sensitive": False})
     for i, s in enumerate(shots):
         media.append({"src": s, "thumb": s, "alt": "%s screenshot %d" % (name, i + 1), "sensitive": False})
-    author = clean_author(e.get("author")) or "unknown maker"
+    author = clean_author(e.get("author"))
     content = {
         "view": "game", "slug": slug, "name": name, "headline": headline,
-        "maker": author, "handle": author, "author_url": "",
+        "maker": author, "handle": (e.get("author_handle") or author) if author else "",
+        "author_url": (e.get("author_url") or "") if author else "",
         "cover": media_urls.get("cover", ""), "media": media,
         "views": "0", "plays": "0", "likes": "0",
         "play": e["url"], "play_host": host_of(e["url"]),
@@ -1492,13 +1777,15 @@ def build_pages(slug, e, media_urls, embed, related, tr):
                                            ("zh-Hant", "/zh-Hant", "game-zhhant.html", " – 線上暢玩 | NorGamer")):
         t = tr[lang]
         c = json.loads(json.dumps(content))
-        c["name"] = t.get("name") or name
-        c["headline"] = t["headline"]
+        translated_name = t.get("name") or name
+        c["name"] = clean_title(translated_name)
+        c["headline"] = clean_repeated_title(t["headline"], translated_name, c["name"])
         c["translation_of"] = "/game/" + slug
         pages.append({
             "site": SITE, "path": prefix + "/game/" + slug, "kind": "page", "template": template,
-            "title": (t.get("name") or name) + suffix, "description": t["description"],
-            "content": c, "body": t["body"], "status": "ready",
+            "title": c["name"] + suffix,
+            "description": replace_title(t["description"], translated_name, c["name"]),
+            "content": c, "body": replace_title(t["body"], translated_name, c["name"]), "status": "ready",
         })
     return pages
 
@@ -1548,7 +1835,24 @@ def site_game_pages():
     return en
 
 
+def prepare_entry(e):
+    """Clean display metadata without changing the slug or the upstream directory record."""
+    e = dict(e)
+    e["name"] = clean_title(e["name"])
+    info = resolve_author(e)
+    e.update(info)
+    return e
+
+
+def clean_repeated_title(text, old, new):
+    if not isinstance(text, str):
+        return text
+    text = replace_title(text, old, new)
+    return clean_title(text)
+
+
 def process_game(slug, e, cat, popular, fallback, summary, rebuilding=False):
+    e = prepare_entry(e)
     name = e["name"]
     url = e["url"]
     workdir = tempfile.mkdtemp(prefix="ng-" + slug[:30] + "-")
@@ -1597,6 +1901,10 @@ def process_game(slug, e, cat, popular, fallback, summary, rebuilding=False):
                         game.pop(k, None)
                 if not game["made_with"]:
                     game.pop("made_with", None)
+                # A rebuild must not erase an author that was previously verified.
+                if not game.get("author") and clean_author(previous.get("author")):
+                    for k in ("author", "author_handle", "author_url"):
+                        game.pop(k, None)
                 result = norgamer_api("POST", "/api/admin/games/upsert", {"game": game})
             else:
                 result = norgamer_api("POST", "/api/admin/games/upsert", {"game": game, "on_conflict": "skip"})
