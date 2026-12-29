@@ -2,8 +2,8 @@ name: Sync new games to NorGamer
 
 on:
   schedule:
-    # 30 min after the repo's daily auto-collect (UTC 16:00)
-    - cron: "30 16 * * *"
+    # Backup schedule, 20 min after each 6-hourly auto-collect (auto-collect also dispatches this workflow)
+    - cron: "20 */6 * * *"
   push:
     branches: [main]
     paths:
@@ -13,7 +13,7 @@ on:
       max_new:
         description: "Max new games to add in this run"
         required: false
-        default: "20"
+        default: "40"
         type: string
       dry_run:
         description: "Run the full pipeline but do not write to NorGamer or commit state"
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      MAX_NEW: ${{ inputs.max_new || '20' }}
+      MAX_NEW: ${{ inputs.max_new || '40' }}
       DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
       BACKFILL_SLUGS: ${{ inputs.backfill_slugs || '' }}
     steps:
@@ -48,9 +48,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install capture dependencies (Playwright Chromium, ffmpeg, Pillow, OpenCC)
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check -q playwright==1.49.1 pillow opencc-python-reimplemented
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.49.1
+
+      - name: Install capture dependencies (Playwright Chromium, ffmpeg)
         run: |
-          python -m pip install --disable-pip-version-check -q playwright==1.49.1 pillow opencc-python-reimplemented
           python -m playwright install --with-deps chromium
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg

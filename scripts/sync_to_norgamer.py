@@ -9,7 +9,7 @@ The worker publishes new games at the top of /new and invalidates the site cache
 
 Environment:
   NORGAMER_ADMIN_TOKEN  Bearer token for the standalone NorGamer sync API (required)
-  MAX_NEW               max new games per run (default 20)
+  MAX_NEW               max new games per run (default 40)
   DRY_RUN=1             build everything, print a summary, write nothing anywhere
   BACKFILL_SLUGS        comma separated existing slugs to rebuild
   LLM_API_KEY, LLM_BASE_URL, LLM_MODEL   optional OpenAI-compatible translation LLM
@@ -47,7 +47,7 @@ def _flag(name):
     return str(os.environ.get(name, "")).strip().lower() in ("1", "true", "yes", "on")
 
 
-MAX_NEW = _int_env("MAX_NEW", 20)
+MAX_NEW = _int_env("MAX_NEW", 40)
 DRY_RUN = _flag("DRY_RUN")
 BACKFILL_SLUGS = [s.strip().strip("/") for s in os.environ.get("BACKFILL_SLUGS", "").split(",") if s.strip()]
 CAPTURE = os.environ.get("CAPTURE", "1") != "0"
@@ -359,15 +359,45 @@ def _capture_worker(url, workdir, out_json):
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist",
-                                              "--autoplay-policy=no-user-gesture-required", "--mute-audio"])
+                                              "--autoplay-policy=no-user-gesture-required", "--mute-audio",
+                                              "--disable-blink-features=AutomationControlled"])
             ctx = browser.new_context(viewport={"width": 1280, "height": 720}, user_agent=UA,
+                                      locale="en-US",
+                                      extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
                                       record_video_dir=vdir, record_video_size={"width": 1280, "height": 720})
+            ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
             page = ctx.new_page()
             t0 = time.time()
+            resp = None
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                resp = page.goto(url, wait_until="domcontentloaded", timeout=25000)
             except Exception as ex:
                 result["reason"] = "goto failed: " + str(ex)[:80]
+            status = resp.status if resp is not None else 0
+            result["status"] = status
+            blocked = ""
+            if status in (401, 403, 429, 503):
+                blocked = "http %d" % status
+            else:
+                try:
+                    title = (page.title() or "").lower()
+                except Exception:
+                    title = ""
+                try:
+                    head = (page.content() or "")[:20000].lower()
+                except Exception:
+                    head = ""
+                if any(k in title for k in ("attention required", "just a moment", "access denied")) or \
+                        ("challenge-platform" in head and "cf-" in head) or "cf-error-details" in head:
+                    blocked = "cloudflare challenge"
+            if blocked:
+                # Never screenshot a Cloudflare / error page: report blocked so fallbacks run.
+                result["blocked"] = True
+                result["reason"] = "blocked: " + blocked
+                ctx.close()
+                browser.close()
+                json.dump(result, open(out_json, "w"))
+                return
             page.wait_for_timeout(5000)
             shots = []
 
@@ -421,7 +451,167 @@ def _capture_worker(url, workdir, out_json):
     json.dump(result, open(out_json, "w"))
 
 
-def build_media(slug, name, play_url, html, final_url, workdir):
+# ---------------------------------------------------------------- cover fallbacks
+PLACEHOLDER_RE = re.compile(r"norgamer[\s_-]*studio|placeholder|default[-_]?(cover|thumb|og)|/logo[^/]*\.(png|jpe?g|webp|svg)", re.I)
+
+
+def is_placeholder_url(u):
+    return bool(u) and bool(PLACEHOLDER_RE.search(u))
+
+
+def looks_like_cloudflare_image(path):
+    """Cloudflare block pages are mostly white/flat with a small orange logo; reject flat near-white images."""
+    try:
+        from PIL import Image
+        im = Image.open(path).convert("RGB").resize((64, 36))
+        px = list(im.getdata())
+        white = sum(1 for r, g, b in px if r > 235 and g > 235 and b > 235) / len(px)
+        colors = len(set((r // 16, g // 16, b // 16) for r, g, b in px))
+        return white > 0.80 and colors < 40
+    except Exception:
+        return False
+
+
+def save_cover_candidate(url, dest_base):
+    """Download an image URL and return a local raster path if it is a usable cover, else ''."""
+    if not url or not url.startswith("http") or is_placeholder_url(url):
+        return ""
+    ok, ctype = http_download(url, dest_base, timeout=30, max_bytes=15 * 1024 * 1024)
+    if not ok:
+        return ""
+    try:
+        from PIL import Image
+        im = Image.open(dest_base)
+        if im.width < 320 or im.height < 180:
+            return ""
+        if im.width / max(1, im.height) > 3.2:
+            return ""
+    except Exception:
+        return ""
+    if looks_like_cloudflare_image(dest_base):
+        return ""
+    return dest_base
+
+
+def x_status_media(url):
+    """Image URLs from a public X post via fxtwitter / vxtwitter (photos, video thumbnails)."""
+    m = re.search(r"(?:x|twitter|fxtwitter|vxtwitter)\.com/[^/]+/status/(\d+)", url or "")
+    if not m:
+        return []
+    sid = m.group(1)
+    out = []
+    for api in ("https://api.fxtwitter.com/status/" + sid, "https://api.vxtwitter.com/Twitter/status/" + sid):
+        code, body, _ = http_get(api, timeout=20, max_bytes=2000000)
+        if code != 200 or not body:
+            continue
+        try:
+            d = json.loads(body)
+        except Exception:
+            continue
+        tweet = d.get("tweet") if isinstance(d.get("tweet"), dict) else d
+        media = tweet.get("media") or {}
+        if isinstance(media, dict):
+            for p in media.get("photos") or []:
+                if isinstance(p, dict) and p.get("url"):
+                    out.append(p["url"])
+            for v in media.get("videos") or []:
+                if isinstance(v, dict) and v.get("thumbnail_url"):
+                    out.append(v["thumbnail_url"])
+            for a in media.get("all") or []:
+                if isinstance(a, dict):
+                    if a.get("type") == "photo" and a.get("url"):
+                        out.append(a["url"])
+                    elif a.get("thumbnail_url"):
+                        out.append(a["thumbnail_url"])
+        for p in tweet.get("mediaURLs") or []:
+            if isinstance(p, str) and re.search(r"\.(jpe?g|png|webp)", p, re.I):
+                out.append(p)
+        if out:
+            break
+    seen, uniq = set(), []
+    for u in out:
+        if u not in seen:
+            seen.add(u)
+            uniq.append(u)
+    return uniq
+
+
+def page_preview_images(url):
+    """og:image / twitter:image / JSON-LD image from a public page (upstream detail page etc.)."""
+    if not url or not url.startswith("http"):
+        return []
+    code, body, final = http_get(url, timeout=20)
+    if code != 200 or not body:
+        return []
+    out = []
+    og = absolutize(meta_content(body, ["og:image", "og:image:url", "twitter:image", "twitter:image:src"]), final)
+    if og:
+        out.append(og)
+    for b in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)<\/script>', body, re.S):
+        try:
+            d = json.loads(b)
+        except Exception:
+            continue
+        ds = d if isinstance(d, list) else [d]
+        for x in ds:
+            if not isinstance(x, dict):
+                continue
+            imgs = x.get("image") or []
+            if isinstance(imgs, str):
+                imgs = [imgs]
+            for i in imgs:
+                if isinstance(i, dict):
+                    i = i.get("url", "")
+                if isinstance(i, str) and i:
+                    out.append(absolutize(i, final))
+    m = re.match(r"(https://astra-games\.ycombinator\.com/g/[A-Za-z0-9_-]+)", url)
+    if m:
+        out.insert(0, m.group(1) + "/card.png")
+    # prefer real covers over thumbnails
+    out = sorted(dict.fromkeys(out), key=lambda u: (0 if "/covers/" in u or "-cover." in u or "card.png" in u else 1))
+    return out
+
+
+def fallback_cover(slug, e, play_url, workdir, notes):
+    """Find a real cover when capture/play-page media failed.
+    Order: upstream_cover -> source post/page (X via fxtwitter, upstream detail og:image) -> play URL og:image."""
+    raw_dir = os.path.join(workdir, "fallback")
+    os.makedirs(raw_dir, exist_ok=True)
+    candidates = []
+    up = (e.get("upstream_cover") or "").strip()
+    if up:
+        candidates.append(("upstream_cover", up))
+    source = (e.get("source") or "").strip()
+    page = (e.get("upstream_page") or "").strip()
+    for s in (source, page):
+        if not s:
+            continue
+        if re.search(r"(?:x|twitter)\.com/[^/]+/status/\d+", s):
+            for u in x_status_media(s):
+                candidates.append(("x post media", u))
+        else:
+            for u in page_preview_images(s):
+                candidates.append(("source page preview", u))
+    for u in page_preview_images(play_url):
+        candidates.append(("play page preview", u))
+    tried = set()
+    for i, (why, u) in enumerate(candidates):
+        if u in tried:
+            continue
+        tried.add(u)
+        local = save_cover_candidate(u, os.path.join(raw_dir, "cand-%d.bin" % i))
+        if not local:
+            continue
+        w = to_webp(local, os.path.join(workdir, slug + "-fb.webp"), max_width=960)
+        if w:
+            notes.append("cover fallback: %s (%s)" % (why, u[:120]))
+            return w
+    notes.append("cover fallback: none of %d candidates usable" % len(tried))
+    return ""
+
+
+
+def build_media(slug, name, play_url, html, final_url, workdir, entry=None):
     """Local files: cover, screenshots[], video, notes."""
     media = {"cover": "", "screenshots": [], "video": "", "notes": []}
     raw_dir = os.path.join(workdir, "raw")
@@ -517,6 +707,14 @@ def build_media(slug, name, play_url, html, final_url, workdir):
             media["cover"] = c
     if not media["cover"] and shots:
         media["cover"] = shots[0]
+    if cap.get("blocked"):
+        media["notes"].append("play page blocked the capture (%s)" % str(cap.get("reason", ""))[:60])
+    if not media["cover"]:
+        fb = fallback_cover(slug, entry or {}, play_url, workdir, media["notes"])
+        if fb:
+            media["cover"] = fb
+            if fb not in media["screenshots"]:
+                media["screenshots"] = [fb] + media["screenshots"]
     return media
 
 
@@ -1041,6 +1239,8 @@ def game_payload(slug, e, pages):
             video = item.get("src") or ""
         media.append(item)
     cover = norm_media(ce.get("cover") or "")
+    if is_placeholder_url(cover):
+        cover = ""
     hd = norm_media(ce.get("hd_video") or "")
     text = " ".join([str(e.get("model") or ""), he, en.get("body") or ""])
     models = [name for name, pattern in MODEL_PATTERNS if re.search(pattern, text, re.I)]
@@ -1188,7 +1388,7 @@ def process_game(slug, e, cat, popular, fallback, summary, rebuilding=False):
             st, html, final_url = 0, "", url
         embed_state, _ = probe_embed(url)
         embed = url if embed_state == "ok" else ""
-        media = build_media(slug, name, url, html if st == 200 else "", final_url, workdir)
+        media = build_media(slug, name, url, html if st == 200 else "", final_url, workdir, entry=e)
         media_urls = {"cover": "", "screenshots": [], "video": ""}
         if media["cover"]:
             media_urls["cover"] = upload_file(media["cover"], slug + ".webp", "NorGamer cover: " + name[:60])
@@ -1362,7 +1562,13 @@ def main():
         try:
             st, html, _ = http_get(url, timeout=15)
             if st != 200 or not is_playable(html):
-                continue
+                # chatgpt.site hosts often answer datacenter IPs with a Cloudflare 403 although the
+                # game is live; entries come from curated directories, so keep them and rely on
+                # cover fallbacks instead of silently dropping the game.
+                if not (host.endswith(".chatgpt.site") and st in (403, 429, 503)):
+                    summary["skipped_unplayable"] = summary.get("skipped_unplayable", 0) + 1
+                    continue
+                summary["cloudflare_blocked_kept"] = summary.get("cloudflare_blocked_kept", 0) + 1
         except Exception:
             continue
         try:

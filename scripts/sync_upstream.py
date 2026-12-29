@@ -500,7 +500,8 @@ def parse_vibegamer_detail(text, detail_url, fallback_name=""):
         genre = "、".join(genres) if isinstance(genres, list) else str(genres)
         return {"name": clean(d.get("name") or fallback_name), "url": play,
                 "author": clean(author), "source": detail_url,
-                "upstream": "vibegamer.io", "genre_hint": clean(genre)}
+                "upstream": "vibegamer.io", "genre_hint": clean(genre),
+                "upstream_cover": vibegamer_detail_cover(d)}
     return None
 
 
@@ -577,6 +578,255 @@ document.querySelectorAll('.card').forEach(c=>{{c.style.display=(u==='all'||c.da
 </script></body></html>'''
 
 
+
+# ---------- 新增发现源（2026-12-29）----------
+# 1) vibegamer.io 公开网格接口 /api/grid：模型页结构化数据只列前 100 款，
+#    页面上的「Show more」按钮实际调用该接口，可翻完该模型的全部游戏（Astra 实测 178 款）。
+# 2) Neon Gamewall（neongamewall.com）：sitemap 列出全部 /game/ 页面，详情页 VideoGame JSON-LD
+#    给出真实试玩直链、作者、X 原帖和 1200x675 封面；按页面「AI BUILD CREDIT」判断所用模型。
+# 3) YC Astra Games（astra-games.ycombinator.com，仅 Astra 仓库）：?kind=games&sort=new 列表页
+#    内嵌 JSON，直接给出 playUrl、作者、X 原帖；封面用稳定的 /g/<slug>/card.png。
+import concurrent.futures
+
+NEON_SITEMAP = "https://neongamewall.com/sitemap.xml"
+YC_ASTRA_LIST = "https://astra-games.ycombinator.com/?kind=games&sort=new"
+BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                            "(KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+              "Accept-Language": "en-US,en;q=0.9"}
+NON_PLAY_HOSTS = re.compile(r"(^|\.)(x\.com|twitter\.com|github\.com|neongamewall\.com|youtube\.com|youtu\.be|"
+                            r"vibegamer\.io)$")
+MODEL_CREDIT_RE = {
+    "astra": re.compile(r"GPT[- ]?6\.3(?!\d)|Astra\s*6\.3|6\.3\s*Astra", re.I),
+    "fable": re.compile(r"Fable\s*5\.2", re.I),
+}
+
+
+def fetch_browser(url, max_bytes=4000000, retries=3):
+    for i in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=BROWSER_UA)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read(max_bytes).decode("utf-8", "ignore")
+        except Exception:
+            if i < retries - 1:
+                time.sleep(2 * (i + 1))
+    log(f"  读取失败 {url}")
+    return None
+
+
+def fetch_many(urls, workers=6, getter=None):
+    getter = getter or fetch_web
+    out = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(getter, u): u for u in urls}
+        for f in concurrent.futures.as_completed(futs):
+            try:
+                out[futs[f]] = f.result()
+            except Exception:
+                out[futs[f]] = None
+    return out
+
+
+def _is_videogame(d):
+    t = d.get("@type") if isinstance(d, dict) else None
+    return t == "VideoGame" or (isinstance(t, list) and "VideoGame" in t)
+
+
+def _host(u):
+    try:
+        return urllib.parse.urlparse(u).netloc.lower()
+    except Exception:
+        return ""
+
+
+def pick_play_url(cands):
+    for c in cands:
+        if isinstance(c, str) and c.startswith("http") and not NON_PLAY_HOSTS.search(_host(c)):
+            return c.strip()
+    return ""
+
+
+def yc_card_url(page_url):
+    m = re.match(r"https://astra-games\.ycombinator\.com/g/([A-Za-z0-9_-]+)", page_url or "")
+    return f"https://astra-games.ycombinator.com/g/{m.group(1)}/card.png" if m else ""
+
+
+def resolve_directory_link(url):
+    """目录页（YC Astra Games 详情页）不是游戏本体：解析出其中的 playUrl。"""
+    if "astra-games.ycombinator.com/g/" not in url:
+        return url, ""
+    text = fetch_browser(url)
+    cover = yc_card_url(url)
+    if text:
+        for pj in _data_page_json(text):
+            item = ((pj.get("props") or {}).get("game") or {}).get("item") or {}
+            play = item.get("playUrl") or ""
+            if isinstance(play, str) and play.startswith("http") and not NON_PLAY_HOSTS.search(_host(play)):
+                return play, cover
+    return "", cover
+
+
+def _data_page_json(text):
+    out = []
+    for m in re.finditer(r'data-page="([^"]*)"', text):
+        try:
+            out.append(json.loads(html.unescape(m.group(1))))
+        except Exception:
+            pass
+    return out
+
+
+def vibegamer_detail_cover(d):
+    imgs = d.get("image") or []
+    if isinstance(imgs, str):
+        imgs = [imgs]
+    imgs = [i for i in imgs if isinstance(i, str) and i.startswith("http")]
+    for pref in ("-cover.", "-thumb."):
+        for i in imgs:
+            if pref in i:
+                return i
+    return imgs[0] if imgs else ""
+
+
+def collect_vibegamer_grid(key):
+    """通过 /api/grid 翻页拿某模型的全部游戏卡片（slug + thumbnailUrl）。"""
+    cards, offset, total = [], 0, None
+    while offset < 2000:
+        url = ("https://vibegamer.io/api/grid?kind=model&key=%s&locale=en&offset=%d"
+               % (urllib.parse.quote(key), offset))
+        text = fetch_web(url, max_bytes=2000000)
+        if not text:
+            break
+        try:
+            data = json.loads(text)
+        except Exception:
+            break
+        batch = data.get("cards") or []
+        total = data.get("total", total)
+        if not batch:
+            break
+        cards.extend(batch)
+        offset += len(batch)
+        if total is not None and offset >= int(total):
+            break
+        time.sleep(0.3)
+    seen, out = set(), []
+    for c in cards:
+        slug = c.get("slug")
+        if slug and slug not in seen:
+            seen.add(slug)
+            out.append(c)
+    log(f"  /api/grid {key}: {len(out)} 张卡片（total={total}）")
+    return out
+
+
+def collect_vibegamer_details(index):
+    """并发读取 vibegamer 详情页，返回带 upstream_cover 的条目。index: [{detail_url,name,cover?}]"""
+    texts = fetch_many([it["detail_url"] for it in index], workers=6)
+    items = []
+    for it in index:
+        text = texts.get(it["detail_url"])
+        parsed = parse_vibegamer_detail(text, it["detail_url"], it.get("name", "")) if text else None
+        if parsed:
+            if not parsed.get("upstream_cover") and it.get("cover"):
+                parsed["upstream_cover"] = it["cover"]
+            items.append(parsed)
+    return items
+
+
+def collect_neon_gamewall(model):
+    """Neon Gamewall：sitemap -> 全部游戏页 -> 按 AI BUILD CREDIT 过滤模型。"""
+    sm = fetch_browser(NEON_SITEMAP, max_bytes=5000000)
+    if not sm:
+        return []
+    pages = sorted(set(re.findall(r"<loc>\s*(https://neongamewall\.com/game/[^<\s/]+)\s*</loc>", sm)))
+    log(f"  Neon Gamewall sitemap：{len(pages)} 个游戏页")
+    texts = fetch_many(pages, workers=8, getter=fetch_browser)
+    rx = MODEL_CREDIT_RE[model]
+    out = []
+    for page in pages:
+        text = texts.get(page)
+        if not text:
+            continue
+        vg = None
+        for b in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)<\/script>', text, re.S):
+            try:
+                d = json.loads(b)
+            except Exception:
+                continue
+            if _is_videogame(d):
+                vg = d
+                break
+        if not vg:
+            continue
+        body = re.sub(r"<script.*?<\/script>", "", text, flags=re.S)
+        body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+        body = re.sub(r"\s+", " ", body)
+        m = re.search(r"AI BUILD CREDIT(.{0,400}?)(?:ON THE WALL SINCE|$)", body)
+        credit = m.group(1) if m else ""
+        if not rx.search(credit):
+            continue
+        same = vg.get("sameAs") or []
+        if isinstance(same, str):
+            same = [same]
+        offers = vg.get("offers") if isinstance(vg.get("offers"), dict) else {}
+        play = pick_play_url([offers.get("url", "")] + list(same))
+        cover = ""
+        imgs = vg.get("image") or []
+        if isinstance(imgs, str):
+            imgs = [imgs]
+        for pref in ("/covers/", "/thumbs/"):
+            cover = next((i for i in imgs if isinstance(i, str) and pref in i), "")
+            if cover:
+                break
+        if not play:
+            continue
+        resolved, yc_cover = resolve_directory_link(play)
+        if not resolved:
+            continue
+        if resolved != play:
+            cover = cover or yc_cover
+        play = resolved
+        xpost = next((s for s in same if isinstance(s, str) and re.search(r"(x|twitter)\.com/.+/status/\d+", s)), "")
+        author = vg.get("creator") or vg.get("author") or {}
+        author = author.get("name", "") if isinstance(author, dict) else str(author)
+        genres = vg.get("genre") or ""
+        genre = "、".join(genres) if isinstance(genres, list) else str(genres)
+        out.append({"name": clean(str(vg.get("name") or "")), "url": play, "author": clean(author),
+                    "source": xpost or page, "upstream": "neongamewall.com",
+                    "genre_hint": clean(genre), "upstream_cover": cover,
+                    "upstream_page": page})
+    return out
+
+
+def collect_yc_astra():
+    """YC Astra Games 最新游戏列表（仅 kind=game 且有 playUrl 的条目）。"""
+    text = fetch_browser(YC_ASTRA_LIST)
+    if not text:
+        return []
+    items = []
+    for pj in _data_page_json(text):
+        items = (pj.get("props") or {}).get("items") or []
+        if items:
+            break
+    out = []
+    for it in items:
+        if not isinstance(it, dict) or it.get("kind") != "game":
+            continue
+        play = it.get("playUrl") or ""
+        if not isinstance(play, str) or not play.startswith("http") or NON_PLAY_HOSTS.search(_host(play)):
+            continue
+        page = "https://astra-games.ycombinator.com" + str(it.get("pagePath") or "")
+        xpost = it.get("xPostUrl") or ""
+        out.append({"name": clean(str(it.get("title") or "")), "url": play,
+                    "author": clean(str(it.get("makerName") or it.get("creatorName") or "")),
+                    "source": xpost if isinstance(xpost, str) and xpost.startswith("http") else page,
+                    "upstream": "astra-games.ycombinator.com",
+                    "genre_hint": "", "model": "GPT-6.3 Astra",
+                    "upstream_cover": yc_card_url(page), "upstream_page": page})
+    return out
+
+
 def main():
     log("=== 多上游游戏清单同步开始 ===")
     all_items = []
@@ -617,18 +867,16 @@ def main():
             break
         log(f"  该页仅 {len(idx)} 个游戏入口，跳过")
     log(f"  最终入口：{chosen_entry or '无'}，共 {len(vibe_index)} 个详情页")
-    for i, it in enumerate(vibe_index, 1):
-        detail_text = fetch_web(it["detail_url"], max_bytes=250000)
-        parsed = (parse_vibegamer_detail(detail_text, it["detail_url"], it["name"])
-                  if detail_text else None)
-        if parsed:
-            vibe_items.append(parsed)
-        if i % 10 == 0:
-            log(f"  已读取 {i}/{len(vibe_index)} 个详情页")
-        time.sleep(0.2)
+    vibe_items = collect_vibegamer_details(vibe_index)
     src_stats["vibegamer.io"] = len(vibe_items)
     log(f"  解析 {len(vibe_items)} 条")
     all_items.extend(vibe_items)
+
+    log("读取上游 neongamewall.com ...")
+    neon_items = collect_neon_gamewall("fable")
+    src_stats["neongamewall.com"] = len(neon_items)
+    log(f"  解析 {len(neon_items)} 条")
+    all_items.extend(neon_items)
 
     # 按规范化 URL 去重（优先保留有 source 的记录）
     dedup = {}
@@ -636,8 +884,17 @@ def main():
         key = norm_url(it["url"])
         if not key:
             continue
-        if key not in dedup or (it.get("source") and not dedup[key].get("source")):
+        prev = dedup.get(key)
+        if prev is None:
             dedup[key] = it
+            continue
+        if it.get("source") and not prev.get("source"):
+            # 换成带 source 的记录，但保留已有封面
+            if prev.get("upstream_cover") and not it.get("upstream_cover"):
+                it["upstream_cover"] = prev["upstream_cover"]
+            dedup[key] = it
+        elif it.get("upstream_cover") and not prev.get("upstream_cover"):
+            prev["upstream_cover"] = it["upstream_cover"]
     entries = list(dedup.values())
     # 上游优先排序：有 source 的靠前，再按上游顺序
     up_order = {f"{o}/{r}": i for i, (o, r, _) in enumerate(UPSTREAMS)}
@@ -660,7 +917,7 @@ def main():
             old = json.load(open(DATA, encoding="utf-8"))
         except Exception:
             pass
-    sig = lambda es: [(e.get("name"), e.get("url")) for e in es]
+    sig = lambda es: [(e.get("name"), e.get("url"), e.get("upstream_cover") or "") for e in es]
     if old and sig(old.get("entries", [])) == sig(entries):
         log("目录无变化，无需提交")
         return 0

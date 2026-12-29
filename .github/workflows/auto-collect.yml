@@ -2,11 +2,13 @@ name: Daily Sync Fable 5.2 Games
 
 on:
   schedule:
-    - cron: "0 16 * * *"
+    # every 6 hours (UTC); the NorGamer sync is dispatched at the end of this job
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   collect:
@@ -37,3 +39,12 @@ jobs:
           else
             echo "Directory unchanged today"
           fi
+
+      - name: Dispatch NorGamer sync
+        # Commits pushed with the default GITHUB_TOKEN do not trigger on-push workflows,
+        # so explicitly dispatch the sync workflow after every collection run.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run sync-to-norgamer.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          echo "Dispatched sync-to-norgamer.yml"
