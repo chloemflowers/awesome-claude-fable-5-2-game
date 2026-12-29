@@ -25,7 +25,7 @@ import sys
 import tempfile
 import time
 import unicodedata
-from urllib.parse import urljoin, urlparse, quote
+from urllib.parse import urljoin, urlparse, quote, parse_qsl, urlencode, unquote
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NORGAMER_URL = "https://norgamer.com"
@@ -139,15 +139,39 @@ def slugify(name, url=""):
     return s[:55].strip('-') or ("game-" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:8])
 
 
+TRACKING_PARAMS = {"fbclid", "gclid", "dclid", "msclkid", "yclid", "igshid", "mc_cid", "mc_eid",
+                   "ref", "ref_src", "referrer", "source", "src", "si", "feature", "_ga", "_gl", "spm"}
+
+
 def norm_url(u):
+    """Canonical key for a play URL: ignores scheme, www, trailing slash, fragments,
+    tracking parameters and query order, so the same game is recognised across sources."""
     try:
-        p = urlparse(u.strip())
-        if not p.netloc:
+        u = str(u or "").strip()
+        if not u:
             return ""
-        h = p.netloc.lower().replace("www.", "")
-        path = p.path.rstrip("/").lower()
-        q = p.query.lower()
-        return h + path + ("?" + q if q and len(q) < 60 else "")
+        if u.startswith("//"):
+            u = "https:" + u
+        elif not re.match(r"^[a-z][a-z0-9+.-]*://", u, re.I):
+            u = "https://" + u
+        p = urlparse(u)
+        h = (p.hostname or "").lower().rstrip(".")
+        if h.startswith("www."):
+            h = h[4:]
+        if not h:
+            return ""
+        if p.port and p.port not in (80, 443):
+            h += ":%d" % p.port
+        path = unquote(p.path or "")
+        path = re.sub(r"/(?:index\.html?)?$", "", path, flags=re.I).rstrip("/").lower()
+        q = []
+        for k, v in parse_qsl(p.query, keep_blank_values=False):
+            kl = k.strip().lower()
+            if kl.startswith("utm_") or kl in TRACKING_PARAMS:
+                continue
+            q.append((kl, v))
+        q.sort()
+        return h + path + ("?" + urlencode(q) if q else "")
     except Exception:
         return ""
 
@@ -459,6 +483,58 @@ def is_placeholder_url(u):
     return bool(u) and bool(PLACEHOLDER_RE.search(u))
 
 
+GITHUB_CARD_HOSTS = ("opengraph.githubassets.com", "repository-images.githubusercontent.com",
+                     "github.githubassets.com", "socialify.git.ci")
+
+
+def is_github_card_url(u):
+    """GitHub repository social preview cards (repo name, Contributors/Issues/Stars/Forks) are not gameplay."""
+    try:
+        host = (urlparse(str(u or "")).hostname or "").lower()
+    except Exception:
+        return False
+    return any(host == h or host.endswith("." + h) for h in GITHUB_CARD_HOSTS)
+
+
+def looks_like_github_card(path):
+    """Detect the GitHub repository preview card layout: 2:1 canvas, near-white background,
+    dark repo title, grey description lines and the thin yellow/red accent bar at the bottom."""
+    try:
+        from PIL import Image
+        im = Image.open(path).convert("RGB")
+        ratio = im.width / max(1, im.height)
+        if not (1.9 <= ratio <= 2.1):
+            return False
+        sm = im.resize((200, 100))
+        px = sm.load()
+        white = sum(1 for y in range(100) for x in range(200)
+                    if min(px[x, y]) > 235) / 20000.0
+        if white < 0.55:
+            return False
+        # accent bar: GitHub cards end in a saturated colour strip (language colour) across the width
+        import colorsys
+        bar = 0
+        for y in range(94, 100):
+            c = 0
+            for x in range(200):
+                r, g, b = px[x, y]
+                _h, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+                if sat > 0.35 and val > 0.35:
+                    c += 1
+            bar = max(bar, c)
+        if bar < 150:
+            return False
+        # dark text block in the upper-left half (owner/repo title)
+        dark = sum(1 for y in range(15, 50) for x in range(5, 120) if max(px[x, y]) < 90)
+        return dark >= 8
+    except Exception:
+        return False
+
+
+def is_github_card(path, url=""):
+    return is_github_card_url(url) or looks_like_github_card(path)
+
+
 def looks_like_cloudflare_image(path):
     """Cloudflare block pages are mostly white/flat with a small orange logo; reject flat near-white images."""
     try:
@@ -474,7 +550,7 @@ def looks_like_cloudflare_image(path):
 
 def save_cover_candidate(url, dest_base):
     """Download an image URL and return a local raster path if it is a usable cover, else ''."""
-    if not url or not url.startswith("http") or is_placeholder_url(url):
+    if not url or not url.startswith("http") or is_placeholder_url(url) or is_github_card_url(url):
         return ""
     ok, ctype = http_download(url, dest_base, timeout=30, max_bytes=15 * 1024 * 1024)
     if not ok:
@@ -489,6 +565,8 @@ def save_cover_candidate(url, dest_base):
     except Exception:
         return ""
     if looks_like_cloudflare_image(dest_base):
+        return ""
+    if looks_like_github_card(dest_base):
         return ""
     return dest_base
 
@@ -647,6 +725,9 @@ def build_media(slug, name, play_url, html, final_url, workdir, entry=None):
     for i, u in enumerate(([og_img] if og_img else []) + page_imgs):
         if not u.startswith("http"):
             continue
+        if is_github_card_url(u):
+            media["notes"].append("rejected GitHub repository preview card: " + u[:100])
+            continue
         ip = os.path.join(raw_dir, "source-img-%d.bin" % i)
         ok, ctype = http_download(u, ip, timeout=30, max_bytes=15 * 1024 * 1024)
         if ok:
@@ -654,6 +735,9 @@ def build_media(slug, name, play_url, html, final_url, workdir, entry=None):
                 from PIL import Image
                 im = Image.open(ip)
                 if im.width >= 320 and im.height >= 180:
+                    if looks_like_github_card(ip):
+                        media["notes"].append("rejected GitHub repository preview card: " + u[:100])
+                        continue
                     source_images.append(ip)
                     if u == og_img:
                         og_saved = True
@@ -1221,6 +1305,88 @@ MODEL_PATTERNS = [
 ]
 
 
+# Which NorGamer "made with" topic this repository is about. Used only when the upstream
+# record does not name a model and the record comes from a source dedicated to that model.
+REPO_MODEL = "gpt-6-3-astra" if "astra" in os.path.basename(REPO_ROOT).lower() else (
+    "claude-fable-5-2" if "fable" in os.path.basename(REPO_ROOT).lower() else "")
+
+# Sources whose every entry is curated for this repo's model (no per-entry model field).
+REPO_MODEL_SOURCES = {
+    "gpt-6-3-astra": {"flowith-ai", "momozi1996", "fengyiqicoder", "jackchen-me", "vibegamer.io",
+                      "neongamewall.com", "astra-games.ycombinator.com"},
+    # The Fable repo also mirrors multi-model lists (ygx2378, VibeFin/awesome-opus-5.5-games),
+    # so only lists dedicated to Claude Fable 5.2 imply that model.
+    "claude-fable-5-2": {"fengyiqicoder", "xianyu110", "ummydev", "neongamewall.com"},
+}
+
+MADE_WITH_RULES = [
+    ("gpt-6-3-astra", r"gpt[ _-]?6[._ -]?3(?!\d)|astra[ _-]?6[._ -]?3|6[._ -]?3[ _-]?astra"),
+    ("claude-fable-5-2", r"fable[ _-]?5[._ -]?2"),
+    ("claude-opus-5-5", r"opus[ _-]?5[._ -]?5(?!\d)"),
+    ("claude-5-1", r"claude[ _-]?(?:(?:fable|opus|sonnet|haiku|code)[ _-]?)?5[._ -]?1(?!\d)|fable[ _-]?5[._ -]?1(?!\d)"),
+    ("gemini", r"\bgemini\b"),
+    ("codex", r"\bcodex\b"),
+]
+
+_VIBEFIN_MODELS = None
+
+
+def vibefin_models():
+    """play-url key -> made_with tag in VibeFin/awesome-opus-5.5-games (mixed Opus 5.5 / Sonnet 5.5 / Astra list)."""
+    global _VIBEFIN_MODELS
+    if _VIBEFIN_MODELS is not None:
+        return _VIBEFIN_MODELS
+    _VIBEFIN_MODELS = {}
+    code, body, _ = http_get("https://raw.githubusercontent.com/VibeFin/awesome-opus-5.5-games/main/data/grokgames.json",
+                             timeout=30, max_bytes=8000000)
+    if code == 200 and body:
+        try:
+            data = json.loads(body)
+            games = data.get("games", []) if isinstance(data, dict) else data
+            tag_map = {"opus-5.5": "claude-opus-5-5", "astra": "gpt-6-3-astra"}
+            for g in games or []:
+                if not isinstance(g, dict):
+                    continue
+                key = norm_url(str(g.get("play_url") or ""))
+                if key:
+                    _VIBEFIN_MODELS[key] = tag_map.get(str(g.get("made_with") or "").strip().lower(), "")
+        except Exception:
+            pass
+    return _VIBEFIN_MODELS
+
+
+def made_with_from_model(model):
+    found = []
+    for slug, pattern in MADE_WITH_RULES:
+        if re.search(pattern, model, re.I) and slug not in found:
+            found.append(slug)
+    return found
+
+
+def resolve_made_with(e, detected):
+    """Return the made_with value for a new game.
+    1. The upstream record's own model field wins (mapped to existing NorGamer topic slugs;
+       models without a topic, e.g. Claude Opus 5.6, stay empty).
+    2. Otherwise VibeFin entries use that list's per-game made_with tag.
+    3. Otherwise, only sources dedicated to this repo's model imply the repo model."""
+    model = str(e.get("model") or "").strip()
+    if model:
+        mapped = made_with_from_model(model)
+        # keep anything the page text already proved (e.g. codex) as well
+        for d in detected:
+            if d not in mapped and d in ("codex",):
+                mapped.append(d)
+        return ",".join(mapped)
+    upstream = str(e.get("upstream") or "").strip().lower()
+    if upstream == "vibefin":
+        return vibefin_models().get(norm_url(e.get("url") or ""), "")
+    if detected:
+        return ",".join(detected)
+    if REPO_MODEL and upstream in REPO_MODEL_SOURCES.get(REPO_MODEL, set()):
+        return REPO_MODEL
+    return ""
+
+
 def game_payload(slug, e, pages):
     en, zh, zt = pages
     ce, cz, ct = en["content"], zh["content"], zt["content"]
@@ -1244,6 +1410,7 @@ def game_payload(slug, e, pages):
     hd = norm_media(ce.get("hd_video") or "")
     text = " ".join([str(e.get("model") or ""), he, en.get("body") or ""])
     models = [name for name, pattern in MODEL_PATTERNS if re.search(pattern, text, re.I)]
+    made_with = resolve_made_with(e, models)
     tags = []
     for t in ce.get("tags") or []:
         tag = t.get("name") if isinstance(t, dict) else t
@@ -1267,7 +1434,7 @@ def game_payload(slug, e, pages):
         "media_json": json.dumps(media, ensure_ascii=False),
         "author": ce.get("maker") or "", "author_handle": ce.get("handle") or "",
         "author_url": ce.get("author_url") or "",
-        "made_with": ",".join(models), "works_on": ce.get("works") or "Desktop",
+        "made_with": made_with, "works_on": ce.get("works") or "Desktop",
         "tags_json": json.dumps(tags, ensure_ascii=False),
         "sensitive": 1 if any(m.get("sensitive") for m in media) else 0,
         "status": "published", "published_date": date,
@@ -1346,6 +1513,8 @@ def load_state():
         play_urls = set(json.load(open(url_path)))
     except Exception:
         play_urls = set()
+    play_urls = {norm_url(u) for u in play_urls if u}
+    play_urls.discard("")
     return imported_path, url_path, imported, play_urls
 
 
@@ -1507,7 +1676,15 @@ def main():
     imported_path, url_path, imported, play_urls = load_state()
     en_pages = site_game_pages()
     existing_slugs = set(en_pages.keys())
-    log("NorGamer has %d game pages | tracked %d" % (len(existing_slugs), len(imported)))
+    # Every play URL already on NorGamer (published or hidden, including manually added games)
+    # blocks a second insert under a different slug.
+    site_play_urls = {}
+    for s, p in en_pages.items():
+        k = norm_url(p.get("play_url") or "")
+        if k and (k not in site_play_urls or p.get("status") == "published"):
+            site_play_urls[k] = s
+    log("NorGamer has %d game pages | tracked %d | %d distinct play URLs on site" % (
+        len(existing_slugs), len(imported), len(site_play_urls)))
 
     cat, popular = load_catalog()
     fallback = {}
@@ -1547,18 +1724,26 @@ def main():
             # dry run: sample games from the directory even if already tracked, never write state
             if base in [g["slug"] for g in summary["games"]]:
                 continue
-        else:
+        if nu and nu in site_play_urls and site_play_urls[nu] != base:
+            if not DRY_RUN:
+                imported.add(nn)
+                play_urls.add(nu)
+            summary["skipped_existing_play_url"] = summary.get("skipped_existing_play_url", 0) + 1
+            log("  = %s: play URL already on NorGamer as /game/%s; skipped" % (name, site_play_urls[nu]))
+            continue
+        if not DRY_RUN:
             if nn in imported:
                 continue
             if nu and nu in play_urls:
                 imported.add(nn)
                 continue
-            if base in existing_slugs:
+        if base in existing_slugs:
+            if not DRY_RUN:
                 imported.add(nn)
                 if nu:
                     play_urls.add(nu)
-                summary["skipped_existing_slug"] += 1
-                continue
+            summary["skipped_existing_slug"] += 1
+            continue
         try:
             st, html, _ = http_get(url, timeout=15)
             if st != 200 or not is_playable(html):
@@ -1583,6 +1768,7 @@ def main():
             existing_slugs.add(base)
             if nu:
                 play_urls.add(nu)
+                site_play_urls[nu] = base
             save_state(imported_path, url_path, imported, play_urls)
         i18n_new[base] = {"n": [tr["zh"].get("name") or name, tr["zh-Hant"].get("name") or name],
                           "h": [tr["zh"]["headline"], tr["zh-Hant"]["headline"]]}
