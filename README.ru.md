@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · **Русский**
 
+🎮 Играть онлайн: [игры Claude Fable 5.2 на NorGamer](https://norgamer.com/made-with/claude-fable-5-2)
+
 
 > **Claude Fable 5.2 — Полное руководство** — Собрано из GitHub × X
 >

@@ -8,6 +8,8 @@
 
 **简体中文** · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
 
+🎮 在线畅玩：[NorGamer 上的 Claude Fable 5.2 游戏合集](https://norgamer.com/zh/made-with/claude-fable-5-2)
+
 
 > **Claude Fable 5.2 玩法大全** —— GitHub × X 双源整理
 >
