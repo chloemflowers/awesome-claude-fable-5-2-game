@@ -1299,6 +1299,7 @@ MODEL_PATTERNS = [
     ("gpt-6-3-astra", r"(?<![\w])(?:gpt[ _-]?6[._ -]?3(?:[ _-]?astra)?|astra[ _-]?6[._ -]?3)(?!\d)"),
     ("claude-fable-5-2", r"claude[ _-]?(?:fable|sonnet|opus)?[ _-]?5[._ -]2"),
     ("claude-opus-5-5", r"claude[ _-]?opus[ _-]?5[._ -]5"),
+    ("claude-opus-5-6", r"claude[ _-]?opus[ _-]?5[._ -]6(?!\d)"),
     ("gemini", r"\bgemini\b"),
     ("codex", r"\bcodex\b"),
     ("chatgpt", r"\bchatgpt\b"),
@@ -1323,6 +1324,7 @@ MADE_WITH_RULES = [
     ("gpt-6-3-astra", r"gpt[ _-]?6[._ -]?3(?!\d)|astra[ _-]?6[._ -]?3|6[._ -]?3[ _-]?astra"),
     ("claude-fable-5-2", r"fable[ _-]?5[._ -]?2"),
     ("claude-opus-5-5", r"opus[ _-]?5[._ -]?5(?!\d)"),
+    ("claude-opus-5-6", r"opus[ _-]?5[._ -]?6(?!\d)"),
     ("claude-5-1", r"claude[ _-]?(?:(?:fable|opus|sonnet|haiku|code)[ _-]?)?5[._ -]?1(?!\d)|fable[ _-]?5[._ -]?1(?!\d)"),
     ("gemini", r"\bgemini\b"),
     ("codex", r"\bcodex\b"),
@@ -1343,7 +1345,7 @@ def vibefin_models():
         try:
             data = json.loads(body)
             games = data.get("games", []) if isinstance(data, dict) else data
-            tag_map = {"opus-5.5": "claude-opus-5-5", "astra": "gpt-6-3-astra"}
+            tag_map = {"opus-5.5": "claude-opus-5-5", "opus-5.6": "claude-opus-5-6", "astra": "gpt-6-3-astra"}
             for g in games or []:
                 if not isinstance(g, dict):
                     continue
@@ -1366,7 +1368,7 @@ def made_with_from_model(model):
 def resolve_made_with(e, detected):
     """Return the made_with value for a new game.
     1. The upstream record's own model field wins (mapped to existing NorGamer topic slugs;
-       models without a topic, e.g. Claude Opus 5.6, stay empty).
+       models without a topic, e.g. Claude Sonnet 5.5, stay empty).
     2. Otherwise VibeFin entries use that list's per-game made_with tag.
     3. Otherwise, only sources dedicated to this repo's model imply the repo model."""
     model = str(e.get("model") or "").strip()
